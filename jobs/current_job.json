@@ -2,40 +2,134 @@
   "theme": "warm_story",
   "stage_html": "jobs/stage.html",
   "voice": "Puck",
-  "voice_style": "Speak naturally in Hindi with deep, emotional, cinematic storytelling feeling—gentle and tired at first, then heartfelt and determined.",
+  "voice_style": "Speak naturally in Hindi with warm, expressive, cinematic storytelling emotion—somber during tragedy, gritty and resolute during the 22-year struggle, and deeply inspiring at the triumph.",
   "bgm_mood": "warm_story",
   "fps": 60,
-  "output_name": "maa_ki_mehnat_2am.mp4",
-  "background_prompts": [
-    "exhausted Indian teenage boy resting his head on a wooden study desk at 2 AM, open textbooks and notebook, warm glowing desk lamp, dark blue night window with stars, Makoto Shinkai inspired 2d anime illustration, cinematic lighting",
-    "tired Indian mother working late at night in a modest kitchen by dim warm light, gentle loving face, emotional atmosphere, Makoto Shinkai inspired 2d anime illustration, rich atmospheric depth",
-    "Indian teenage boy lifting his head with determined eyes at his study desk at night, warm desk lamp illuminating his face, hopeful atmosphere, Makoto Shinkai inspired 2d anime illustration, cinematic lighting",
-    "Indian teenage boy writing with deep focus in his notebook under a warm study lamp at night, neat books, peaceful determination, Makoto Shinkai inspired 2d anime illustration, detailed cinematic lighting"
-  ],
+  "output_name": "dashrath_manjhi_2min.mp4",
+  "meta": {
+    "title": "दशरथ माँझी — द माउंटेन मैन ऑफ बिहार",
+    "story_span": "1960–1982"
+  },
   "scenes": [
     {
       "label": "Scene 1",
-      "kinetic_title": "रात के 2 बजे",
-      "bg_index": 0,
-      "narration": "रात के दो बज चुके थे, किताबें खुली थीं, और आँखें थकान से बंद होने लगी थीं।"
+      "kinetic_title": "गहलौर की वो दीवार",
+      "narration": "गहलौर गाँव के सामने एक विशाल, बेरहम पत्थर का पहाड़ खड़ा था।"
     },
     {
       "label": "Scene 2",
-      "kinetic_title": "माँ की मेहनत",
-      "bg_index": 1,
-      "narration": "तभी उसे अपनी माँ का चेहरा याद आया, जो हर दिन बिना थके उसके सपनों के लिए जागती हैं।"
+      "kinetic_title": "पचपन किलोमीटर की दूरी",
+      "narration": "अस्पताल पास था, पर पहाड़ रास्ता रोककर पचपन किलोमीटर बढ़ा देता था।"
     },
     {
       "label": "Scene 3",
-      "kinetic_title": "एक नया संकल्प",
-      "bg_index": 2,
-      "narration": "माँ की उस मेहनत ने उसकी सारी थकान मिटा दी, और आँखों में फिर से एक चमक आ गई।"
+      "kinetic_title": "दशरथ माँझी",
+      "narration": "इसी गाँव में दशरथ माँझी अपने छोटे से परिवार संग रहते थे।"
     },
     {
       "label": "Scene 4",
-      "kinetic_title": "पूरा ध्यान",
-      "bg_index": 3,
-      "narration": "उसने गहरी सांस ली, पेन उठाया, और पूरे ध्यान से फिर से पढ़ाई शुरू कर दी।"
+      "kinetic_title": "फाल्गुनी देवी का सफ़र",
+      "narration": "उन्नीस सौ उनसठ में, पत्नी फाल्गुनी पहाड़ के रास्ते खाना लेकर निकलीं।"
+    },
+    {
+      "label": "Scene 5",
+      "kinetic_title": "एक खतरनाक मोड़",
+      "narration": "तीखी चट्टान पर उनका पैर फिसला, और वे गहरी खाई में गिरीं।"
+    },
+    {
+      "label": "Scene 6",
+      "kinetic_title": "वक्त हाथ से फिसला",
+      "narration": "घायल फाल्गुनी को पचपन किलोमीटर घूमकर अस्पताल ले जाने में देर हुई।"
+    },
+    {
+      "label": "Scene 7",
+      "kinetic_title": "अस्पताल से पहले विदाई",
+      "narration": "इलाज से पहले फाल्गुनी चल बसीं, और दशरथ का संसार उजड़ गया।"
+    },
+    {
+      "label": "Scene 8",
+      "kinetic_title": "पहाड़ से सवाल",
+      "narration": "उस रात वे पहाड़ के सामने खड़े हुए, आँखों में जिद थी।"
+    },
+    {
+      "label": "Scene 9",
+      "kinetic_title": "बकरियों का सौदा",
+      "narration": "सुबह दशरथ ने अपनी बकरियाँ बेच दीं, जो घर का सहारा थीं।"
+    },
+    {
+      "label": "Scene 10",
+      "kinetic_title": "छैनी और हथौड़ा",
+      "narration": "उन पैसों से उन्होंने सिर्फ़ एक लोहे की छैनी और हथौड़ा खरीदा।"
+    },
+    {
+      "label": "Scene 11",
+      "kinetic_title": "तीन सौ फीट की चट्टान",
+      "narration": "तीन सौ फीट ऊँची चट्टान पर उन्होंने अकेले ही पहला वार किया।"
+    },
+    {
+      "label": "Scene 12",
+      "kinetic_title": "लोगों के ताने",
+      "narration": "गाँव वाले उन पर हँसते, और पागल कहकर उनका मज़ाक उड़ाते थे।"
+    },
+    {
+      "label": "Scene 13",
+      "kinetic_title": "तपती दोपहरी",
+      "narration": "तपती दोपहरी में पत्थर आग उगलते, पर दशरथ के कदम नहीं रुके।"
+    },
+    {
+      "label": "Scene 14",
+      "kinetic_title": "लहूलुहान हाथ",
+      "narration": "चोटों से हाथों में खून बहा, पर हौसला ज़रा भी न टूटा।"
+    },
+    {
+      "label": "Scene 15",
+      "kinetic_title": "लालटेन की रोशनी",
+      "narration": "रात के सन्नाटे में वे लालटेन की रोशनी में पहाड़ काटते रहे।"
+    },
+    {
+      "label": "Scene 16",
+      "kinetic_title": "बीतते साल और मौसम",
+      "narration": "गर्मी, कड़ाके की ठंड और बारिश में कई साल यूँही बीत गए।"
+    },
+    {
+      "label": "Scene 17",
+      "kinetic_title": "चट्टान में दरार",
+      "narration": "दस साल बाद पत्थर के सीने में गहरी दरार दिखाई देने लगी।"
+    },
+    {
+      "label": "Scene 18",
+      "kinetic_title": "एक-एक चोट का असर",
+      "narration": "हर सुबह पहली किरण संग उनकी छैनी पत्थर पर गूँजने लगती थी।"
+    },
+    {
+      "label": "Scene 19",
+      "kinetic_title": "बाईस साल की तपस्या",
+      "narration": "उन्नीस सौ साठ से बयासी तक, पूरे बाईस साल तपस्या चलती रही।"
+    },
+    {
+      "label": "Scene 20",
+      "kinetic_title": "आखिरकार पहाड़ झुका",
+      "narration": "एक सुबह आखिरी वार से विशाल चट्टान दो हिस्सों में खुल गई।"
+    },
+    {
+      "label": "Scene 21",
+      "kinetic_title": "तीन सौ साठ फीट का रास्ता",
+      "narration": "तीन सौ साठ फीट लंबा रास्ता पूरे गाँव के लिए बन गया।"
+    },
+    {
+      "label": "Scene 22",
+      "kinetic_title": "पचपन से पंद्रह किलोमीटर",
+      "narration": "पचपन किलोमीटर का जानलेवा सफ़र घटकर सिर्फ़ पंद्रह किलोमीटर का रह गया।"
+    },
+    {
+      "label": "Scene 23",
+      "kinetic_title": "माउंटेन मैन ऑफ बिहार",
+      "narration": "जो कभी हँसते थे, आज वही दशरथ माँझी को सलाम करते हैं।"
+    },
+    {
+      "label": "Scene 24",
+      "kinetic_title": "हौसला पहाड़ से बड़ा",
+      "narration": "दशरथ माँझी ने साबित किया, इंसान का हौसला पहाड़ से बड़ा है।"
     }
   ]
 }
