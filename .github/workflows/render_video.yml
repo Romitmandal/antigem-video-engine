@@ -32,10 +32,11 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
 
-      - name: Install Python dependencies
+      - name: Install Python dependencies and Chromium
         run: |
           python -m pip install --upgrade pip
           pip install -r requirements.txt
+          playwright install chromium --with-deps
 
       - name: Run Video Builder
         env:
