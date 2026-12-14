@@ -30,6 +30,7 @@
     height: 100%;
     object-fit: cover;
     opacity: 0;
+    transition: opacity 0.45s ease;
   }
 
   #sun-flare {
@@ -49,10 +50,10 @@
     inset: 0;
     background: linear-gradient(
       180deg,
-      rgba(0, 0, 0, 0.30) 0%,
-      rgba(0, 0, 0, 0.02) 36%,
-      rgba(0, 0, 0, 0.38) 65%,
-      rgba(0, 0, 0, 0.90) 100%
+      rgba(0, 0, 0, 0.35) 0%,
+      rgba(0, 0, 0, 0.04) 36%,
+      rgba(0, 0, 0, 0.40) 65%,
+      rgba(0, 0, 0, 0.92) 100%
     );
     z-index: 3;
     pointer-events: none;
@@ -115,7 +116,7 @@
   }
 
   .word-chip {
-    font-size: 56px;
+    font-size: 54px;
     font-weight: 900;
     color: rgba(255, 255, 255, 0.55);
     text-shadow:
@@ -217,7 +218,7 @@ let activeSceneIdx = -1;
 let sceneEnterTime = 0;
 
 function renderAtTime(t) {
-  const totalDur = JOB.total_duration || 10;
+  const totalDur = JOB.total_duration || 25;
   document.getElementById("progress-fill").style.width = (clamp01(t / totalDur) * 100).toFixed(2) + "%";
 
   const scenes = JOB.scenes || [];
