@@ -9,7 +9,7 @@
     width: 720px;
     height: 1280px;
     overflow: hidden;
-    background: #070606;
+    background: #05070c;
     font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
     color: #ffffff;
     position: relative;
@@ -26,27 +26,27 @@
   #vignette {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 44%, rgba(0,0,0,0.82) 100%);
+    background: radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.86) 100%);
     z-index: 4;
     pointer-events: none;
   }
 
   #scene-badge {
     position: absolute;
-    top: 58px;
+    top: 56px;
     left: 50%;
     transform: translateX(-50%);
-    background: rgba(10, 9, 9, 0.72);
-    border: 1.5px solid rgba(255, 209, 102, 0.44);
+    background: rgba(8, 10, 16, 0.78);
+    border: 1.5px solid rgba(255, 209, 102, 0.38);
     padding: 8px 24px;
     border-radius: 999px;
-    font-size: 25px;
+    font-size: 24px;
     font-weight: 800;
     color: #ffd166;
     letter-spacing: 0.4px;
     z-index: 10;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.55);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.62);
   }
 
   #subtitle-pill {
@@ -54,13 +54,13 @@
     bottom: 86px;
     left: 48px;
     right: 48px;
-    background: rgba(10, 9, 9, 0.80);
-    border: 1.5px solid rgba(255, 209, 102, 0.22);
+    background: rgba(10, 9, 9, 0.78);
+    border: 1.5px solid rgba(255, 209, 102, 0.24);
     border-radius: 22px;
     padding: 18px 24px;
     text-align: center;
     z-index: 12;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.78);
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
   }
 
   #caption-words {
@@ -95,7 +95,7 @@
     left: 48px;
     right: 48px;
     height: 5px;
-    background: rgba(255, 255, 255, 0.16);
+    background: rgba(255, 255, 255, 0.14);
     border-radius: 999px;
     overflow: hidden;
     z-index: 15;
@@ -104,894 +104,1288 @@
   #progress-fill {
     width: 0%;
     height: 100%;
-    background: linear-gradient(90deg, #fb8500, #ffd166);
+    background: linear-gradient(90deg, #e11d48, #ffd166);
   }
 </style>
 </head>
 <body>
   <svg id="stage-svg" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- Atmospheric Sky & Interior Gradients -->
-      <linearGradient id="skyDawn" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#141124"/>
-        <stop offset="38%" stop-color="#4e2938"/>
-        <stop offset="70%" stop-color="#c96534"/>
-        <stop offset="100%" stop-color="#ffd07b"/>
+      <!-- Atmospheric Chapter Sky & Interior Gradients -->
+      <linearGradient id="bgCampusDusk" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#070b14"/>
+        <stop offset="40%" stop-color="#141e33"/>
+        <stop offset="76%" stop-color="#2c3e58"/>
+        <stop offset="100%" stop-color="#090d16"/>
       </linearGradient>
-      <linearGradient id="skyGolden" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#1e2a44"/>
-        <stop offset="42%" stop-color="#7c412b"/>
-        <stop offset="76%" stop-color="#df8233"/>
-        <stop offset="100%" stop-color="#ffe194"/>
+      <linearGradient id="bgClassroomCold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#090c12"/>
+        <stop offset="50%" stop-color="#171f2b"/>
+        <stop offset="100%" stop-color="#07090e"/>
       </linearGradient>
-      <linearGradient id="skyMiddayHeat" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fff4cc"/>
-        <stop offset="28%" stop-color="#f59e0b"/>
-        <stop offset="68%" stop-color="#9a3412"/>
-        <stop offset="100%" stop-color="#2c1208"/>
+      <linearGradient id="bgDiscipline" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0b1118"/>
+        <stop offset="48%" stop-color="#1e293b"/>
+        <stop offset="100%" stop-color="#0a0f16"/>
       </linearGradient>
-      <linearGradient id="skyDuskCrimson" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#110b14"/>
-        <stop offset="40%" stop-color="#4c1522"/>
-        <stop offset="75%" stop-color="#a83223"/>
-        <stop offset="100%" stop-color="#230d0c"/>
+      <linearGradient id="bgWaveBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#050b1a"/>
+        <stop offset="45%" stop-color="#0e2148"/>
+        <stop offset="82%" stop-color="#18366e"/>
+        <stop offset="100%" stop-color="#060c1b"/>
       </linearGradient>
-      <linearGradient id="skyNightMoon" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#050814"/>
-        <stop offset="45%" stop-color="#0e1b33"/>
-        <stop offset="82%" stop-color="#1c3557"/>
-        <stop offset="100%" stop-color="#080c16"/>
+      <linearGradient id="bgHallway" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#080e1a"/>
+        <stop offset="50%" stop-color="#172438"/>
+        <stop offset="100%" stop-color="#090f1a"/>
       </linearGradient>
-      <linearGradient id="hutInterior" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#090605"/>
-        <stop offset="52%" stop-color="#26150e"/>
-        <stop offset="100%" stop-color="#100805"/>
+      <linearGradient id="bgParanoia" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0c070b"/>
+        <stop offset="46%" stop-color="#25101a"/>
+        <stop offset="82%" stop-color="#3a121f"/>
+        <stop offset="100%" stop-color="#090508"/>
       </linearGradient>
-      <linearGradient id="skyMonsoon" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b1320"/>
-        <stop offset="45%" stop-color="#1e2d3d"/>
-        <stop offset="82%" stop-color="#3a4d5f"/>
-        <stop offset="100%" stop-color="#0f151b"/>
+      <linearGradient id="bgCultFever" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#09050a"/>
+        <stop offset="45%" stop-color="#2a0a16"/>
+        <stop offset="80%" stop-color="#480a1d"/>
+        <stop offset="100%" stop-color="#080407"/>
       </linearGradient>
-      <linearGradient id="skyTriumph" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#16324f"/>
-        <stop offset="36%" stop-color="#5d5066"/>
-        <stop offset="68%" stop-color="#ea8b3b"/>
-        <stop offset="100%" stop-color="#fff2b2"/>
+      <linearGradient id="bgMidnight" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#03050c"/>
+        <stop offset="52%" stop-color="#0c1528"/>
+        <stop offset="100%" stop-color="#040710"/>
       </linearGradient>
-      <linearGradient id="macroStudio" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b090b"/>
-        <stop offset="55%" stop-color="#221914"/>
-        <stop offset="100%" stop-color="#090706"/>
+      <linearGradient id="bgAuditorium" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#040508"/>
+        <stop offset="48%" stop-color="#101521"/>
+        <stop offset="100%" stop-color="#05060a"/>
       </linearGradient>
-
-      <!-- Radial Lighting Orbs -->
-      <radialGradient id="glowAmber" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff3b0" stop-opacity="0.92"/>
-        <stop offset="42%" stop-color="#ffb703" stop-opacity="0.45"/>
-        <stop offset="78%" stop-color="#fb8500" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowLantern" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.96"/>
-        <stop offset="35%" stop-color="#ff9f1c" stop-opacity="0.58"/>
-        <stop offset="72%" stop-color="#c94a0e" stop-opacity="0.18"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowSunBlaze" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.98"/>
-        <stop offset="32%" stop-color="#ffd166" stop-opacity="0.65"/>
-        <stop offset="70%" stop-color="#f97316" stop-opacity="0.20"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowMoon" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.78"/>
-        <stop offset="45%" stop-color="#60a5fa" stop-opacity="0.22"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowHospital" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ff4d6d" stop-opacity="0.85"/>
-        <stop offset="50%" stop-color="#c9184a" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-
-      <!-- Rock, Earth, Wood & Steel Gradients -->
-      <linearGradient id="rockDark" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#423531"/>
-        <stop offset="48%" stop-color="#221b18"/>
-        <stop offset="100%" stop-color="#0e0a09"/>
+      <linearGradient id="bgSilence" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#08090c"/>
+        <stop offset="55%" stop-color="#181b22"/>
+        <stop offset="100%" stop-color="#07080a"/>
       </linearGradient>
-      <linearGradient id="rockSunlit" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#8b5e3c"/>
-        <stop offset="50%" stop-color="#483022"/>
-        <stop offset="100%" stop-color="#19100c"/>
+      <linearGradient id="bgDigital" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#040713"/>
+        <stop offset="50%" stop-color="#131936"/>
+        <stop offset="100%" stop-color="#04060f"/>
       </linearGradient>
-      <linearGradient id="rockNight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#2d384c"/>
-        <stop offset="55%" stop-color="#171d29"/>
-        <stop offset="100%" stop-color="#080b11"/>
-      </linearGradient>
-      <linearGradient id="steelGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#f1f5f9"/>
-        <stop offset="45%" stop-color="#94a3b8"/>
-        <stop offset="100%" stop-color="#1e293b"/>
-      </linearGradient>
-      <linearGradient id="woodGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#b07d52"/>
-        <stop offset="50%" stop-color="#7f4f24"/>
-        <stop offset="100%" stop-color="#432818"/>
-      </linearGradient>
-      <linearGradient id="earthRoad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#d4a373"/>
-        <stop offset="55%" stop-color="#8b5a2b"/>
-        <stop offset="100%" stop-color="#2c190d"/>
-      </linearGradient>
-      <linearGradient id="sunBeamGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#ffd166" stop-opacity="0.34"/>
-        <stop offset="100%" stop-color="#ffd166" stop-opacity="0"/>
+      <linearGradient id="bgAwakening" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#090c14"/>
+        <stop offset="45%" stop-color="#1c2233"/>
+        <stop offset="82%" stop-color="#36281c"/>
+        <stop offset="100%" stop-color="#090a0e"/>
       </linearGradient>
 
-      <filter id="softGlow" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="8" result="blur"/>
-        <feMerge>
-          <feMergeNode in="blur"/>
-          <feMergeNode in="SourceGraphic"/>
-        </feMerge>
-      </filter>
+      <!-- Surface & Prop Gradients -->
+      <linearGradient id="chalkboardGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#132c22"/>
+        <stop offset="55%" stop-color="#0d2119"/>
+        <stop offset="100%" stop-color="#081510"/>
+      </linearGradient>
+      <linearGradient id="woodDeskGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#6e4228"/>
+        <stop offset="55%" stop-color="#452717"/>
+        <stop offset="100%" stop-color="#1e1009"/>
+      </linearGradient>
+      <linearGradient id="steelDoorGrad" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#1e293b"/>
+        <stop offset="50%" stop-color="#334155"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="cardBlueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#1d4ed8"/>
+        <stop offset="55%" stop-color="#1e3a8a"/>
+        <stop offset="100%" stop-color="#0f172a"/>
+      </linearGradient>
+      <linearGradient id="paperNoteGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#fef3c7"/>
+        <stop offset="100%" stop-color="#d9b97e"/>
+      </linearGradient>
+      <linearGradient id="lightShaftGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28"/>
+        <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="beamColdGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="beamRedGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#fb7185" stop-opacity="0.30"/>
+        <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
+      </linearGradient>
 
-      <clipPath id="leftHalf">
-        <rect x="0" y="0" width="356" height="1280"/>
-      </clipPath>
-      <clipPath id="rightHalf">
-        <rect x="364" y="0" width="356" height="1280"/>
-      </clipPath>
+      <!-- Radial Lighting Orbs (Fast 60fps Atmospheric Lighting) -->
+      <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.92"/>
+        <stop offset="40%" stop-color="#ffd166" stop-opacity="0.46"/>
+        <stop offset="78%" stop-color="#f59e0b" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowWave" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.88"/>
+        <stop offset="42%" stop-color="#38bdf8" stop-opacity="0.40"/>
+        <stop offset="78%" stop-color="#0284c7" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowCrimson" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fecdd3" stop-opacity="0.86"/>
+        <stop offset="42%" stop-color="#e11d48" stop-opacity="0.44"/>
+        <stop offset="78%" stop-color="#881337" stop-opacity="0.12"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="glowColdTV" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.90"/>
+        <stop offset="42%" stop-color="#93c5fd" stop-opacity="0.38"/>
+        <stop offset="80%" stop-color="#1e40af" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Clip Paths -->
+      <clipPath id="leftHalf"><rect x="0" y="0" width="356" height="1280"/></clipPath>
+      <clipPath id="rightHalf"><rect x="364" y="0" width="356" height="1280"/></clipPath>
+      <clipPath id="screenClip"><rect x="112" y="250" width="496" height="310" rx="14"/></clipPath>
+      <clipPath id="mirrorClip"><rect x="170" y="240" width="380" height="520" rx="18"/></clipPath>
     </defs>
 
     <!-- Base Backdrop -->
-    <rect width="720" height="1280" fill="#070606"/>
+    <rect width="720" height="1280" fill="#05070c"/>
 
-    <!-- All 24 Micro-Scenes -->
+    <!-- All 46 Bespoke Micro-Scenes -->
     <g id="scenes-root">
 
-      <!-- SCENE 0: Wide Establishing Shot — Gehlaur Village & Ruthless Stone Mountain -->
+      <!-- SCENE 0 (Hook - Wide Establishing): Cubberley High School, Palo Alto, April 1967 -->
       <g id="scene-0" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDawn)"/>
-          <circle cx="540" cy="340" r="260" fill="url(#glowAmber)" opacity="0.72"/>
-          <circle cx="540" cy="340" r="56" fill="#fff3b0" opacity="0.88"/>
-          <!-- Sunbeams clipped behind massive peak -->
-          <polygon points="540,340 120,980 280,980" fill="url(#sunBeamGrad)"/>
-          <polygon points="540,340 330,980 470,980" fill="url(#sunBeamGrad)"/>
-          <!-- Distant haze hills -->
-          <path d="M-60,720 L140,560 L340,650 L580,530 L780,680 L780,1080 L-60,1080 Z" fill="#47282c" opacity="0.65"/>
-          <!-- Towering Ruthless Gehlaur Stone Wall -->
-          <path d="M180,880 L250,480 L325,310 L395,215 L455,270 L535,380 L615,540 L740,880 Z" fill="url(#rockDark)"/>
-          <path d="M395,215 L455,270 L500,460 L440,650 L370,880 L310,880 L355,440 Z" fill="#2c221f" opacity="0.7"/>
-          <path d="M250,480 L325,310 L350,480 L270,690 Z" fill="#5b4338" opacity="0.35"/>
-          <!-- Village mud huts in foreground left valley -->
-          <path d="M-60,840 Q260,810 780,875 L780,1340 L-60,1340 Z" fill="#17100e"/>
-          <g transform="translate(82,765)">
-            <rect x="0" y="34" width="96" height="58" fill="#2b1b14"/>
-            <polygon points="-12,36 48,-6 108,36" fill="#462b1c"/>
-            <rect x="34" y="54" width="24" height="38" rx="3" fill="#0d0806"/>
-            <circle cx="46" cy="70" r="10" fill="url(#glowAmber)" opacity="0.6"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCampusDusk)"/>
+          <circle cx="520" cy="270" r="240" fill="url(#glowGold)" opacity="0.42"/>
+          <g id="s0-cloud" opacity="0.22" fill="#94a3b8">
+            <ellipse cx="220" cy="260" rx="140" ry="26"/>
+            <ellipse cx="470" cy="220" rx="110" ry="20"/>
           </g>
-          <g transform="translate(200,790)">
-            <rect x="0" y="28" width="76" height="46" fill="#241610"/>
-            <polygon points="-10,30 38,-4 86,30" fill="#3a2317"/>
+          <!-- High School Building Silhouette -->
+          <rect x="65" y="545" width="590" height="270" fill="#101828"/>
+          <rect x="260" y="455" width="200" height="360" fill="#141e33"/>
+          <polygon points="245,455 360,395 475,455" fill="#1e293b"/>
+          <!-- Lit Classroom Windows -->
+          <g fill="#fbbf24" opacity="0.72">
+            <rect x="105" y="590" width="38" height="48" rx="3"/><rect x="170" y="590" width="38" height="48" rx="3"/>
+            <rect x="512" y="590" width="38" height="48" rx="3"/><rect x="576" y="590" width="38" height="48" rx="3"/>
           </g>
-          <!-- Palm & Babul Tree silhouettes -->
-          <path d="M55,845 Q62,770 50,720" stroke="#160f0c" stroke-width="6" fill="none"/>
-          <path d="M50,720 Q20,710 10,730 M50,720 Q35,695 25,690 M50,720 Q72,700 88,718 M50,720 Q78,722 92,738" stroke="#160f0c" stroke-width="4" fill="none"/>
+          <rect x="295" y="520" width="130" height="72" rx="4" fill="#fde68a" opacity="0.82"/>
+          <circle cx="360" cy="555" r="140" fill="url(#glowGold)" opacity="0.35"/>
+          <!-- Flagpole & Animated Pennant -->
+          <line x1="190" y1="360" x2="190" y2="545" stroke="#64748b" stroke-width="5"/>
+          <polygon id="s0-flag" points="192,366 258,382 192,398" fill="#e11d48"/>
+          <!-- Ground & Campus Steps -->
+          <rect x="-60" y="810" width="840" height="530" fill="#070a11"/>
+          <polygon points="275,810 445,810 495,910 225,910" fill="#182235"/>
+          <text x="360" y="255" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166" opacity="0.9">APRIL 1967</text>
+          <text x="360" y="295" text-anchor="middle" font-size="22" font-weight="700" fill="#cbd5e1" opacity="0.75">Cubberley High School, California</text>
         </g>
       </g>
 
-      <!-- SCENE 1: 55 km Barrier / Distance Map Relief -->
+      <!-- SCENE 1 (Hook - Close-Up Prop): Open History Book & Pulsing Chalk Question -->
       <g id="scene-1" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDuskCrimson)"/>
-          <!-- Stylized topographical grid lines -->
-          <g stroke="rgba(255,209,102,0.10)" stroke-width="1.5" fill="none">
-            <path d="M0,340 Q360,300 720,340"/>
-            <path d="M0,480 Q360,440 720,480"/>
-            <path d="M0,620 Q360,580 720,620"/>
-            <path d="M0,760 Q360,720 720,760"/>
-          </g>
-          <!-- Mountain wall dividing left village & right hospital -->
-          <path d="M250,820 L315,340 L365,240 L415,320 L485,820 Z" fill="url(#rockDark)"/>
-          <path d="M365,240 L415,320 L445,620 L360,820 Z" fill="#181210" opacity="0.8"/>
-          <!-- Long 55km detour arc around mountain -->
-          <path d="M130,680 C85,950 635,965 595,640" stroke="#ff6b6b" stroke-width="7" stroke-dasharray="16 12" fill="none" opacity="0.92"/>
-          <!-- Direct blocked line across rock -->
-          <line x1="150" y1="590" x2="570" y2="590" stroke="rgba(255,255,255,0.28)" stroke-width="3" stroke-dasharray="6 8"/>
-          <text x="360" y="565" text-anchor="middle" font-size="38" font-weight="900" fill="#ff4d6d">✕ रास्ता बंद</text>
-          <!-- Gehlaur Hut Marker (Left) -->
-          <g transform="translate(88,585)">
-            <circle cx="42" cy="40" r="64" fill="url(#glowAmber)" opacity="0.45"/>
-            <polygon points="8,44 42,14 76,44" fill="#e9c46a"/>
-            <rect x="16" y="44" width="52" height="34" fill="#b07d52"/>
-            <text x="42" y="108" text-anchor="middle" font-size="24" font-weight="800" fill="#fff3b0">गहलौर</text>
-          </g>
-          <!-- Hospital Marker (Right) -->
-          <g transform="translate(548,545)">
-            <circle cx="42" cy="42" r="82" fill="url(#glowHospital)"/>
-            <rect x="12" y="12" width="60" height="60" rx="12" fill="#fff1f2" stroke="#e11d48" stroke-width="3"/>
-            <rect x="36" y="24" width="12" height="36" rx="2" fill="#e11d48"/>
-            <rect x="24" y="36" width="36" height="12" rx="2" fill="#e11d48"/>
-            <text x="42" y="104" text-anchor="middle" font-size="24" font-weight="800" fill="#ffe4e6">अस्पताल</text>
-          </g>
-          <!-- Distance Pill Badge -->
-          <g transform="translate(360,910)">
-            <rect x="-150" y="-34" width="300" height="68" rx="34" fill="rgba(12,8,10,0.85)" stroke="#ff4d6d" stroke-width="2.5"/>
-            <text x="0" y="10" text-anchor="middle" font-size="32" font-weight="900" fill="#ffccd5">दूरी: 55 किमी</text>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <!-- Chalkboard Backdrop -->
+          <rect x="65" y="185" width="590" height="360" rx="8" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="12"/>
+          <circle id="s1-qglow" cx="360" cy="360" r="165" fill="url(#glowGold)" opacity="0.52"/>
+          <text id="s1-qmark" x="360" y="425" text-anchor="middle" font-size="185" font-weight="900" fill="#ffd166" opacity="0.92">?</text>
+          <!-- Wooden Desk & Open WWII History Textbook -->
+          <polygon points="-40,760 760,760 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
+          <g transform="translate(150,590)">
+            <path d="M20,175 L210,145 L210,20 L20,48 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
+            <path d="M210,145 L400,175 L400,48 L210,20 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
+            <line x1="48" y1="74" x2="175" y2="56" stroke="#64748b" stroke-width="5"/>
+            <line x1="48" y1="98" x2="180" y2="79" stroke="#64748b" stroke-width="5"/>
+            <line x1="48" y1="122" x2="165" y2="105" stroke="#64748b" stroke-width="5"/>
+            <rect x="242" y="54" width="122" height="82" rx="4" fill="#1e293b"/>
+            <circle cx="303" cy="84" r="16" fill="#94a3b8"/>
+            <path d="M276,128 Q303,102 330,128 Z" fill="#94a3b8"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 2: Introducing Dashrath Manjhi Beside His Hut -->
+      <!-- SCENE 2 (Hook - OTS / Silhouette): Ron Jones Standing by Window Light Shafts -->
       <g id="scene-2" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyGolden)"/>
-          <circle cx="190" cy="360" r="240" fill="url(#glowAmber)" opacity="0.65"/>
-          <path d="M-60,640 L160,520 L420,580 L780,450 L780,1040 L-60,1040 Z" fill="#3a231c" opacity="0.7"/>
-          <path d="M-60,840 Q360,805 780,850 L780,1340 L-60,1340 Z" fill="#18100c"/>
-          <!-- Mud Hut on Right -->
-          <g transform="translate(420,620)">
-            <rect x="0" y="75" width="240" height="150" fill="#382218"/>
-            <polygon points="-24,80 120,-10 264,80" fill="#5e3a24"/>
-            <rect x="75" y="128" width="54" height="97" fill="#140c08"/>
-            <circle cx="102" cy="175" r="35" fill="url(#glowAmber)" opacity="0.35"/>
-          </g>
-          <!-- Grounded Dashrath Silhouette / Portrait -->
-          <g class="breath" transform="translate(230,520)">
-            <!-- Shadow on ground -->
-            <ellipse cx="45" cy="342" rx="68" ry="14" fill="rgba(0,0,0,0.55)"/>
-            <!-- Legs & Dhoti -->
-            <path d="M18,195 L72,195 L78,325 L52,325 L44,240 L34,325 L10,325 Z" fill="#2c1d18"/>
-            <path d="M16,192 L74,192 L78,248 L12,248 Z" fill="#d6ccc2"/>
-            <!-- Torso & Gamcha -->
-            <path d="M8,96 Q45,86 82,96 L74,195 L16,195 Z" fill="#6b422b"/>
-            <path d="M18,92 L42,92 L34,175 L12,165 Z" fill="#b5332a"/>
-            <!-- Arms calm at sides -->
-            <path d="M10,100 L-4,178 L10,182 L22,112 Z" fill="#6b422b"/>
-            <path d="M80,100 L94,178 L80,182 L68,112 Z" fill="#6b422b"/>
-            <!-- Head & Turban/Hair -->
-            <circle cx="45" cy="58" r="26" fill="#6b422b"/>
-            <path d="M20,52 Q45,26 70,52 Q52,44 20,52 Z" fill="#1c1411"/>
-            <!-- Rim light -->
-            <path d="M22,52 Q20,76 34,82" stroke="#ffd166" stroke-width="2.5" fill="none" opacity="0.65"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <!-- Tall 1967 Classroom Windows on Left -->
+          <rect x="45" y="190" width="210" height="440" fill="#1e293b" stroke="#0f172a" stroke-width="10"/>
+          <rect x="65" y="210" width="75" height="190" fill="#bae6fd" opacity="0.34"/>
+          <rect x="160" y="210" width="75" height="190" fill="#bae6fd" opacity="0.34"/>
+          <rect x="65" y="420" width="75" height="190" fill="#bae6fd" opacity="0.24"/>
+          <rect x="160" y="420" width="75" height="190" fill="#bae6fd" opacity="0.24"/>
+          <polygon id="s2-shaft" points="65,210 235,210 660,860 320,860" fill="url(#lightShaftGrad)"/>
+          <!-- Desk Lamp on Right -->
+          <circle id="s2-lamp" cx="565" cy="560" r="175" fill="url(#glowGold)" opacity="0.65"/>
+          <rect x="450" y="690" width="230" height="280" fill="url(#woodDeskGrad)"/>
+          <path d="M540,690 L540,580 L585,545" stroke="#475569" stroke-width="8" fill="none"/>
+          <polygon points="555,540 605,540 618,572 542,572" fill="#94a3b8"/>
+          <!-- Ron Jones Grounded Silhouette -->
+          <g class="breath" transform="translate(275,455)">
+            <ellipse cx="58" cy="410" rx="75" ry="14" fill="rgba(0,0,0,0.65)"/>
+            <path d="M22,135 Q58,120 96,135 L108,395 L12,395 Z" fill="#0d111a"/>
+            <circle cx="58" cy="82" r="32" fill="#0d111a"/>
+            <path d="M26,76 Q58,52 90,76" stroke="#ffd166" stroke-width="2.5" fill="none" opacity="0.55"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 3: Falguni Devi Crossing the Rocky Ridge -->
+      <!-- SCENE 3 (Hook - Split-Screen Reveal): 5-Day Countdown Clock vs Mind Labyrinth -->
       <g id="scene-3" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyMiddayHeat)"/>
-          <circle cx="560" cy="260" r="240" fill="url(#glowSunBlaze)" opacity="0.78"/>
-          <!-- Jagged Ridge Slopes -->
-          <path d="M-60,520 L220,420 L480,580 L780,460 L780,1340 L-60,1340 Z" fill="#2d1a14"/>
-          <path d="M-60,720 L280,640 L560,790 L780,740 L780,1340 L-60,1340 Z" fill="url(#rockDark)"/>
-          <!-- Narrow stony footpath -->
-          <path d="M60,750 Q280,680 540,795" stroke="#8c6244" stroke-width="18" stroke-linecap="round" fill="none" opacity="0.6"/>
-          <!-- Falguni Devi carrying water matka & food bundle -->
-          <g class="breath" transform="translate(275,455)">
-            <ellipse cx="42" cy="272" rx="46" ry="10" fill="rgba(0,0,0,0.5)"/>
-            <!-- Saree silhouette -->
-            <path d="M20,120 Q42,110 64,120 L76,265 L10,265 Z" fill="#b83b2a"/>
-            <path d="M18,120 L66,120 L76,188 L12,175 Z" fill="#d9534f"/>
-            <!-- Pallu over shoulder/head -->
-            <path d="M22,60 Q44,38 66,62 L72,136 L20,126 Z" fill="#c94435"/>
-            <circle cx="44" cy="76" r="21" fill="#73452d"/>
-            <!-- Raised arm supporting Matka on head -->
-            <path d="M60,122 L80,82 L64,46" stroke="#73452d" stroke-width="11" stroke-linecap="round" fill="none"/>
-            <!-- Earthen Water Pitcher (Matka) -->
-            <ellipse cx="44" cy="28" rx="22" ry="20" fill="#8d4925"/>
-            <rect x="34" y="4" width="20" height="10" rx="3" fill="#6f3618"/>
-            <!-- Food bundle / tiffin in left hand -->
-            <path d="M22,126 L2,176" stroke="#73452d" stroke-width="10" stroke-linecap="round" fill="none"/>
-            <circle cx="0" cy="186" r="14" fill="#e9c46a"/>
+          <g clip-path="url(#leftHalf)">
+            <rect x="0" y="0" width="360" height="1280" fill="url(#bgDiscipline)"/>
+            <circle cx="180" cy="430" r="190" fill="url(#glowGold)" opacity="0.32"/>
+            <circle cx="180" cy="430" r="115" fill="#0f172a" stroke="#ffd166" stroke-width="6"/>
+            <text x="180" y="405" text-anchor="middle" font-size="68" font-weight="900" fill="#ffd166">5</text>
+            <text x="180" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#e2e8f0">दिन</text>
+            <!-- Swinging Pendulum -->
+            <g id="s3-pendulum" transform="translate(180,545)">
+              <line x1="0" y1="0" x2="0" y2="210" stroke="#cbd5e1" stroke-width="6"/>
+              <circle cx="0" cy="220" r="28" fill="#ffd166" stroke="#78350f" stroke-width="4"/>
+            </g>
           </g>
+          <g clip-path="url(#rightHalf)">
+            <rect x="360" y="0" width="360" height="1280" fill="url(#bgCultFever)"/>
+            <circle cx="540" cy="520" r="210" fill="url(#glowCrimson)" opacity="0.45"/>
+            <path d="M470,680 L470,580 C445,540 445,440 495,400 C540,365 615,385 628,455 C640,515 610,565 585,595 L585,680 Z" fill="#18080e" stroke="#fb7185" stroke-width="3"/>
+            <g id="s3-mind" transform="translate(540,485)">
+              <circle cx="0" cy="0" r="56" fill="none" stroke="#e11d48" stroke-width="4" stroke-dasharray="22 12"/>
+              <circle cx="0" cy="0" r="34" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="14 8"/>
+              <circle cx="0" cy="0" r="12" fill="#fb7185"/>
+            </g>
+          </g>
+          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
         </g>
       </g>
 
-      <!-- SCENE 4: Close-Up — Slipping on Jagged Stones -->
+      <!-- SCENE 4 (Day 1 - Wide Establishing): Cleared Classroom & Discipline Banner -->
       <g id="scene-4" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDuskCrimson)"/>
-          <circle cx="360" cy="520" r="340" fill="url(#glowAmber)" opacity="0.28"/>
-          <!-- Steep diagonal cliff edge -->
-          <polygon points="-60,520 520,760 520,1340 -60,1340" fill="url(#rockDark)"/>
-          <polygon points="320,675 520,760 440,860 260,760" fill="#46352e"/>
-          <!-- Loose rocks & slipping bare foot -->
-          <g transform="translate(215,530) rotate(24)">
-            <path d="M0,0 L46,-25 L75,45 L20,70 Z" fill="#73452d"/>
-            <path d="M18,68 Q75,88 122,68 Q134,54 114,44 L54,42 Z" fill="#825036"/>
-            <path d="M14,64 L126,64" stroke="#b83b2a" stroke-width="5" opacity="0.85"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
+          <circle cx="360" cy="310" r="290" fill="url(#glowWave)" opacity="0.32"/>
+          <!-- Blackboard -->
+          <rect x="90" y="200" width="540" height="270" rx="8" fill="url(#chalkboardGrad)" stroke="#475569" stroke-width="8"/>
+          <g id="s4-banner" transform="translate(360,335)">
+            <rect x="-210" y="-44" width="420" height="88" rx="14" fill="rgba(15,23,42,0.88)" stroke="#38bdf8" stroke-width="3"/>
+            <text x="0" y="14" text-anchor="middle" font-size="38" font-weight="900" fill="#bae6fd">अनुशासन से शक्ति</text>
           </g>
-          <!-- Tumbling Matka & Spilled Water Arc (animated deterministically) -->
-          <g id="scene4-fall">
-            <ellipse cx="470" cy="490" rx="44" ry="40" fill="#8d4925" transform="rotate(35 470 490)"/>
-            <path d="M445,458 L480,445 L495,468 L460,480 Z" fill="#5e2d14"/>
-            <!-- Water splash drops -->
-            <circle cx="430" cy="570" r="9" fill="#93c5fd" opacity="0.85"/>
-            <circle cx="495" cy="610" r="12" fill="#bfdbfe" opacity="0.8"/>
-            <circle cx="540" cy="555" r="7" fill="#93c5fd" opacity="0.85"/>
-            <circle cx="462" cy="655" r="8" fill="#60a5fa" opacity="0.75"/>
+          <!-- Floor & Ordered Desks -->
+          <polygon points="-40,740 760,740 820,1320 -100,1320" fill="#0d131d"/>
+          <g fill="#1e293b" stroke="#334155" stroke-width="2">
+            <rect x="95" y="750" width="115" height="65" rx="6"/><rect x="302" y="750" width="115" height="65" rx="6"/><rect x="510" y="750" width="115" height="65" rx="6"/>
+            <rect x="70" y="855" width="130" height="72" rx="6"/><rect x="295" y="855" width="130" height="72" rx="6"/><rect x="520" y="855" width="130" height="72" rx="6"/>
           </g>
-          <!-- Rolling jagged stones -->
-          <polygon id="pebble-1" points="350,740 385,728 398,758 362,768" fill="#57433a"/>
-          <polygon id="pebble-2" points="420,810 446,798 458,824 430,835" fill="#44332c"/>
+          <!-- Ron Jones Commanding at Podium -->
+          <g class="breath" transform="translate(310,490)">
+            <rect x="18" y="130" width="64" height="135" fill="#1e293b"/>
+            <path d="M22,60 L78,60 L82,135 L18,135 Z" fill="#0f172a"/>
+            <circle cx="50" cy="34" r="22" fill="#0f172a"/>
+          </g>
         </g>
       </g>
 
-      <!-- SCENE 5: Desperate Race Along Winding 55 km Road at Dusk -->
+      <!-- SCENE 5 (Day 1 - Close-Up Prop): Rigid Upright Spine & Flat Feet Posture -->
       <g id="scene-5" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDuskCrimson)"/>
-          <circle cx="580" cy="360" r="240" fill="url(#glowHospital)" opacity="0.55"/>
-          <!-- Dark Mountain Silhouette -->
-          <path d="M-60,640 L180,320 L420,520 L620,380 L780,620 L780,1080 L-60,1080 Z" fill="#180d0d"/>
-          <!-- Endless winding road ribbon -->
-          <path d="M-40,940 Q260,880 340,780 T560,680 L740,650" stroke="#4f2d28" stroke-width="46" fill="none"/>
-          <path d="M-40,940 Q260,880 340,780 T560,680 L740,650" stroke="#7d4a40" stroke-width="4" stroke-dasharray="18 14" fill="none" opacity="0.7"/>
-          <!-- Dashrath pulling makeshift wooden cart/stretcher silhouette -->
-          <g transform="translate(215,720)">
-            <ellipse cx="75" cy="145" rx="95" ry="14" fill="rgba(0,0,0,0.6)"/>
-            <!-- Cart -->
-            <rect x="65" y="92" width="115" height="16" rx="4" fill="#3a2319"/>
-            <path d="M72,92 Q122,74 172,92 Z" fill="#9c2b2e"/>
-            <circle cx="122" cy="120" r="24" fill="none" stroke="#23140e" stroke-width="6"/>
-            <!-- Dashrath pulling forward -->
-            <path d="M22,42 L48,42 L56,102 L42,138 L28,138 L34,102 L22,138 L8,138 Z" fill="#140c0b"/>
-            <circle cx="38" cy="26" r="14" fill="#140c0b"/>
-            <line x1="36" y1="68" x2="72" y2="96" stroke="#140c0b" stroke-width="7" stroke-linecap="round"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
+          <circle cx="360" cy="520" r="300" fill="url(#glowWave)" opacity="0.26"/>
+          <!-- Chair & Desk Side Profile -->
+          <rect x="210" y="620" width="145" height="22" rx="4" fill="#334155"/>
+          <rect x="210" y="430" width="22" height="200" rx="4" fill="#334155"/>
+          <line x1="220" y1="642" x2="220" y2="835" stroke="#475569" stroke-width="12"/>
+          <line x1="342" y1="642" x2="342" y2="835" stroke="#475569" stroke-width="12"/>
+          <rect x="405" y="545" width="155" height="20" rx="4" fill="#475569"/>
+          <line x1="530" y1="565" x2="530" y2="835" stroke="#334155" stroke-width="12"/>
+          <!-- Upright Seated Student Silhouette -->
+          <g class="breath" transform="translate(235,280)">
+            <circle cx="62" cy="46" r="34" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
+            <path d="M32,95 L92,95 L98,340 L26,340 Z" fill="#0f172a"/>
+            <path d="M96,305 L195,305 L205,540 L170,540 L165,345 L42,345 Z" fill="#182235"/>
+          </g>
+          <!-- Animated Vertical Spine Alignment Line -->
+          <line id="s5-spine" x1="297" y1="265" x2="297" y2="625" stroke="#38bdf8" stroke-width="5" stroke-dasharray="360" stroke-dashoffset="360"/>
+          <!-- Floor Alignment Markers -->
+          <g id="s5-floor">
+            <line x1="120" y1="838" x2="600" y2="838" stroke="#ffd166" stroke-width="4" opacity="0.85"/>
+            <rect x="390" y="815" width="66" height="22" rx="6" fill="#38bdf8" opacity="0.8"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 6: Grief Inside Dim Mud Hut by Flickering Diya -->
+      <!-- SCENE 6 (Day 1 - OTS / Silhouette): 3-Second Seating Drill Stopwatch -->
       <g id="scene-6" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#hutInterior)"/>
-          <!-- Hut Wall Texture Lines -->
-          <rect x="55" y="170" width="610" height="780" fill="none" stroke="rgba(255,183,3,0.08)" stroke-width="2"/>
-          <!-- Warm Flickering Diya Glow -->
-          <circle id="diya-halo" cx="220" cy="705" r="230" fill="url(#glowLantern)" opacity="0.82"/>
-          <!-- Wooden Charpai (Cot) with draped cloth -->
-          <g transform="translate(245,620)">
-            <rect x="0" y="95" width="335" height="22" rx="4" fill="#3d2618"/>
-            <rect x="18" y="117" width="14" height="72" fill="#2b1a10"/>
-            <rect x="303" y="117" width="14" height="72" fill="#2b1a10"/>
-            <path d="M18,95 Q95,48 210,55 Q295,62 325,95 Z" fill="#8b7d77"/>
-            <path d="M20,95 Q95,60 205,68 L320,95 Z" fill="#524642" opacity="0.5"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <circle cx="360" cy="400" r="250" fill="url(#glowGold)" opacity="0.34"/>
+          <!-- Stopwatch Dial -->
+          <circle cx="360" cy="400" r="175" fill="#0b111c" stroke="#475569" stroke-width="14"/>
+          <circle cx="360" cy="400" r="145" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8"/>
+          <circle id="s6-arc" cx="360" cy="400" r="145" fill="none" stroke="#ffd166" stroke-width="10" stroke-dasharray="911" stroke-dashoffset="911" transform="rotate(-90 360 400)"/>
+          <g id="s6-hand" transform="translate(360,400)">
+            <line x1="0" y1="15" x2="0" y2="-122" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
+            <circle cx="0" cy="0" r="12" fill="#ffd166"/>
           </g>
-          <!-- Grieving Dashrath kneeling quietly beside cot -->
-          <g class="breath" transform="translate(155,630)">
-            <path d="M18,75 Q45,55 74,78 L86,178 L12,178 Z" fill="#1c120e"/>
-            <circle cx="48" cy="48" r="22" fill="#1c120e"/>
-            <!-- Bowed arms resting on cot edge -->
-            <path d="M62,84 L108,108" stroke="#2d1d16" stroke-width="14" stroke-linecap="round"/>
-          </g>
-          <!-- Earthen Diya on floor -->
-          <g transform="translate(200,795)">
-            <path d="M0,12 Q20,28 40,12 Z" fill="#8d4925"/>
-            <path d="M20,10 Q28,-8 20,-18 Q12,-8 20,10 Z" fill="#ffd166" filter="url(#softGlow)"/>
+          <text x="360" y="485" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166">3 SEC</text>
+          <!-- Row of Student Head/Shoulder Silhouettes Below -->
+          <g class="breath" fill="#070a11">
+            <rect x="85" y="710" width="120" height="220" rx="18"/><circle cx="145" cy="665" r="36"/>
+            <rect x="300" y="710" width="120" height="220" rx="18"/><circle cx="360" cy="665" r="36"/>
+            <rect x="515" y="710" width="120" height="220" rx="18"/><circle cx="575" cy="665" r="36"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 7: Confronting the Mountain at Midnight -->
+      <!-- SCENE 7 (Day 1 - Wide Establishing): Synchronized Machine Classroom -->
       <g id="scene-7" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyNightMoon)"/>
-          <!-- Stars -->
-          <g fill="#e2e8f0" opacity="0.72">
-            <circle cx="110" cy="210" r="2"/><circle cx="240" cy="175" r="1.8"/><circle cx="380" cy="230" r="2.2"/>
-            <circle cx="520" cy="190" r="1.6"/><circle cx="620" cy="260" r="2"/><circle cx="155" cy="310" r="1.5"/>
-          </g>
-          <!-- Full Moon & Cool Halo -->
-          <circle cx="560" cy="265" r="210" fill="url(#glowMoon)"/>
-          <circle cx="560" cy="265" r="44" fill="#f1f5f9"/>
-          <!-- Colossal 300-ft Vertical Rock Wall -->
-          <path d="M195,910 L230,275 L340,165 L455,190 L555,340 L630,910 Z" fill="url(#rockNight)"/>
-          <path d="M340,165 L455,190 L430,520 L380,910 L270,910 Z" fill="#0b1019" opacity="0.68"/>
-          <path d="M230,275 L340,165 L350,410 L250,620 Z" fill="#60a5fa" opacity="0.14"/>
-          <!-- Ground -->
-          <path d="M-60,895 Q360,870 780,905 L780,1340 L-60,1340 Z" fill="#070a12"/>
-          <!-- Tiny yet unbreakable Dashrath standing alone facing rock -->
-          <g class="breath" transform="translate(135,775)">
-            <ellipse cx="22" cy="126" rx="28" ry="6" fill="rgba(0,0,0,0.65)"/>
-            <rect x="12" y="44" width="20" height="78" rx="4" fill="#090d16"/>
-            <circle cx="22" cy="30" r="11" fill="#090d16"/>
-            <path d="M12,44 L32,44 L34,88 L10,88 Z" stroke="#93c5fd" stroke-width="1.5" fill="none" opacity="0.45"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
+          <polygon points="360,120 80,860 640,860" fill="url(#beamColdGrad)" opacity="0.55"/>
+          <!-- Precision Laser Grid & Synchronized Seated Students -->
+          <g id="s7-rows">
+            <g stroke="#38bdf8" stroke-width="1.8" opacity="0.45">
+              <line x1="120" y1="320" x2="600" y2="320"/><line x1="100" y1="500" x2="620" y2="500"/><line x1="80" y1="680" x2="640" y2="680"/>
+              <line x1="200" y1="240" x2="155" y2="820"/><line x1="360" y1="240" x2="360" y2="820"/><line x1="520" y1="240" x2="565" y2="820"/>
+            </g>
+            <g fill="#0b111a" stroke="#38bdf8" stroke-width="1.5">
+              <circle cx="200" cy="300" r="22"/><rect x="174" y="326" width="52" height="70" rx="8"/>
+              <circle cx="360" cy="300" r="22"/><rect x="334" y="326" width="52" height="70" rx="8"/>
+              <circle cx="520" cy="300" r="22"/><rect x="494" y="326" width="52" height="70" rx="8"/>
+              <circle cx="180" cy="475" r="26"/><rect x="148" y="505" width="64" height="84" rx="8"/>
+              <circle cx="360" cy="475" r="26"/><rect x="328" y="505" width="64" height="84" rx="8"/>
+              <circle cx="540" cy="475" r="26"/><rect x="508" y="505" width="64" height="84" rx="8"/>
+              <circle cx="160" cy="655" r="30"/><rect x="122" y="690" width="76" height="100" rx="10"/>
+              <circle cx="360" cy="655" r="30"/><rect x="322" y="690" width="76" height="100" rx="10"/>
+              <circle cx="560" cy="655" r="30"/><rect x="522" y="690" width="76" height="100" rx="10"/>
+            </g>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 8: Selling His Goats in Morning Courtyard -->
+      <!-- SCENE 8 (Day 1 - Close-Up Prop): "Mr. Jones" Three-Word Speech Rule -->
       <g id="scene-8" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyGolden)"/>
-          <circle cx="150" cy="280" r="260" fill="url(#glowAmber)" opacity="0.58"/>
-          <path d="M-60,820 Q360,790 780,830 L780,1340 L-60,1340 Z" fill="#21140d"/>
-          <!-- Village Tree & Hut backdrop -->
-          <path d="M520,825 L540,420 M540,560 L640,470 M530,520 L430,450" stroke="#1c110b" stroke-width="16" stroke-linecap="round" fill="none"/>
-          <ellipse cx="540" cy="410" rx="150" ry="85" fill="#1f1710" opacity="0.88"/>
-          <!-- Two Goat Silhouettes led right -->
-          <g transform="translate(365,695)">
-            <!-- Goat 1 -->
-            <rect x="18" y="44" width="68" height="36" rx="14" fill="#2b211d"/>
-            <rect x="24" y="76" width="8" height="44" fill="#2b211d"/>
-            <rect x="72" y="76" width="8" height="44" fill="#2b211d"/>
-            <path d="M78,52 L98,28 L112,34 L94,62 Z" fill="#2b211d"/>
-            <path d="M92,26 Q86,12 76,14" stroke="#d4a373" stroke-width="3" fill="none"/>
-            <!-- Goat 2 -->
-            <g transform="translate(92,16) scale(0.85)">
-              <rect x="18" y="44" width="68" height="36" rx="14" fill="#3a2c26"/>
-              <rect x="24" y="76" width="8" height="44" fill="#3a2c26"/>
-              <rect x="72" y="76" width="8" height="44" fill="#3a2c26"/>
-              <path d="M78,52 L98,28 L112,34 L94,62 Z" fill="#3a2c26"/>
-            </g>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <circle cx="360" cy="480" r="280" fill="url(#glowWave)" opacity="0.35"/>
+          <rect x="95" y="250" width="530" height="170" rx="20" fill="#0d1726" stroke="#38bdf8" stroke-width="3"/>
+          <text x="360" y="322" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166">"MR. JONES..."</text>
+          <text x="360" y="378" text-anchor="middle" font-size="30" font-weight="800" fill="#bae6fd">सिर्फ़ 3 शब्द</text>
+          <!-- Animated Acoustic Meter Bars -->
+          <g transform="translate(215,520)" fill="#38bdf8">
+            <rect id="s8-bar1" x="0" y="40" width="36" height="120" rx="8"/>
+            <rect id="s8-bar2" x="64" y="10" width="36" height="150" rx="8" fill="#ffd166"/>
+            <rect id="s8-bar3" x="128" y="0" width="36" height="160" rx="8"/>
+            <rect id="s8-bar4" x="192" y="20" width="36" height="140" rx="8" fill="#ffd166"/>
+            <rect id="s8-bar5" x="256" y="45" width="36" height="115" rx="8"/>
           </g>
-          <!-- Dashrath's outstretched palm with silver coins -->
-          <g transform="translate(145,515)">
-            <circle cx="95" cy="115" r="110" fill="url(#glowAmber)" opacity="0.48"/>
-            <path d="M-80,190 L65,120 L135,122 L150,136 L75,154 L-70,235 Z" fill="#73452d"/>
-            <!-- Coins gleaming -->
-            <ellipse cx="95" cy="114" rx="16" ry="7" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2"/>
-            <ellipse cx="116" cy="106" rx="15" ry="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="2"/>
-            <ellipse cx="82" cy="102" rx="14" ry="6" fill="#cbd5e1" stroke="#64748b" stroke-width="2"/>
+          <!-- Three Discrete Word Blocks -->
+          <g transform="translate(115,740)">
+            <rect x="0" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
+            <rect x="172" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
+            <rect x="344" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
+            <text x="72" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">1</text>
+            <text x="244" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">2</text>
+            <text x="416" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">3</text>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 9: Macro Close-Up — Hammer & Chisel (छैनी और हथौड़ा) -->
+      <!-- SCENE 9 (Day 1 - OTS / Silhouette): Hesitant Student Conforming Under Peer Gaze -->
       <g id="scene-9" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#macroStudio)"/>
-          <circle cx="360" cy="540" r="320" fill="url(#glowAmber)" opacity="0.52"/>
-          <!-- Rough Stone Pedestal -->
-          <path d="M60,720 L140,625 L580,625 L660,720 L660,960 L60,960 Z" fill="url(#rockDark)"/>
-          <path d="M140,625 L580,625 L520,670 L180,670 Z" fill="#524037"/>
-          <!-- Heavy Iron Hammer (हथौड़ा) -->
-          <g transform="translate(155,465) rotate(-14)">
-            <rect x="50" y="72" width="330" height="28" rx="10" fill="url(#woodGrad)"/>
-            <rect x="18" y="18" width="94" height="122" rx="10" fill="url(#steelGrad)" stroke="#cbd5e1" stroke-width="2"/>
-            <rect x="26" y="26" width="16" height="106" fill="#ffffff" opacity="0.22"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <circle id="s9-spot" cx="360" cy="490" r="240" fill="url(#glowGold)" opacity="0.45"/>
+          <!-- Dark Conforming Foreground Silhouettes Left & Right -->
+          <g fill="#06080d">
+            <circle cx="115" cy="495" r="46"/><rect x="45" y="555" width="140" height="390" rx="22"/>
+            <circle cx="605" cy="495" r="46"/><rect x="535" y="555" width="140" height="390" rx="22"/>
           </g>
-          <!-- Sharp Forged Steel Chisel (छैनी) -->
-          <g transform="translate(275,565) rotate(12)">
-            <polygon points="0,12 220,6 270,22 220,38 0,32" fill="url(#steelGrad)" stroke="#e2e8f0" stroke-width="2"/>
-            <line x1="20" y1="18" x2="215" y2="14" stroke="#ffffff" stroke-width="2.5" opacity="0.5"/>
+          <!-- Hesitant Student Center Grounded -->
+          <g class="breath" transform="translate(290,410)">
+            <circle cx="70" cy="70" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
+            <path d="M18,124 Q70,112 122,124 L132,390 L8,390 Z" fill="#1e293b"/>
+            <path d="M36,62 Q70,38 104,62" stroke="#ffd166" stroke-width="2" fill="none" opacity="0.45"/>
           </g>
-          <!-- Prop Label Accent -->
-          <text x="360" y="810" text-anchor="middle" font-size="34" font-weight="900" fill="#ffd166" opacity="0.9">छैनी और हथौड़ा</text>
         </g>
       </g>
 
-      <!-- SCENE 10: First Strike at the 300-ft Cliff Wall -->
+      <!-- SCENE 10 (Day 1 - Split-Screen Reveal): Expected Revolt vs Craving Stricter Rules -->
       <g id="scene-10" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDawn)"/>
-          <!-- Towering 300-ft Cliff on Right -->
-          <path d="M310,910 L335,230 L470,135 L680,155 L780,290 L780,910 Z" fill="url(#rockDark)"/>
-          <path d="M335,230 L470,135 L460,540 L370,910 L310,910 Z" fill="#46352d" opacity="0.65"/>
-          <!-- Ground -->
-          <path d="M-60,880 Q360,855 780,895 L780,1340 L-60,1340 Z" fill="#17100c"/>
-          <!-- Grounded Dashrath striking rock -->
-          <g class="breath" transform="translate(175,620)">
-            <ellipse cx="45" cy="265" rx="58" ry="12" fill="rgba(0,0,0,0.55)"/>
-            <path d="M22,145 L72,145 L84,258 L62,258 L46,188 L26,258 L6,258 Z" fill="#d6ccc2"/>
-            <path d="M18,75 Q46,66 76,78 L72,148 L22,148 Z" fill="#6b422b"/>
-            <circle cx="48" cy="46" r="22" fill="#6b422b"/>
-            <path d="M26,42 Q48,20 70,42 Z" fill="#1c1411"/>
-            <!-- Left hand holding chisel steady on cliff -->
-            <path d="M68,90 L132,96" stroke="#6b422b" stroke-width="11" stroke-linecap="round"/>
-            <line x1="126" y1="98" x2="164" y2="92" stroke="#cbd5e1" stroke-width="6" stroke-linecap="round"/>
-            <!-- Right arm & hammer animated smoothly via JS (#strike-arm-10) -->
-            <g id="strike-arm-10" transform="translate(36,84)">
-              <path d="M0,0 L48,-48 L96,4" stroke="#6b422b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
-              <line x1="94" y1="4" x2="112" y2="-36" stroke="#7f4f24" stroke-width="6"/>
-              <rect x="96" y="-52" width="32" height="18" rx="3" fill="#cbd5e1"/>
+          <g clip-path="url(#leftHalf)">
+            <rect x="0" y="0" width="360" height="1280" fill="#12141c"/>
+            <text x="180" y="255" text-anchor="middle" font-size="28" font-weight="800" fill="#94a3b8">उम्मीद: विरोध</text>
+            <!-- Crossed-out Protest Fist -->
+            <rect x="145" y="470" width="70" height="170" rx="14" fill="#334155"/>
+            <rect x="130" y="405" width="100" height="80" rx="16" fill="#475569"/>
+            <line x1="90" y1="360" x2="270" y2="670" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+            <line x1="270" y1="360" x2="90" y2="670" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
+          </g>
+          <g clip-path="url(#rightHalf)">
+            <rect x="360" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
+            <circle cx="540" cy="520" r="210" fill="url(#glowWave)" opacity="0.45"/>
+            <text x="540" y="255" text-anchor="middle" font-size="28" font-weight="800" fill="#bae6fd">हक़ीक़त: और नियम</text>
+            <!-- Gauge Meter -->
+            <path d="M425,585 A115,115 0 0,1 655,585" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
+            <path d="M425,585 A115,115 0 0,1 655,585" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
+            <g id="s10-needle" transform="translate(540,585)">
+              <polygon points="-7,0 0,-106 7,0" fill="#ffd166"/>
+              <circle cx="0" cy="0" r="14" fill="#ffd166"/>
             </g>
           </g>
-          <!-- Impact Spark Flash -->
-          <g id="spark-10" transform="translate(340,712)" opacity="0">
-            <circle cx="0" cy="0" r="36" fill="url(#glowSunBlaze)"/>
-            <line x1="-26" y1="-22" x2="22" y2="18" stroke="#ffd166" stroke-width="3"/>
-            <line x1="-24" y1="20" x2="26" y2="-24" stroke="#fff3b0" stroke-width="3"/>
-          </g>
+          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
         </g>
       </g>
 
-      <!-- SCENE 11: Villagers Mocking in Foreground Shadow -->
+      <!-- SCENE 11 (Day 2 - Wide Establishing): Tuesday Morning Eerie Silence -->
       <g id="scene-11" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyGolden)"/>
-          <circle cx="520" cy="300" r="240" fill="url(#glowAmber)" opacity="0.62"/>
-          <!-- Distant Mountain & tiny lone Dashrath working in bright light -->
-          <path d="M350,760 L440,360 L580,290 L760,440 L760,820 Z" fill="url(#rockSunlit)"/>
-          <g transform="translate(390,680) scale(0.45)">
-            <rect x="0" y="40" width="26" height="86" fill="#2c1d18"/>
-            <circle cx="13" cy="24" r="14" fill="#2c1d18"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
+          <circle cx="360" cy="240" r="240" fill="url(#glowWave)" opacity="0.3"/>
+          <!-- School Wall Bell -->
+          <circle cx="360" cy="220" r="56" fill="#334155" stroke="#94a3b8" stroke-width="4"/>
+          <g id="s11-bell" transform="translate(360,220)">
+            <line x1="0" y1="0" x2="0" y2="85" stroke="#cbd5e1" stroke-width="5"/>
+            <circle cx="0" cy="85" r="10" fill="#ffd166"/>
           </g>
-          <!-- Ground -->
-          <path d="M-60,790 Q360,765 780,820 L780,1340 L-60,1340 Z" fill="#17100c"/>
-          <!-- Foreground Villagers pointing & laughing (dark silhouettes) -->
-          <g class="breath" transform="translate(65,530)">
-            <!-- Villager 1 pointing toward mountain -->
-            <ellipse cx="60" cy="340" rx="54" ry="12" fill="rgba(0,0,0,0.55)"/>
-            <path d="M30,130 L85,130 L92,330 L64,330 L56,220 L42,330 L18,330 Z" fill="#120c0a"/>
-            <circle cx="56" cy="88" r="28" fill="#120c0a"/>
-            <path d="M78,142 L175,112" stroke="#120c0a" stroke-width="14" stroke-linecap="round"/>
-            <!-- Villager 2 whispering -->
-            <path d="M125,155 L178,155 L186,335 L118,335 Z" fill="#1b120e"/>
-            <circle cx="152" cy="116" r="25" fill="#1b120e"/>
-            <!-- Villager 3 -->
-            <path d="M210,165 L260,165 L268,340 L204,340 Z" fill="#140d0a"/>
-            <circle cx="236" cy="128" r="24" fill="#140d0a"/>
+          <!-- Empty Podium Left & Rigidly Seated Class -->
+          <rect x="85" y="470" width="110" height="210" fill="#0f172a" stroke="#1e293b" stroke-width="3"/>
+          <g class="breath" fill="#080e1d" stroke="#38bdf8" stroke-width="1.5">
+            <circle cx="290" cy="510" r="26"/><rect x="256" y="542" width="68" height="140" rx="10"/>
+            <circle cx="415" cy="510" r="26"/><rect x="381" y="542" width="68" height="140" rx="10"/>
+            <circle cx="540" cy="510" r="26"/><rect x="506" y="542" width="68" height="140" rx="10"/>
+            <circle cx="355" cy="650" r="30"/><rect x="315" y="688" width="80" height="160" rx="12"/>
+            <circle cx="490" cy="650" r="30"/><rect x="450" y="688" width="80" height="160" rx="12"/>
           </g>
+          <text x="360" y="160" text-anchor="middle" font-size="26" font-weight="800" fill="#bae6fd">मंगलवार • बिना कहे सन्नाटा</text>
         </g>
       </g>
 
-      <!-- SCENE 12: Scorching Afternoon Sun & Heat Waves -->
+      <!-- SCENE 12 (Day 2 - Close-Up Prop): Chalkboard Drawing 3 White Waves -->
       <g id="scene-12" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyMiddayHeat)"/>
-          <circle id="sun-blaze-12" cx="360" cy="230" r="280" fill="url(#glowSunBlaze)"/>
-          <circle cx="360" cy="230" r="68" fill="#fffbeb"/>
-          <!-- Intense Vertical Heat Rays -->
-          <polygon points="360,230 90,940 240,940" fill="url(#sunBeamGrad)" opacity="0.75"/>
-          <polygon points="360,230 480,940 630,940" fill="url(#sunBeamGrad)" opacity="0.75"/>
-          <!-- Sun-baked Canyon Rock -->
-          <path d="M380,890 L440,380 L610,300 L780,450 L780,1040 L-60,1040 L-60,840 Z" fill="url(#rockSunlit)"/>
-          <path d="M-60,845 Q360,810 780,875 L780,1340 L-60,1340 Z" fill="#2b140a"/>
-          <!-- Animated Heat Shimmer Lines -->
-          <g id="heat-waves-12" stroke="#fde68a" stroke-width="2.5" fill="none" opacity="0.35">
-            <path d="M120,560 Q180,545 240,560 T360,560"/>
-            <path d="M200,640 Q260,625 320,640 T440,640"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
+          <!-- Huge Classroom Chalkboard -->
+          <rect x="48" y="210" width="624" height="580" rx="10" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="16"/>
+          <circle cx="360" cy="430" r="260" fill="url(#glowWave)" opacity="0.22"/>
+          <!-- Three Sweeping White Chalk Waves (Animated via stroke-dashoffset) -->
+          <g fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round">
+            <path id="s12-w1" d="M125,400 Q240,285 360,390 T595,355" stroke-dasharray="560" stroke-dashoffset="560"/>
+            <path id="s12-w2" d="M125,470 Q240,355 360,460 T595,425" stroke-dasharray="560" stroke-dashoffset="560" stroke="#bae6fd"/>
+            <path id="s12-w3" d="M125,540 Q240,425 360,530 T595,495" stroke-dasharray="560" stroke-dashoffset="560" stroke="#7dd3fc"/>
           </g>
-          <!-- Grounded Dashrath wiping brow / standing firm on sunlit ledge -->
-          <g class="breath" transform="translate(225,585)">
-            <ellipse cx="42" cy="255" rx="52" ry="11" fill="rgba(0,0,0,0.55)"/>
-            <path d="M20,135 L68,135 L76,248 L54,248 L42,182 L26,248 L8,248 Z" fill="#e6ccb2"/>
-            <path d="M18,68 Q44,60 70,70 L66,138 L22,138 Z" fill="#5e3722"/>
-            <circle cx="44" cy="42" r="21" fill="#5e3722"/>
-            <!-- Gamcha tied as headcloth against heat -->
-            <path d="M22,38 Q44,14 66,38 L70,48 L18,48 Z" fill="#d9534f"/>
-            <path d="M62,78 L98,138" stroke="#5e3722" stroke-width="10" stroke-linecap="round"/>
-            <line x1="94" y1="138" x2="108" y2="232" stroke="#7f4f24" stroke-width="7" stroke-linecap="round"/>
-          </g>
+          <!-- Moving Chalk Tip Highlight -->
+          <circle id="s12-chalk" cx="125" cy="400" r="10" fill="#ffffff"/>
+          <text x="360" y="650" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd166">अनुशासन से शक्ति • एकता से शक्ति</text>
+          <rect x="190" y="772" width="110" height="14" rx="4" fill="#f8fafc"/>
         </g>
       </g>
 
-      <!-- SCENE 13: Macro Close-Up — Calloused & Bleeding Hands -->
+      <!-- SCENE 13 (Day 2 - OTS / Silhouette): Inventing the Curved-Hand Wave Salute -->
       <g id="scene-13" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#macroStudio)"/>
-          <circle cx="360" cy="540" r="300" fill="url(#glowAmber)" opacity="0.35"/>
-          <circle cx="360" cy="580" r="220" fill="url(#glowHospital)" opacity="0.18"/>
-          <!-- Rough Rock Surface Backdrop -->
-          <path d="M-40,760 L760,720 L760,1340 L-40,1340 Z" fill="url(#rockDark)"/>
-          <!-- Wooden Hammer Handle diagonally across frame -->
-          <g transform="translate(110,640) rotate(-26)">
-            <rect x="0" y="0" width="540" height="44" rx="16" fill="url(#woodGrad)"/>
-            <!-- Cloth wrap around grip -->
-            <rect x="190" y="-3" width="130" height="50" rx="6" fill="#d6ccc2"/>
-            <line x1="215" y1="-3" x2="215" y2="47" stroke="#8b5a2b" stroke-width="3"/>
-            <line x1="255" y1="-3" x2="255" y2="47" stroke="#8b5a2b" stroke-width="3"/>
-            <line x1="295" y1="-3" x2="295" y2="47" stroke="#8b5a2b" stroke-width="3"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
+          <circle cx="420" cy="450" r="290" fill="url(#glowWave)" opacity="0.45"/>
+          <!-- Ron Jones Upper Silhouette -->
+          <g class="breath" transform="translate(170,350)">
+            <circle cx="110" cy="85" r="44" fill="#070c18" stroke="#38bdf8" stroke-width="2"/>
+            <path d="M40,150 Q110,132 185,150 L205,530 L20,530 Z" fill="#070c18"/>
+            <!-- Curved Wave Salute Arm -->
+            <g id="s13-arm" transform="translate(175,215)">
+              <path d="M0,0 L72,-45 Q138,-105 178,-55 Q195,-28 165,-10 L82,22 Z" fill="#0d172a" stroke="#7dd3fc" stroke-width="3"/>
+            </g>
           </g>
-          <!-- Weathered Gripping Fingers & Knuckles -->
-          <g transform="translate(275,455) rotate(-26)">
-            <path d="M-20,95 Q10,30 65,30 L165,30 Q195,30 195,62 L195,128 Q195,155 155,155 L25,155 Z" fill="#6b422b"/>
-            <!-- Knuckle lines & red blood/blister marks -->
-            <rect x="42" y="44" width="26" height="56" rx="11" fill="#7c4d34" stroke="#422518" stroke-width="2"/>
-            <rect x="76" y="40" width="26" height="60" rx="11" fill="#7c4d34" stroke="#422518" stroke-width="2"/>
-            <rect x="110" y="42" width="26" height="58" rx="11" fill="#7c4d34" stroke="#422518" stroke-width="2"/>
-            <rect x="144" y="48" width="24" height="52" rx="10" fill="#7c4d34" stroke="#422518" stroke-width="2"/>
-            <!-- Subtle crimson scrapes -->
-            <path d="M50,62 Q64,74 72,66" stroke="#b91c1c" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <path d="M114,72 Q128,82 140,76" stroke="#dc2626" stroke-width="5" stroke-linecap="round" fill="none"/>
-            <circle cx="90" cy="84" r="7" fill="#991b1b" opacity="0.85"/>
-          </g>
+          <!-- Glowing Wave Salute Arc -->
+          <path id="s13-arc" d="M295,620 Q395,520 515,435" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
         </g>
       </g>
 
-      <!-- SCENE 14: Night Work Under Glowing Brass Hurricane Lantern -->
+      <!-- SCENE 14 (Day 2 - Wide Establishing): Whole Class Saluting in Unison -->
       <g id="scene-14" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyNightMoon)"/>
-          <!-- Starry midnight sky -->
-          <g fill="#cbd5e1" opacity="0.65">
-            <circle cx="110" cy="200" r="2"/><circle cx="210" cy="260" r="1.5"/><circle cx="310" cy="180" r="2.2"/>
-            <circle cx="460" cy="230" r="1.8"/><circle cx="620" cy="195" r="2"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
+          <!-- Concentric Pulsing Wave Rings -->
+          <g fill="none" stroke="#38bdf8">
+            <circle id="s14-ring1" cx="360" cy="460" r="140" stroke-width="4" opacity="0.5"/>
+            <circle id="s14-ring2" cx="360" cy="460" r="240" stroke-width="3" opacity="0.32"/>
+            <circle id="s14-ring3" cx="360" cy="460" r="340" stroke-width="2" opacity="0.18"/>
           </g>
-          <!-- Carved Rock Wall on Left/Right -->
-          <path d="M380,920 L420,280 L580,220 L760,340 L760,920 Z" fill="url(#rockNight)"/>
-          <path d="M-60,895 Q360,870 780,910 L780,1340 L-60,1340 Z" fill="#070a11"/>
-          <!-- Hanging Lantern Pole & Glowing Radial Halo -->
-          <circle id="lantern-halo-14" cx="255" cy="490" r="280" fill="url(#glowLantern)"/>
-          <line x1="150" y1="895" x2="150" y2="395" stroke="#3b2618" stroke-width="10"/>
-          <line x1="150" y1="400" x2="255" y2="400" stroke="#3b2618" stroke-width="8"/>
-          <line x1="255" y1="400" x2="255" y2="445" stroke="#94a3b8" stroke-width="3"/>
-          <!-- Detailed Hurricane Lantern -->
-          <g transform="translate(230,445)">
-            <path d="M12,12 L38,12 L44,24 L6,24 Z" fill="#b45309"/>
-            <ellipse cx="25" cy="46" rx="18" ry="22" fill="#fffbeb" opacity="0.92" filter="url(#softGlow)"/>
-            <path d="M25,54 Q31,40 25,32 Q19,40 25,54 Z" fill="#f97316"/>
-            <rect x="6" y="66" width="38" height="14" rx="4" fill="#92400e"/>
-          </g>
-          <!-- Warm illumination splashed onto rock face -->
-          <path d="M380,920 L420,380 L485,430 L455,920 Z" fill="#ff9f1c" opacity="0.16"/>
-          <!-- Grounded Dashrath silhouette working in lantern light -->
-          <g class="breath" transform="translate(275,625)">
-            <ellipse cx="42" cy="260" rx="54" ry="11" fill="rgba(0,0,0,0.7)"/>
-            <path d="M18,140 L68,140 L76,252 L54,252 L42,186 L28,252 L10,252 Z" fill="#181210"/>
-            <path d="M16,74 Q42,66 70,76 L66,142 L20,142 Z" fill="#231814"/>
-            <circle cx="44" cy="48" r="21" fill="#231814"/>
-            <path d="M64,88 L118,96" stroke="#231814" stroke-width="11" stroke-linecap="round"/>
-            <path d="M34,86 L74,56 L108,84" stroke="#231814" stroke-width="10" stroke-linecap="round" fill="none"/>
-            <!-- Rim highlight from lantern -->
-            <path d="M20,48 Q18,95 22,140" stroke="#ffd166" stroke-width="2.5" fill="none" opacity="0.65"/>
+          <!-- 5 Grounded Students Performing Uniform Curved Salute -->
+          <g class="breath" fill="#060b16" stroke="#7dd3fc" stroke-width="1.5">
+            <g transform="translate(75,540)">
+              <circle cx="40" cy="40" r="24"/><rect x="15" y="70" width="50" height="190" rx="8"/>
+              <path d="M60,85 L95,45 Q115,28 122,45" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(205,520)">
+              <circle cx="40" cy="40" r="26"/><rect x="12" y="72" width="56" height="210" rx="8"/>
+              <path d="M62,88 L98,46 Q118,28 125,46" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(330,505)">
+              <circle cx="42" cy="42" r="28"/><rect x="10" y="76" width="64" height="225" rx="10"/>
+              <path d="M68,94 L106,48 Q128,28 136,48" stroke="#ffd166" stroke-width="12" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(465,520)">
+              <circle cx="40" cy="40" r="26"/><rect x="12" y="72" width="56" height="210" rx="8"/>
+              <path d="M62,88 L98,46 Q118,28 125,46" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
+            </g>
+            <g transform="translate(585,540)">
+              <circle cx="40" cy="40" r="24"/><rect x="15" y="70" width="50" height="190" rx="8"/>
+              <path d="M60,85 L95,45 Q115,28 122,45" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>
+            </g>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 15: Passing Years & Monsoon Storms (1960–1970) -->
+      <!-- SCENE 15 (Day 2 - Close-Up Prop): School Hallway Lockers & Salute Shadows -->
       <g id="scene-15" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyMonsoon)"/>
-          <!-- Storm clouds -->
-          <ellipse cx="220" cy="230" rx="220" ry="75" fill="#1e293b" opacity="0.85"/>
-          <ellipse cx="520" cy="250" rx="240" ry="85" fill="#0f172a" opacity="0.9"/>
-          <!-- Mountain with deepening notch -->
-          <path d="M-60,880 L160,420 L310,310 L360,520 L420,300 L590,410 L780,880 Z" fill="#151d28"/>
-          <!-- Rain Streaks Group (animated smoothly via JS) -->
-          <g id="rain-layer-15" stroke="#93c5fd" stroke-width="2" opacity="0.45"></g>
-          <!-- Ground -->
-          <path d="M-60,865 Q360,840 780,875 L780,1340 L-60,1340 Z" fill="#0a0f16"/>
-          <!-- Dashrath sheltered under notched cliff working relentlessly -->
-          <g class="breath" transform="translate(328,670) scale(0.75)">
-            <rect x="16" y="80" width="44" height="145" rx="6" fill="#0d131c"/>
-            <circle cx="38" cy="54" r="22" fill="#0d131c"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
+          <circle cx="360" cy="240" r="260" fill="url(#glowWave)" opacity="0.28"/>
+          <!-- Row of Steel Lockers -->
+          <g fill="#162235" stroke="#334155" stroke-width="4">
+            <rect x="45" y="250" width="145" height="580" rx="4"/>
+            <rect x="200" y="250" width="145" height="580" rx="4"/>
+            <rect x="355" y="250" width="145" height="580" rx="4"/>
+            <rect x="510" y="250" width="145" height="580" rx="4"/>
           </g>
-          <!-- Subtle Year Marker -->
-          <text x="360" y="255" text-anchor="middle" font-size="34" font-weight="800" fill="#bae6fd" opacity="0.82">1960  →  1970</text>
+          <!-- Locker Vents & Combination Dials -->
+          <g stroke="#475569" stroke-width="3">
+            <line x1="75" y1="295" x2="160" y2="295"/><line x1="75" y1="312" x2="160" y2="312"/>
+            <line x1="230" y1="295" x2="315" y2="295"/><line x1="230" y1="312" x2="315" y2="312"/>
+            <line x1="385" y1="295" x2="470" y2="295"/><line x1="385" y1="312" x2="470" y2="312"/>
+            <line x1="540" y1="295" x2="625" y2="295"/><line x1="540" y1="312" x2="625" y2="312"/>
+          </g>
+          <!-- Passing Student Shadows Gliding Past Lockers -->
+          <g id="s15-pass" opacity="0.68" fill="#040812">
+            <circle cx="140" cy="540" r="34"/><rect x="104" y="580" width="72" height="240" rx="12"/>
+            <path d="M165,615 L210,565 Q232,548 242,566" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
+            <circle cx="340" cy="555" r="34"/><rect x="304" y="595" width="72" height="225" rx="12"/>
+            <path d="M365,625 L410,575 Q432,558 442,576" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
+          </g>
+          <rect x="-60" y="830" width="840" height="500" fill="#070b14"/>
         </g>
       </g>
 
-      <!-- SCENE 16: Halfway Carved — Deep Crack in the Mountain -->
+      <!-- SCENE 16 (Day 2 - OTS / Silhouette): Two Friends Saluting in Corridor -->
       <g id="scene-16" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyGolden)"/>
-          <!-- Glowing Sunset Behind the Deepening Notch -->
-          <circle cx="360" cy="460" r="250" fill="url(#glowAmber)" opacity="0.82"/>
-          <!-- Left & Right Massive Rock Walls with deep central V-notch -->
-          <path d="M-60,880 L-60,340 L180,260 L295,620 L345,740 L260,880 Z" fill="url(#rockDark)"/>
-          <path d="M780,880 L780,320 L540,250 L425,620 L375,740 L460,880 Z" fill="url(#rockDark)"/>
-          <!-- Remaining solid rock bridge at bottom center -->
-          <path d="M250,880 L310,690 L360,660 L410,690 L470,880 Z" fill="#3a2a22"/>
-          <!-- Sunbeams pouring through V-notch -->
-          <polygon points="360,420 270,880 450,880" fill="url(#sunBeamGrad)" opacity="0.85"/>
-          <path d="M-60,870 Q360,850 780,875 L780,1340 L-60,1340 Z" fill="#17100c"/>
-          <!-- Grounded Dashrath silhouette standing inside notch -->
-          <g class="breath" transform="translate(328,690) scale(0.7)">
-            <rect x="20" y="70" width="42" height="150" rx="6" fill="#120b08"/>
-            <circle cx="41" cy="44" r="21" fill="#120b08"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
+          <!-- Perspective Hallway Ceiling Lights -->
+          <polygon points="240,180 480,180 680,920 40,920" fill="#0d1729"/>
+          <polygon points="320,180 400,180 540,920 180,920" fill="url(#beamColdGrad)" opacity="0.5"/>
+          <circle id="s16-link" cx="360" cy="480" r="150" fill="url(#glowWave)" opacity="0.65"/>
+          <!-- Left Student Grounded -->
+          <g class="breath" transform="translate(135,430)">
+            <circle cx="55" cy="52" r="34" fill="#070c17"/>
+            <path d="M12,102 Q55,88 98,102 L106,390 L6,390 Z" fill="#070c17"/>
+            <path d="M92,138 L145,92 Q168,74 176,94" stroke="#38bdf8" stroke-width="14" fill="none" stroke-linecap="round"/>
+          </g>
+          <!-- Right Student Mirror Salute -->
+          <g class="breath" transform="translate(475,430)">
+            <circle cx="55" cy="52" r="34" fill="#070c17"/>
+            <path d="M12,102 Q55,88 98,102 L106,390 L6,390 Z" fill="#070c17"/>
+            <path d="M18,138 L-35,92 Q-58,74 -66,94" stroke="#38bdf8" stroke-width="14" fill="none" stroke-linecap="round"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 17: Extreme Close-Up — Chisel Splitting Stone with Sparks -->
+      <!-- SCENE 17 (Day 2 - Split-Screen Reveal): Loneliness vs Intoxicating Belonging -->
       <g id="scene-17" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#macroStudio)"/>
-          <!-- Jagged Rock Face filling right half -->
-          <path d="M290,140 L760,140 L760,1040 L260,1040 L315,720 L270,540 L330,360 Z" fill="url(#rockDark)"/>
-          <!-- Glowing Fissure / Crack Line -->
-          <path d="M320,540 L420,510 L495,555 L580,520" stroke="#ff9f1c" stroke-width="5" fill="none" opacity="0.8"/>
-          <path d="M420,510 L465,425 L520,380" stroke="#ffd166" stroke-width="3" fill="none" opacity="0.65"/>
-          <!-- Chisel Wedged into Rock -->
-          <g transform="translate(105,515) rotate(8)">
-            <polygon points="0,8 215,12 248,26 215,40 0,44" fill="url(#steelGrad)" stroke="#e2e8f0" stroke-width="2"/>
+          <g clip-path="url(#leftHalf)">
+            <rect x="0" y="0" width="360" height="1280" fill="#0b0e16"/>
+            <circle cx="180" cy="520" r="150" fill="url(#glowColdTV)" opacity="0.14"/>
+            <g class="breath" transform="translate(125,440)">
+              <circle cx="55" cy="55" r="32" fill="#1e293b"/>
+              <path d="M15,105 L95,105 L102,340 L8,340 Z" fill="#1e293b"/>
+            </g>
+            <text x="180" y="260" text-anchor="middle" font-size="26" font-weight="800" fill="#64748b">अकेलापन</text>
           </g>
-          <!-- Hammer Head Striking Back of Chisel (animated cleanly) -->
-          <g id="hammer-17" transform="translate(95,465)">
-            <rect x="-180" y="28" width="170" height="24" rx="8" fill="url(#woodGrad)"/>
-            <rect x="-32" y="-16" width="66" height="114" rx="8" fill="url(#steelGrad)" stroke="#cbd5e1" stroke-width="2"/>
+          <g clip-path="url(#rightHalf)">
+            <rect x="360" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
+            <circle cx="540" cy="520" r="220" fill="url(#glowWave)" opacity="0.5"/>
+            <g id="s17-rings" transform="translate(540,520)" fill="none" stroke="#38bdf8">
+              <circle cx="0" cy="0" r="95" stroke-width="4" stroke-dasharray="28 14"/>
+              <circle cx="0" cy="0" r="145" stroke-width="3" stroke-dasharray="18 12" stroke="#ffd166"/>
+            </g>
+            <g class="breath" transform="translate(485,435)">
+              <circle cx="55" cy="55" r="34" fill="#071024" stroke="#7dd3fc" stroke-width="2"/>
+              <path d="M12,105 L98,105 L106,340 L4,340 Z" fill="#071024"/>
+            </g>
+            <text x="540" y="260" text-anchor="middle" font-size="26" font-weight="800" fill="#bae6fd">एकता का नशा</text>
           </g>
-          <!-- Radial Impact Spark & Stone Chips -->
-          <g id="spark-17" transform="translate(345,540)">
-            <circle cx="0" cy="0" r="88" fill="url(#glowSunBlaze)" opacity="0.85"/>
-            <line x1="-10" y1="-15" x2="72" y2="-75" stroke="#fff3b0" stroke-width="4" stroke-linecap="round"/>
-            <line x1="5" y1="8" x2="88" y2="54" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
-            <line x1="-15" y1="15" x2="-74" y2="68" stroke="#fb8500" stroke-width="3.5" stroke-linecap="round"/>
-            <line x1="-18" y1="-12" x2="-82" y2="-56" stroke="#ffd166" stroke-width="3.5" stroke-linecap="round"/>
-          </g>
+          <rect x="356" y="140" width="8" height="840" rx="4" fill="#38bdf8"/>
         </g>
       </g>
 
-      <!-- SCENE 18: 22 Years of Relentless Grit (1960–1982) -->
+      <!-- SCENE 18 (Day 3 - Wide Establishing): Strength Through Action Podium -->
       <g id="scene-18" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyDawn)"/>
-          <circle cx="360" cy="400" r="290" fill="url(#glowAmber)" opacity="0.68"/>
-          <!-- Deep Carved Pass Silhouettes -->
-          <path d="M-60,920 L-60,240 L210,270 L285,890 Z" fill="#1b1412"/>
-          <path d="M780,920 L780,220 L510,260 L435,890 Z" fill="#1b1412"/>
-          <!-- Thin last wall barrier at bottom center -->
-          <path d="M275,900 L330,730 L390,730 L445,900 Z" fill="#3a2922"/>
-          <path d="M-60,895 Q360,880 780,900 L780,1340 L-60,1340 Z" fill="#110b09"/>
-          <!-- Glowing Milestone Arc -->
-          <path d="M180,360 Q360,245 540,360" stroke="#ffd166" stroke-width="2.5" stroke-dasharray="8 8" fill="none" opacity="0.72"/>
-          <text x="360" y="340" text-anchor="middle" font-size="42" font-weight="900" fill="#fff3b0">1960 — 1982</text>
-          <text x="360" y="388" text-anchor="middle" font-size="26" font-weight="800" fill="#ffd166">22 साल का संघर्ष</text>
-          <!-- Older grey-haired Dashrath grounded at base -->
-          <g class="breath" transform="translate(322,695) scale(0.78)">
-            <rect x="18" y="85" width="44" height="145" fill="#191210"/>
-            <circle cx="40" cy="56" r="22" fill="#3b261b"/>
-            <!-- Silver hair/beard touch -->
-            <path d="M20,48 Q40,26 60,48 Z" fill="#cbd5e1"/>
-            <path d="M26,64 Q40,84 54,64 Z" fill="#cbd5e1"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <circle cx="360" cy="390" r="280" fill="url(#glowCrimson)" opacity="0.38"/>
+          <!-- Geometric Action Crest Assembling -->
+          <g id="s18-crest" transform="translate(360,365)">
+            <polygon points="0,-135 150,95 -150,95" fill="rgba(15,23,42,0.85)" stroke="#fb7185" stroke-width="5"/>
+            <path d="M-85,40 Q0,-20 85,40" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
+            <text x="0" y="145" text-anchor="middle" font-size="36" font-weight="900" fill="#fecdd3">कर्म से ही शक्ति</text>
+          </g>
+          <!-- Lectern & Classroom Silhouettes -->
+          <rect x="295" y="610" width="130" height="230" fill="#14090e" stroke="#881337" stroke-width="3"/>
+          <g class="breath" fill="#0b0508">
+            <circle cx="135" cy="645" r="30"/><rect x="95" y="685" width="80" height="195" rx="10"/>
+            <circle cx="585" cy="645" r="30"/><rect x="545" y="685" width="80" height="195" rx="10"/>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 19: Climax — Massive Rock Splits Open into Sunlight -->
+      <!-- SCENE 19 (Day 3 - Close-Up Prop): Blue Third Wave Membership Cards Fanning Out -->
       <g id="scene-19" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyTriumph)"/>
-          <!-- Blinding Sunrise Burst through Center -->
-          <circle id="breakthrough-sun-19" cx="360" cy="520" r="360" fill="url(#glowSunBlaze)"/>
-          <polygon points="360,500 120,960 600,960" fill="url(#sunBeamGrad)" opacity="0.95"/>
-          <!-- Left & Right Split Cliff Walls -->
-          <path id="cliff-left-19" d="M-60,920 L-60,220 L235,250 L295,900 Z" fill="url(#rockDark)"/>
-          <path id="cliff-right-19" d="M780,920 L780,210 L485,245 L425,900 Z" fill="url(#rockDark)"/>
-          <!-- Falling Boulders & Dust Cloud (animated via JS) -->
-          <g id="debris-19">
-            <polygon points="310,640 355,615 375,660 325,680" fill="#46352d"/>
-            <polygon points="370,715 415,695 430,740 385,755" fill="#362821"/>
-            <circle cx="340" cy="830" r="46" fill="#ffd166" opacity="0.28" filter="url(#softGlow)"/>
-            <circle cx="390" cy="850" r="54" fill="#e9c46a" opacity="0.24" filter="url(#softGlow)"/>
-          </g>
-          <path d="M-60,895 Q360,878 780,900 L780,1340 L-60,1340 Z" fill="#17100c"/>
-          <!-- Triumphant Dashrath silhouetted against brilliant opening -->
-          <g class="breath" transform="translate(318,675) scale(0.82)">
-            <rect x="22" y="88" width="46" height="150" fill="#120b09"/>
-            <circle cx="45" cy="58" r="22" fill="#120b09"/>
-            <path d="M62,102 L106,54" stroke="#120b09" stroke-width="12" stroke-linecap="round"/>
-            <line x1="106" y1="54" x2="122" y2="12" stroke="#120b09" stroke-width="6"/>
-            <rect x="108" y="-2" width="32" height="16" rx="3" fill="#120b09"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
+          <polygon points="-40,680 760,680 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
+          <circle cx="360" cy="480" r="290" fill="url(#glowWave)" opacity="0.38"/>
+          <!-- 5 Membership Cards Fanning Smoothly -->
+          <g transform="translate(360,550)">
+            <g id="s19-c1"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #01</text></g>
+            <g id="s19-c2"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #09</text></g>
+            <g id="s19-c3"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/><path d="M-70,-45 Q0,-95 70,-45" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/><path d="M-70,-15 Q0,-65 70,-15" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><text x="0" y="55" text-anchor="middle" font-size="24" font-weight="900" fill="#ffd166">THIRD WAVE</text><text x="0" y="95" text-anchor="middle" font-size="20" font-weight="700" fill="#dbeafe">MEMBER #14</text></g>
+            <g id="s19-c4"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #21</text></g>
+            <g id="s19-c5"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #28</text></g>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 20: 360-Foot-Long Carved Road Revealed -->
+      <!-- SCENE 20 (Day 3 - OTS / Silhouette): Secret Red "X" Informant Card Reveal -->
       <g id="scene-20" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyTriumph)"/>
-          <circle cx="360" cy="390" r="260" fill="url(#glowAmber)" opacity="0.72"/>
-          <!-- Deep 1-Point Perspective Canyon Corridor -->
-          <polygon points="240,780 480,780 650,980 70,980" fill="url(#earthRoad)"/>
-          <!-- Left Sculpted 30ft Cliff Wall -->
-          <path d="M-60,980 L-60,220 L265,360 L240,780 L70,980 Z" fill="url(#rockSunlit)"/>
-          <path d="M265,360 L240,780 L160,880 L195,430 Z" fill="#1e1511" opacity="0.65"/>
-          <!-- Right Sculpted 30ft Cliff Wall -->
-          <path d="M780,980 L780,210 L455,355 L480,780 L650,980 Z" fill="url(#rockSunlit)"/>
-          <path d="M455,355 L480,780 L560,880 L525,425 Z" fill="#1e1511" opacity="0.65"/>
-          <!-- Distant sunlit green horizon at end of pass -->
-          <path d="M240,780 Q360,750 480,780 L480,805 L240,805 Z" fill="#4a5d23"/>
-          <!-- Ground bottom -->
-          <rect x="-60" y="965" width="840" height="380" fill="#18100c"/>
-          <!-- Dimension Callout Badge -->
-          <g transform="translate(360,260)">
-            <rect x="-155" y="-32" width="310" height="64" rx="32" fill="rgba(12,9,8,0.78)" stroke="#ffd166" stroke-width="2"/>
-            <text x="0" y="9" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd166">360 फीट लंबा रास्ता</text>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <circle cx="360" cy="490" r="290" fill="url(#glowCrimson)" opacity="0.58"/>
+          <!-- Dark Silhouette Hand Holding Card -->
+          <path d="M235,980 L285,635 L350,625 L355,980 Z" fill="#090407"/>
+          <!-- Flipping Membership Card Revealing Crimson "X" -->
+          <g id="s20-card" transform="translate(360,470)">
+            <rect x="-135" y="-190" width="270" height="380" rx="18" fill="#f8fafc" stroke="#e11d48" stroke-width="6"/>
+            <text x="0" y="-125" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">SECRET ORDER</text>
+            <g id="s20-x">
+              <line x1="-75" y1="-65" x2="75" y2="85" stroke="#dc2626" stroke-width="28" stroke-linecap="round"/>
+              <line x1="75" y1="-65" x2="-75" y2="85" stroke="#dc2626" stroke-width="28" stroke-linecap="round"/>
+            </g>
+            <text x="0" y="145" text-anchor="middle" font-size="24" font-weight="900" fill="#be123c">गुप्त जासूस</text>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 21: Split-Screen Before (55 km) vs After (15 km) -->
+      <!-- SCENE 21 (Day 3 - Wide Establishing): Covert Spy Links Across Classroom -->
       <g id="scene-21" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <!-- LEFT PANEL: BEFORE (55 km Dark Blocked Detour) -->
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="url(#skyDuskCrimson)"/>
-            <path d="M-20,660 L120,380 L250,420 L380,680 L380,960 L-20,960 Z" fill="#1c1112"/>
-            <path d="M35,840 C95,760 220,860 315,740" stroke="#ff4d6d" stroke-width="7" stroke-dasharray="12 10" fill="none"/>
-            <rect x="40" y="210" width="280" height="110" rx="18" fill="rgba(18,10,12,0.82)" stroke="#ff4d6d" stroke-width="2"/>
-            <text x="180" y="255" text-anchor="middle" font-size="26" font-weight="800" fill="#fda4af">पहले</text>
-            <text x="180" y="302" text-anchor="middle" font-size="38" font-weight="900" fill="#ff4d6d">55 किमी</text>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <!-- Classroom Desk Nodes -->
+          <g fill="#160a10" stroke="#475569" stroke-width="2">
+            <rect x="105" y="290" width="90" height="68" rx="8"/><rect x="315" y="290" width="90" height="68" rx="8"/><rect x="525" y="290" width="90" height="68" rx="8"/>
+            <rect x="105" y="470" width="90" height="68" rx="8"/><rect x="315" y="470" width="90" height="68" rx="8"/><rect x="525" y="470" width="90" height="68" rx="8"/>
+            <rect x="105" y="650" width="90" height="68" rx="8"/><rect x="315" y="650" width="90" height="68" rx="8"/><rect x="525" y="650" width="90" height="68" rx="8"/>
           </g>
-          <!-- RIGHT PANEL: AFTER (15 km Open Sunlit Pass) -->
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="url(#skyTriumph)"/>
-            <circle cx="540" cy="480" r="180" fill="url(#glowAmber)" opacity="0.72"/>
-            <path d="M360,720 L430,370 L495,720 Z" fill="#2c201a"/>
-            <path d="M585,720 L650,360 L740,720 Z" fill="#2c201a"/>
-            <polygon points="495,720 585,720 670,960 410,960" fill="url(#earthRoad)"/>
-            <line x1="540" y1="890" x2="540" y2="660" stroke="#4ade80" stroke-width="8" stroke-linecap="round"/>
-            <polygon points="540,635 524,668 556,668" fill="#4ade80"/>
-            <rect x="400" y="210" width="280" height="110" rx="18" fill="rgba(12,18,14,0.82)" stroke="#4ade80" stroke-width="2"/>
-            <text x="540" y="255" text-anchor="middle" font-size="26" font-weight="800" fill="#bbf7d0">अब</text>
-            <text x="540" y="302" text-anchor="middle" font-size="38" font-weight="900" fill="#4ade80">15 किमी</text>
+          <!-- Animated Dotted Crimson Surveillance Links -->
+          <g id="s21-links" stroke="#fb7185" stroke-width="4" stroke-dasharray="10 10" fill="none">
+            <path d="M150,324 L360,504 L570,324"/>
+            <path d="M570,684 L360,504 L150,684"/>
+            <path d="M150,324 L150,684 M570,324 L570,684"/>
           </g>
-          <!-- Center Gold Divider -->
-          <rect x="356" y="130" width="8" height="840" rx="4" fill="#ffd166" filter="url(#softGlow)"/>
+          <!-- 3 Marked Red X Informant Desks -->
+          <g fill="#e11d48" font-size="38" font-weight="900" text-anchor="middle">
+            <circle cx="150" cy="324" r="32" fill="#881337"/><text x="150" y="337" fill="#fff1f2">X</text>
+            <circle cx="570" cy="504" r="32" fill="#881337"/><text x="570" y="517" fill="#fff1f2">X</text>
+            <circle cx="150" cy="684" r="32" fill="#881337"/><text x="150" y="697" fill="#fff1f2">X</text>
+          </g>
         </g>
       </g>
 
-      <!-- SCENE 22: Villagers Walking & Honoring the Mountain Man -->
+      <!-- SCENE 22 (Day 3 - Close-Up Prop): Informant Notes Piling on Ron Jones's Desk -->
       <g id="scene-22" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyGolden)"/>
-          <circle cx="360" cy="360" r="280" fill="url(#glowAmber)" opacity="0.78"/>
-          <!-- Open Canyon Pass Walls -->
-          <path d="M-60,900 L-60,260 L195,350 L215,840 Z" fill="url(#rockSunlit)"/>
-          <path d="M780,900 L780,250 L525,345 L505,840 Z" fill="url(#rockSunlit)"/>
-          <polygon points="215,840 505,840 680,980 40,980" fill="url(#earthRoad)"/>
-          <rect x="-60" y="960" width="840" height="380" fill="#1a110d"/>
-          <!-- Villager & Cyclist silhouettes walking freely through pass -->
-          <g class="breath" transform="translate(275,680)">
-            <circle cx="28" cy="112" r="22" fill="none" stroke="#1e1410" stroke-width="5"/>
-            <circle cx="96" cy="112" r="22" fill="none" stroke="#1e1410" stroke-width="5"/>
-            <path d="M28,112 L58,76 L96,112 M58,76 L58,112" stroke="#1e1410" stroke-width="5" fill="none"/>
-            <path d="M50,42 L70,42 L68,85 L48,85 Z" fill="#1e1410"/>
-            <circle cx="62" cy="24" r="13" fill="#1e1410"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <circle cx="510" cy="320" r="240" fill="url(#glowGold)" opacity="0.45"/>
+          <polygon points="-40,610 760,610 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
+          <!-- Folded Informant Slips Sliding Onto Growing Pile -->
+          <g id="s22-s1" transform="translate(210,590) rotate(-6)">
+            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
+            <line x1="28" y1="38" x2="255" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="210" y2="70" stroke="#78350f" stroke-width="4"/>
+            <text x="255" y="102" text-anchor="end" font-size="22" font-weight="900" fill="#dc2626">REPORT</text>
           </g>
-          <g class="breath" transform="translate(410,695)">
-            <path d="M16,45 L46,45 L52,122 L10,122 Z" fill="#2c1d18"/>
-            <circle cx="31" cy="24" r="14" fill="#2c1d18"/>
+          <g id="s22-s2" transform="translate(230,545) rotate(5)">
+            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
+            <line x1="28" y1="38" x2="245" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="220" y2="70" stroke="#78350f" stroke-width="4"/>
           </g>
-          <!-- Dashrath standing peacefully on right ledge watching -->
-          <g class="breath" transform="translate(555,580)">
-            <path d="M16,65 L52,65 L58,192 L12,192 Z" fill="#140d0a"/>
-            <circle cx="34" cy="40" r="18" fill="#140d0a"/>
-            <path d="M20,34 Q34,18 48,34 Z" fill="#cbd5e1"/>
+          <g id="s22-s3" transform="translate(195,495) rotate(-3)">
+            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
+            <line x1="28" y1="38" x2="250" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="195" y2="70" stroke="#78350f" stroke-width="4"/>
+          </g>
+          <g id="s22-s4" transform="translate(225,445) rotate(3)">
+            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#b91c1c" stroke-width="3"/>
+            <line x1="28" y1="38" x2="250" y2="38" stroke="#78350f" stroke-width="4"/>
+            <text x="145" y="92" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">गुप्त शिकायत</text>
           </g>
         </g>
       </g>
 
-      <!-- SCENE 23: Final Legacy — Determination Greater Than a Mountain -->
+      <!-- SCENE 23 (Day 3 - OTS / Silhouette): 20+ Voluntary Student Informants -->
       <g id="scene-23" class="scene-layer" opacity="0" display="none">
         <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#skyTriumph)"/>
-          <circle cx="360" cy="400" r="340" fill="url(#glowSunBlaze)" opacity="0.72"/>
-          <!-- Iconic Canyon Silhouette -->
-          <path d="M-60,940 L-60,420 L215,480 L280,920 Z" fill="#18100d"/>
-          <path d="M780,940 L780,410 L505,470 L440,920 Z" fill="#18100d"/>
-          <polygon points="280,920 440,920 620,1040 100,1040" fill="url(#earthRoad)"/>
-          <rect x="-60" y="990" width="840" height="350" fill="#100a08"/>
-          <!-- Dashrath Heroic Silhouette atop Left Ridge Cliff -->
-          <g class="breath" transform="translate(115,320)">
-            <path d="M18,75 L64,75 L72,182 L48,182 L40,125 L30,182 L10,182 Z" fill="#120b09"/>
-            <circle cx="41" cy="48" r="20" fill="#120b09"/>
-            <!-- Raised hammer in triumphant stillness -->
-            <path d="M60,84 L96,42" stroke="#120b09" stroke-width="11" stroke-linecap="round"/>
-            <line x1="96" y1="42" x2="112" y2="4" stroke="#120b09" stroke-width="5"/>
-            <rect x="98" y="-8" width="28" height="14" rx="3" fill="#120b09"/>
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <circle cx="360" cy="360" r="280" fill="url(#glowCrimson)" opacity="0.48"/>
+          <!-- Tally Counter Badge -->
+          <rect x="195" y="195" width="330" height="96" rx="18" fill="rgba(24,6,12,0.88)" stroke="#fb7185" stroke-width="3"/>
+          <text x="360" y="256" text-anchor="middle" font-size="40" font-weight="900" fill="#fda4af">3  →  20+ जासूस</text>
+          <!-- Multiplying Spy Silhouettes with Red X Badges -->
+          <g id="s23-spies" fill="#0c0408" stroke="#fb7185" stroke-width="2">
+            <g transform="translate(80,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
+            <g transform="translate(200,360)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
+            <g transform="translate(320,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
+            <g transform="translate(440,360)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
+            <g transform="translate(555,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
           </g>
-          <!-- Soaring Birds above Open Pass (animated via JS) -->
-          <g id="birds-23" stroke="#1e1b24" stroke-width="3" fill="none" stroke-linecap="round">
-            <path d="M380,290 Q395,278 410,290 Q425,278 440,290"/>
-            <path d="M460,255 Q472,245 484,255 Q496,245 508,255"/>
-            <path d="M320,330 Q332,320 344,330 Q356,320 368,330"/>
+          <!-- Foreground Ron Jones Silhouette Looking on in Shock -->
+          <g class="breath" transform="translate(260,600)">
+            <circle cx="100" cy="60" r="42" fill="#070305"/>
+            <path d="M20,120 Q100,104 180,120 L195,350 L5,350 Z" fill="#070305"/>
           </g>
-          <!-- Legacy Motto -->
-          <text x="360" y="220" text-anchor="middle" font-size="34" font-weight="900" fill="#fff3b0" opacity="0.92">दशरथ माँझी (1934 – 2007)</text>
+        </g>
+      </g>
+
+      <!-- SCENE 24 (Day 3 - Wide Establishing): Courtyard Paranoia & Sweeping Surveillance -->
+      <g id="scene-24" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <!-- Sweeping Red Surveillance Searchlight Cone -->
+          <g id="s24-beam" transform="translate(360,120)">
+            <polygon points="0,0 -210,820 210,820" fill="url(#beamRedGrad)"/>
+          </g>
+          <!-- Isolated Nervous Student Pairs in Courtyard -->
+          <rect x="-60" y="810" width="840" height="520" fill="#070306"/>
+          <g class="breath" fill="#0c060a" stroke="#64748b" stroke-width="1.5">
+            <circle cx="120" cy="640" r="24"/><rect x="92" y="670" width="56" height="145" rx="8"/>
+            <circle cx="215" cy="648" r="24"/><rect x="187" y="678" width="56" height="137" rx="8"/>
+            <circle cx="505" cy="645" r="24"/><rect x="477" y="675" width="56" height="140" rx="8"/>
+            <circle cx="605" cy="655" r="24"/><rect x="577" y="685" width="56" height="130" rx="8"/>
+          </g>
+          <!-- Giant Watching Eye Emblem Above -->
+          <g transform="translate(360,260)" opacity="0.78">
+            <path d="M-110,0 Q0,-75 110,0 Q0,75 -110,0 Z" fill="#18080f" stroke="#fb7185" stroke-width="4"/>
+            <circle cx="0" cy="0" r="34" fill="#e11d48"/>
+            <circle cx="0" cy="0" r="14" fill="#090306"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 25 (Day 3 - Close-Up Prop): Broken Friendship & Crimson Stamp -->
+      <g id="scene-25" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
+          <circle cx="360" cy="490" r="280" fill="url(#glowCrimson)" opacity="0.36"/>
+          <!-- Vintage Friendship Polaroid -->
+          <rect x="165" y="255" width="390" height="460" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="4"/>
+          <rect x="195" y="285" width="330" height="315" fill="#1e293b"/>
+          <circle cx="290" cy="405" r="42" fill="#94a3b8"/><path d="M235,540 Q290,455 345,540 Z" fill="#94a3b8"/>
+          <circle cx="430" cy="405" r="42" fill="#64748b"/><path d="M375,540 Q430,455 485,540 Z" fill="#64748b"/>
+          <!-- Jagged Crack Spreading Down Photo -->
+          <path id="s25-crack" d="M360,255 L345,355 L378,430 L342,535 L368,640 L352,715" fill="none" stroke="#090306" stroke-width="9" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>
+          <!-- Crimson Stamp -->
+          <g id="s25-stamp" transform="translate(430,625) rotate(-14)">
+            <rect x="-95" y="-32" width="190" height="64" rx="8" fill="none" stroke="#dc2626" stroke-width="6"/>
+            <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">TRAITOR</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 26 (Day 3 - Split-Screen / Psychological Reveal): Power Crushing Empathy Scale -->
+      <g id="scene-26" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
+          <circle cx="360" cy="490" r="290" fill="url(#glowCrimson)" opacity="0.4"/>
+          <!-- Scale Pillar -->
+          <rect x="348" y="340" width="24" height="440" rx="6" fill="#475569"/>
+          <rect x="230" y="770" width="260" height="28" rx="8" fill="#334155"/>
+          <!-- Tilting Balance Beam -->
+          <g id="s26-beam" transform="translate(360,360)">
+            <line x1="-220" y1="0" x2="220" y2="0" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
+            <!-- Left Pan: Golden Empathy Heart -->
+            <line x1="-200" y1="0" x2="-200" y2="120" stroke="#94a3b8" stroke-width="4"/>
+            <path d="M-255,120 L-145,120 L-165,155 L-235,155 Z" fill="#64748b"/>
+            <circle cx="-200" cy="95" r="30" fill="#ffd166"/>
+            <text x="-200" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#fde68a">संवेदना</text>
+            <!-- Right Pan: Heavy Crimson Power Badge -->
+            <line x1="200" y1="0" x2="200" y2="120" stroke="#94a3b8" stroke-width="4"/>
+            <path d="M145,120 L255,120 L235,155 L165,155 Z" fill="#64748b"/>
+            <rect x="155" y="55" width="90" height="65" rx="10" fill="#e11d48" stroke="#fecdd3" stroke-width="3"/>
+            <text x="200" y="99" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">X</text>
+            <text x="200" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#fda4af">सत्ता</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 27 (Day 4 - Wide Establishing): Crowd Swelling from 30 to 200+ -->
+      <g id="scene-27" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
+          <circle cx="360" cy="460" r="310" fill="url(#glowCrimson)" opacity="0.45"/>
+          <!-- Crowd Counter Progress Bar -->
+          <rect x="130" y="195" width="460" height="72" rx="36" fill="rgba(12,5,8,0.85)" stroke="#fb7185" stroke-width="3"/>
+          <rect id="s27-bar" x="142" y="207" width="80" height="48" rx="24" fill="#e11d48"/>
+          <text x="360" y="241" text-anchor="middle" font-size="28" font-weight="900" fill="#fff1f2">30  →  200+ छात्र</text>
+          <!-- Multiplying Crowd Silhouettes -->
+          <g id="s27-crowd" class="breath" fill="#090306" stroke="#fb7185" stroke-width="1.5">
+            <circle cx="110" cy="480" r="24"/><rect x="82" y="510" width="56" height="170" rx="8"/>
+            <circle cx="210" cy="465" r="26"/><rect x="180" y="495" width="60" height="185" rx="8"/>
+            <circle cx="310" cy="455" r="26"/><rect x="280" y="485" width="60" height="195" rx="8"/>
+            <circle cx="410" cy="455" r="26"/><rect x="380" y="485" width="60" height="195" rx="8"/>
+            <circle cx="510" cy="465" r="26"/><rect x="480" y="495" width="60" height="185" rx="8"/>
+            <circle cx="610" cy="480" r="24"/><rect x="582" y="510" width="56" height="170" rx="8"/>
+            <circle cx="155" cy="590" r="30"/><rect x="118" y="625" width="74" height="220" rx="10"/>
+            <circle cx="290" cy="585" r="30"/><rect x="253" y="620" width="74" height="225" rx="10"/>
+            <circle cx="430" cy="585" r="30"/><rect x="393" y="620" width="74" height="225" rx="10"/>
+            <circle cx="565" cy="590" r="30"/><rect x="528" y="625" width="74" height="220" rx="10"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 28 (Day 4 - Close-Up Prop): Blue Third Wave Posters Slapped on Walls -->
+      <g id="scene-28" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
+          <!-- Brick Wall Grid -->
+          <g stroke="#1e293b" stroke-width="3">
+            <line x1="0" y1="260" x2="720" y2="260"/><line x1="0" y1="420" x2="720" y2="420"/>
+            <line x1="0" y1="580" x2="720" y2="580"/><line x1="0" y1="740" x2="720" y2="740"/>
+          </g>
+          <!-- Sequential Posters -->
+          <g id="s28-p1" transform="translate(85,245) rotate(-5)">
+            <rect x="0" y="0" width="215" height="285" rx="8" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/>
+            <path d="M35,120 Q108,65 180,120" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M35,155 Q108,100 180,155" fill="none" stroke="#bae6fd" stroke-width="8" stroke-linecap="round"/>
+            <text x="108" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#ffd166">JOIN THE WAVE</text>
+          </g>
+          <g id="s28-p2" transform="translate(385,220) rotate(6)">
+            <rect x="0" y="0" width="215" height="285" rx="8" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/>
+            <path d="M35,120 Q108,65 180,120" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <path d="M35,155 Q108,100 180,155" fill="none" stroke="#bae6fd" stroke-width="8" stroke-linecap="round"/>
+            <text x="108" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">THIRD WAVE</text>
+          </g>
+          <g id="s28-p3" transform="translate(230,490) rotate(-2)">
+            <rect x="0" y="0" width="250" height="310" rx="10" fill="url(#cardBlueGrad)" stroke="#ffd166" stroke-width="5"/>
+            <path d="M40,125 Q125,60 210,125" fill="none" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
+            <path d="M40,165 Q125,100 210,165" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
+            <text x="125" y="255" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd166">एकता से शक्ति</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 29 (Day 4 - OTS / Silhouette): Outsiders Threatened & Cornered -->
+      <g id="scene-29" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
+          <circle cx="360" cy="480" r="240" fill="url(#glowCrimson)" opacity="0.48"/>
+          <!-- Lone Outsider Student in Center Backed Against Lockers -->
+          <rect x="250" y="260" width="220" height="560" fill="#161224" stroke="#334155" stroke-width="4"/>
+          <g class="breath" transform="translate(295,435)">
+            <circle cx="65" cy="52" r="32" fill="#334155"/>
+            <path d="M22,98 L108,98 L116,350 L14,350 Z" fill="#1e293b"/>
+          </g>
+          <!-- Encroaching Menacing Foreground Shadows Closing In -->
+          <g id="s29-left" fill="#070205">
+            <circle cx="115" cy="460" r="56"/><path d="M-20,535 Q110,505 215,545 L235,960 L-40,960 Z"/>
+          </g>
+          <g id="s29-right" fill="#070205">
+            <circle cx="605" cy="460" r="56"/><path d="M505,545 Q610,505 740,535 L760,960 L485,960 Z"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 30 (Day 4 - Wide Establishing): Student Bodyguards Flanking Ron Jones -->
+      <g id="scene-30" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
+          <circle id="s30-halo" cx="360" cy="480" r="270" fill="url(#glowCrimson)" opacity="0.52"/>
+          <!-- Classroom Doorway Frame -->
+          <rect x="140" y="210" width="440" height="650" fill="#14070d" stroke="#475569" stroke-width="10"/>
+          <!-- Ron Jones Center -->
+          <g class="breath" transform="translate(305,400)">
+            <circle cx="55" cy="50" r="32" fill="#1f1218" stroke="#ffd166" stroke-width="2"/>
+            <path d="M12,96 L98,96 L108,430 L2,430 Z" fill="#180c12"/>
+          </g>
+          <!-- Flanking Broad-Shouldered Student Bodyguards -->
+          <g class="breath" fill="#080306" stroke="#e11d48" stroke-width="2.5">
+            <g transform="translate(135,380)">
+              <circle cx="62" cy="52" r="36"/><path d="M8,106 Q62,88 116,106 L128,450 L-4,450 Z"/>
+              <rect x="86" y="160" width="28" height="24" rx="3" fill="#e11d48"/>
+            </g>
+            <g transform="translate(460,380)">
+              <circle cx="62" cy="52" r="36"/><path d="M8,106 Q62,88 116,106 L128,450 L-4,450 Z"/>
+              <rect x="10" y="160" width="28" height="24" rx="3" fill="#e11d48"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 31 (Day 4 - Close-Up Prop): Cracked Mirror Realization -->
+      <g id="scene-31" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgMidnight)"/>
+          <!-- Ornate / Steel Mirror Frame -->
+          <rect x="155" y="225" width="410" height="550" rx="22" fill="#0f172a" stroke="#64748b" stroke-width="12"/>
+          <g clip-path="url(#mirrorClip)">
+            <rect x="170" y="240" width="380" height="520" fill="#162135"/>
+            <circle cx="360" cy="440" r="200" fill="url(#glowCrimson)" opacity="0.38"/>
+            <g class="breath" transform="translate(275,355)">
+              <circle cx="85" cy="70" r="46" fill="#090d16"/>
+              <path d="M12,135 Q85,112 158,135 L175,410 L-5,410 Z" fill="#090d16"/>
+            </g>
+            <!-- Cracks Spreading Across Mirror -->
+            <g id="s31-crack" stroke="#e2e8f0" stroke-width="4" fill="none" stroke-linecap="round">
+              <path d="M360,420 L250,310 L175,270" stroke-dasharray="280" stroke-dashoffset="280"/>
+              <path d="M360,420 L485,305 L548,255" stroke-dasharray="280" stroke-dashoffset="280"/>
+              <path d="M360,420 L285,595 L220,745" stroke-dasharray="360" stroke-dashoffset="360"/>
+              <path d="M360,420 L465,570 L535,735" stroke-dasharray="360" stroke-dashoffset="360"/>
+            </g>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 32 (Day 4 - OTS / Silhouette): Towering Dictator Shadow Behind Ron Jones -->
+      <g id="scene-32" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
+          <circle cx="360" cy="490" r="300" fill="url(#glowCrimson)" opacity="0.58"/>
+          <!-- Enormous Growing Authoritarian Shadow Behind Teacher -->
+          <g id="s32-shadow" transform="translate(360,790)" opacity="0.72">
+            <circle cx="0" cy="-420" r="76" fill="#050204"/>
+            <path d="M-145,-335 Q0,-365 145,-335 L180,0 L-180,0 Z" fill="#050204"/>
+            <path d="M120,-310 L210,-430 L235,-410 L145,-265 Z" fill="#050204"/>
+          </g>
+          <!-- Real Ron Jones Silhouette Standing at Front -->
+          <g class="breath" transform="translate(290,510)">
+            <circle cx="70" cy="60" r="34" fill="#14070c" stroke="#ffd166" stroke-width="2"/>
+            <path d="M22,110 L118,110 L128,330 L12,330 Z" fill="#14070c"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 33 (Day 4 - Wide Establishing): Midnight Classroom Decision -->
+      <g id="scene-33" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgMidnight)"/>
+          <circle id="s33-moon" cx="150" cy="280" r="220" fill="url(#glowColdTV)" opacity="0.28"/>
+          <!-- Window Moonlight Shafts -->
+          <rect x="65" y="210" width="130" height="310" fill="#93c5fd" opacity="0.16"/>
+          <polygon points="65,210 195,210 510,860 220,860" fill="url(#beamColdGrad)" opacity="0.32"/>
+          <!-- Midnight Pendulum Clock on Right Wall -->
+          <circle cx="555" cy="270" r="64" fill="#0b111e" stroke="#64748b" stroke-width="6"/>
+          <line x1="555" y1="270" x2="555" y2="225" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
+          <line x1="555" y1="270" x2="588" y2="270" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
+          <g id="s33-pendulum" transform="translate(555,334)">
+            <line x1="0" y1="0" x2="0" y2="120" stroke="#64748b" stroke-width="4"/>
+            <circle cx="0" cy="128" r="16" fill="#ffd166"/>
+          </g>
+          <!-- Empty Desks & Lone Seated Ron Jones -->
+          <rect x="-60" y="810" width="840" height="530" fill="#04060c"/>
+          <g class="breath" transform="translate(275,565)">
+            <rect x="20" y="135" width="145" height="115" fill="#1e293b"/>
+            <circle cx="92" cy="54" r="32" fill="#090e19"/>
+            <path d="M45,98 L138,98 L148,245 L35,245 Z" fill="#090e19"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 34 (Day 4 - Split-Screen Reveal): Friday Rally Announcement vs Hidden Plan -->
+      <g id="scene-34" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <g clip-path="url(#leftHalf)">
+            <rect x="0" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
+            <rect x="45" y="290" width="270" height="390" rx="14" fill="#0f172a" stroke="#ffd166" stroke-width="4"/>
+            <text x="180" y="360" text-anchor="middle" font-size="26" font-weight="900" fill="#ffd166">शुक्रवार 12:00 PM</text>
+            <path d="M85,465 Q180,400 275,465" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
+            <text x="180" y="560" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">राष्ट्रीय नेता</text>
+            <text x="180" y="610" text-anchor="middle" font-size="22" font-weight="700" fill="#bae6fd">लाइव प्रसारण</text>
+          </g>
+          <g clip-path="url(#rightHalf)">
+            <rect x="360" y="0" width="360" height="1280" fill="#090c14"/>
+            <circle cx="540" cy="490" r="190" fill="url(#glowGold)" opacity="0.22"/>
+            <!-- Hidden Unplugged Broadcast Cable & Empty Screen Wire -->
+            <rect x="430" y="310" width="220" height="160" rx="12" fill="#111827" stroke="#64748b" stroke-width="4"/>
+            <line x1="470" y1="350" x2="610" y2="430" stroke="#475569" stroke-width="4"/>
+            <path id="s34-wire" d="M540,470 C540,560 470,585 495,665 C515,720 585,705 585,780" fill="none" stroke="#ffd166" stroke-width="6" stroke-dasharray="18 10"/>
+            <text x="540" y="255" text-anchor="middle" font-size="24" font-weight="800" fill="#94a3b8">गुप्त योजना</text>
+          </g>
+          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
+        </g>
+      </g>
+
+      <!-- SCENE 35 (Day 5 - Wide Establishing): Friday Noon Packed Auditorium -->
+      <g id="scene-35" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <!-- Twin Overhead Sweeping Spotlights -->
+          <g id="s35-s1" transform="translate(210,80)">
+            <polygon points="0,0 -140,860 140,860" fill="url(#beamColdGrad)" opacity="0.48"/>
+          </g>
+          <g id="s35-s2" transform="translate(510,80)">
+            <polygon points="0,0 -140,860 140,860" fill="url(#beamRedGrad)" opacity="0.34"/>
+          </g>
+          <!-- Giant Blank Stage Screen Ahead -->
+          <rect x="130" y="210" width="460" height="250" rx="10" fill="#090d16" stroke="#475569" stroke-width="8"/>
+          <!-- Tiered Packed Auditorium Silhouettes (200+ Crowd) -->
+          <g class="breath" fill="#05070c" stroke="#334155" stroke-width="1">
+            <circle cx="80" cy="560" r="20"/><circle cx="145" cy="555" r="20"/><circle cx="210" cy="560" r="20"/><circle cx="275" cy="555" r="20"/><circle cx="340" cy="560" r="20"/><circle cx="405" cy="555" r="20"/><circle cx="470" cy="560" r="20"/><circle cx="535" cy="555" r="20"/><circle cx="600" cy="560" r="20"/>
+            <rect x="40" y="585" width="640" height="120" rx="12"/>
+            <circle cx="95" cy="655" r="24"/><circle cx="170" cy="650" r="24"/><circle cx="245" cy="655" r="24"/><circle cx="320" cy="650" r="24"/><circle cx="395" cy="655" r="24"/><circle cx="470" cy="650" r="24"/><circle cx="545" cy="655" r="24"/><circle cx="620" cy="650" r="24"/>
+            <rect x="30" y="685" width="660" height="220" rx="14"/>
+          </g>
+          <text x="360" y="168" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd166">शुक्रवार दोपहर • 200+ छात्र</text>
+        </g>
+      </g>
+
+      <!-- SCENE 36 (Day 5 - Close-Up Prop): Heavy Steel Auditorium Doors Locking -->
+      <g id="scene-36" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <circle cx="360" cy="490" r="260" fill="url(#glowCrimson)" opacity="0.28"/>
+          <!-- Outer Door Frame -->
+          <rect x="85" y="195" width="550" height="680" rx="8" fill="#090c14" stroke="#475569" stroke-width="14"/>
+          <!-- Left & Right Sliding Steel Doors -->
+          <g id="s36-dl">
+            <rect x="95" y="205" width="264" height="660" fill="url(#steelDoorGrad)" stroke="#64748b" stroke-width="4"/>
+            <rect x="135" y="255" width="180" height="220" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+            <rect x="310" y="510" width="18" height="90" rx="4" fill="#94a3b8"/>
+          </g>
+          <g id="s36-dr">
+            <rect x="361" y="205" width="264" height="660" fill="url(#steelDoorGrad)" stroke="#64748b" stroke-width="4"/>
+            <rect x="405" y="255" width="180" height="220" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
+            <rect x="392" y="510" width="18" height="90" rx="4" fill="#94a3b8"/>
+          </g>
+          <!-- Heavy Iron Latch Dropping Shut -->
+          <g id="s36-latch" transform="translate(360,555)">
+            <rect x="-110" y="-18" width="220" height="36" rx="8" fill="#dc2626" stroke="#fecdd3" stroke-width="3"/>
+            <text x="0" y="9" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">LOCKED</text>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 37 (Day 5 - OTS / Silhouette): Hundreds of Raised Wave Salutes -->
+      <g id="scene-37" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <circle cx="360" cy="340" r="300" fill="url(#glowWave)" opacity="0.38"/>
+          <!-- Illuminated Stage Screen Ahead -->
+          <rect x="155" y="210" width="410" height="220" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
+          <circle cx="360" cy="320" r="100" fill="url(#glowColdTV)" opacity="0.35"/>
+          <!-- Foreground & Midground Crowd Arms Rising in Salute -->
+          <g id="s37-arms" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" fill="none">
+            <path d="M110,740 L145,620 Q168,588 184,615"/>
+            <path d="M225,725 L260,605 Q283,573 299,600"/>
+            <path d="M345,720 L380,600 Q403,568 419,595" stroke="#ffd166"/>
+            <path d="M465,725 L500,605 Q523,573 539,600"/>
+            <path d="M580,740 L615,620 Q638,588 654,615"/>
+          </g>
+          <g class="breath" fill="#05070d">
+            <circle cx="95" cy="705" r="36"/><rect x="45" y="745" width="100" height="210" rx="16"/>
+            <circle cx="215" cy="690" r="36"/><rect x="165" y="730" width="100" height="225" rx="16"/>
+            <circle cx="340" cy="685" r="38"/><rect x="288" y="728" width="104" height="227" rx="16"/>
+            <circle cx="465" cy="690" r="36"/><rect x="415" y="730" width="100" height="225" rx="16"/>
+            <circle cx="585" cy="705" r="36"/><rect x="535" y="745" width="100" height="210" rx="16"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 38 (Day 5 - Wide Establishing): 12:00 Sharp — Ron Jones Hits Switch -->
+      <g id="scene-38" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <!-- Stage Clock Reaching 12:00 -->
+          <circle cx="360" cy="240" r="78" fill="#090d16" stroke="#ffd166" stroke-width="6"/>
+          <line x1="360" y1="240" x2="360" y2="195" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
+          <g id="s38-min" transform="translate(360,240)">
+            <line x1="0" y1="0" x2="0" y2="-62" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <!-- Giant Stage CRT Console -->
+          <rect x="120" y="365" width="480" height="295" rx="18" fill="#1e293b" stroke="#475569" stroke-width="8"/>
+          <rect x="148" y="392" width="424" height="240" rx="10" fill="#05070c"/>
+          <circle id="s38-btn" cx="545" cy="646" r="12" fill="#e11d48"/>
+          <!-- Ron Jones Stepping to Stage Console -->
+          <g class="breath" transform="translate(260,550)">
+            <circle cx="80" cy="52" r="30" fill="#080c14"/>
+            <path d="M40,95 L120,95 L130,320 L30,320 Z" fill="#080c14"/>
+            <path d="M115,125 L195,98" stroke="#080c14" stroke-width="14" stroke-linecap="round"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 39 (Day 5 - Close-Up Prop): Giant Screen Pure Static Flicker -->
+      <g id="scene-39" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <circle cx="360" cy="405" r="340" fill="url(#glowColdTV)" opacity="0.58"/>
+          <!-- Heavy Vintage Television / Screen Frame -->
+          <rect x="85" y="220" width="550" height="370" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="12"/>
+          <g clip-path="url(#screenClip)">
+            <rect x="112" y="250" width="496" height="310" fill="#090d16"/>
+            <!-- Animated CRT Static Bands & Noise Snow -->
+            <rect id="s39-b1" x="112" y="265" width="496" height="24" fill="#cbd5e1" opacity="0.35"/>
+            <rect id="s39-b2" x="112" y="325" width="496" height="42" fill="#93c5fd" opacity="0.28"/>
+            <rect id="s39-b3" x="112" y="405" width="496" height="18" fill="#ffffff" opacity="0.45"/>
+            <rect id="s39-b4" x="112" y="465" width="496" height="34" fill="#bae6fd" opacity="0.25"/>
+            <rect id="s39-b5" x="112" y="520" width="496" height="14" fill="#e2e8f0" opacity="0.38"/>
+            <rect id="s39-b6" x="112" y="295" width="496" height="8" fill="#ffffff" opacity="0.6"/>
+            <g id="s39-snow"></g>
+          </g>
+          <text x="360" y="655" text-anchor="middle" font-size="28" font-weight="800" fill="#93c5fd" opacity="0.85">NO SIGNAL • सिर्फ़ सन्नाटा</text>
+        </g>
+      </g>
+
+      <!-- SCENE 40 (Day 5 - Split-Screen / Psychological Reveal): Archival Authoritarian Rallies -->
+      <g id="scene-40" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
+          <circle id="s40-glare" cx="360" cy="405" r="320" fill="url(#glowCrimson)" opacity="0.45"/>
+          <rect x="85" y="220" width="550" height="370" rx="22" fill="#181216" stroke="#fb7185" stroke-width="10"/>
+          <g clip-path="url(#screenClip)">
+            <rect x="112" y="250" width="496" height="310" fill="#180a10"/>
+            <!-- Stark Black & White Archival Marching Rally Silhouettes -->
+            <g id="s40-march">
+              <rect x="120" y="275" width="56" height="285" fill="#e11d48" opacity="0.65"/>
+              <rect x="544" y="275" width="56" height="285" fill="#e11d48" opacity="0.65"/>
+              <g fill="#f1f5f9" opacity="0.85">
+                <circle cx="190" cy="435" r="18"/><rect x="172" y="458" width="36" height="105"/>
+                <circle cx="255" cy="430" r="19"/><rect x="236" y="454" width="38" height="109"/>
+                <circle cx="325" cy="425" r="20"/><rect x="305" y="450" width="40" height="113"/>
+                <circle cx="395" cy="425" r="20"/><rect x="375" y="450" width="40" height="113"/>
+                <circle cx="465" cy="430" r="19"/><rect x="446" y="454" width="38" height="109"/>
+                <circle cx="530" cy="435" r="18"/><rect x="512" y="458" width="36" height="105"/>
+              </g>
+            </g>
+          </g>
+          <!-- Stunned Front-Row Silhouettes Reflected Below -->
+          <g class="breath" fill="#040509" stroke="#fb7185" stroke-width="1.5">
+            <circle cx="165" cy="705" r="32"/><rect x="122" y="742" width="86" height="190" rx="14"/>
+            <circle cx="360" cy="695" r="34"/><rect x="315" y="734" width="90" height="198" rx="14"/>
+            <circle cx="555" cy="705" r="32"/><rect x="512" y="742" width="86" height="190" rx="14"/>
+          </g>
+        </g>
+      </g>
+
+      <!-- SCENE 41 (Lesson - Wide Establishing): Dead Silence & Pale Shocked Faces -->
+      <g id="scene-41" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
+          <circle id="s41-haze" cx="360" cy="450" r="300" fill="url(#glowColdTV)" opacity="0.18"/>
+          <!-- Dark Switched-Off Screen -->
+          <rect x="145" y="210" width="430" height="220" rx="10" fill="#090a0d" stroke="#334155" stroke-width="6"/>
+          <!-- Still, Lowered Heads in Pale Silence -->
+          <g class="breath" fill="#12151c" stroke="#475569" stroke-width="1.5">
+            <circle cx="120" cy="595" r="28"/><rect x="82" y="628" width="76" height="175" rx="10"/>
+            <circle cx="240" cy="590" r="28"/><rect x="202" y="623" width="76" height="180" rx="10"/>
+            <circle cx="360" cy="585" r="28"/><rect x="322" y="618" width="76" height="185" rx="10"/>
+            <circle cx="480" cy="590" r="28"/><rect x="442" y="623" width="76" height="180" rx="10"/>
+            <circle cx="600" cy="595" r="28"/><rect x="562" y="628" width="76" height="175" rx="10"/>
+          </g>
+          <text x="360" y="330" text-anchor="middle" font-size="34" font-weight="900" fill="#94a3b8" opacity="0.65">मुर्दा सन्नाटा</text>
+        </g>
+      </g>
+
+      <!-- SCENE 42 (Lesson - OTS / Silhouette): Ron Jones Explaining the Psychological Mirror -->
+      <g id="scene-42" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
+          <circle id="s42-halo" cx="360" cy="470" r="260" fill="url(#glowGold)" opacity="0.34"/>
+          <!-- Honest Warm Stage Spotlight on Teacher -->
+          <polygon points="360,90 175,850 545,850" fill="url(#lightShaftGrad)" opacity="0.55"/>
+          <g class="breath" transform="translate(275,415)">
+            <circle cx="85" cy="65" r="36" fill="#0d1118" stroke="#ffd166" stroke-width="2"/>
+            <path d="M25,120 Q85,104 145,120 L158,415 L12,415 Z" fill="#0d1118"/>
+          </g>
+          <!-- Standing Microphone -->
+          <line x1="395" y1="560" x2="395" y2="830" stroke="#94a3b8" stroke-width="6"/>
+          <circle cx="395" cy="552" r="12" fill="#cbd5e1"/>
+        </g>
+      </g>
+
+      <!-- SCENE 43 (Lesson - Close-Up Prop): Membership Cards Dropping to Floor -->
+      <g id="scene-43" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
+          <polygon points="-40,720 760,720 820,1320 -100,1320" fill="#14161c"/>
+          <circle cx="360" cy="560" r="260" fill="url(#glowGold)" opacity="0.22"/>
+          <!-- Falling Membership Cards & Red-X Slips -->
+          <g id="s43-f1" transform="translate(150,240) rotate(-18)"><rect x="0" y="0" width="115" height="155" rx="10" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M22,72 Q58,42 92,72" fill="none" stroke="#ffffff" stroke-width="6"/></g>
+          <g id="s43-f2" transform="translate(450,210) rotate(22)"><rect x="0" y="0" width="115" height="155" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="4"/><line x1="30" y1="45" x2="85" y2="110" stroke="#dc2626" stroke-width="12"/><line x1="85" y1="45" x2="30" y2="110" stroke="#dc2626" stroke-width="12"/></g>
+          <g id="s43-f3" transform="translate(300,320) rotate(8)"><rect x="0" y="0" width="120" height="160" rx="10" fill="url(#cardBlueGrad)" stroke="#ffd166" stroke-width="3"/><text x="60" y="90" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd166">WAVE</text></g>
+          <g id="s43-f4" transform="translate(215,430) rotate(-28)"><rect x="0" y="0" width="110" height="145" rx="10" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="2"/></g>
+          <g id="s43-f5" transform="translate(415,450) rotate(14)"><rect x="0" y="0" width="110" height="145" rx="10" fill="url(#paperNoteGrad)" stroke="#b91c1c" stroke-width="2"/></g>
+        </g>
+      </g>
+
+      <!-- SCENE 44 (Lesson - Split-Screen Reveal): 1967 Waves vs 2026 Digital Echo Chambers -->
+      <g id="scene-44" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <g clip-path="url(#leftHalf)">
+            <rect x="0" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
+            <rect x="40" y="290" width="280" height="220" rx="10" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="8"/>
+            <path d="M80,385 Q180,325 280,385" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
+            <path d="M80,430 Q180,370 280,430" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
+            <text x="180" y="250" text-anchor="middle" font-size="28" font-weight="900" fill="#bae6fd">1967</text>
+          </g>
+          <g clip-path="url(#rightHalf)">
+            <rect x="360" y="0" width="360" height="1280" fill="url(#bgDigital)"/>
+            <circle cx="540" cy="470" r="200" fill="url(#glowCrimson)" opacity="0.34"/>
+            <text x="540" y="250" text-anchor="middle" font-size="28" font-weight="900" fill="#fb7185">आज का एल्गोरिदम</text>
+            <!-- Pulsing Echo Chamber Rings -->
+            <circle id="s44-ring1" cx="540" cy="495" r="130" fill="none" stroke="#fb7185" stroke-width="4" stroke-dasharray="18 10"/>
+            <circle id="s44-ring2" cx="540" cy="495" r="175" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="12 12"/>
+            <!-- Smartphone Frame -->
+            <rect x="470" y="375" width="140" height="240" rx="20" fill="#090d1a" stroke="#94a3b8" stroke-width="5"/>
+            <g id="s44-feed">
+              <rect x="488" y="405" width="104" height="36" rx="6" fill="#e11d48" opacity="0.82"/>
+              <rect x="488" y="455" width="104" height="36" rx="6" fill="#1d4ed8" opacity="0.82"/>
+              <rect x="488" y="505" width="104" height="36" rx="6" fill="#e11d48" opacity="0.82"/>
+              <rect x="488" y="555" width="104" height="36" rx="6" fill="#334155" opacity="0.82"/>
+            </g>
+          </g>
+          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
+        </g>
+      </g>
+
+      <!-- SCENE 45 (Lesson - Wide Establishing Finale): Fading Waves & Golden Beacon of Questioning -->
+      <g id="scene-45" class="scene-layer" opacity="0" display="none">
+        <g class="cam">
+          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAwakening)"/>
+          <circle id="s45-beacon" cx="360" cy="400" r="280" fill="url(#glowGold)" opacity="0.62"/>
+          <!-- Fading Third Wave Chalk Marks -->
+          <g id="s45-wave" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" opacity="0.5">
+            <path d="M120,560 Q240,480 360,550 T600,520"/>
+            <path d="M120,615 Q240,535 360,605 T600,575"/>
+          </g>
+          <!-- Steady Golden Beacon Question Mark -->
+          <text x="360" y="470" text-anchor="middle" font-size="210" font-weight="900" fill="#ffd166">?</text>
+          <!-- Grounded Free-Thinking Individual Silhouette -->
+          <g class="breath" transform="translate(305,610)">
+            <circle cx="55" cy="44" r="28" fill="#090a0e" stroke="#ffd166" stroke-width="2.5"/>
+            <path d="M18,86 L92,86 L100,260 L10,260 Z" fill="#090a0e"/>
+          </g>
+          <text x="360" y="215" text-anchor="middle" font-size="30" font-weight="900" fill="#fff3b0" opacity="0.92">सवाल पूछना ही आज़ादी है</text>
         </g>
       </g>
 
     </g>
 
-    <!-- Ambient Flying Stone-Dust & Warm Embers Layer -->
+    <!-- Ambient Floating Dust & Embers Layer -->
     <g id="motes-layer"></g>
   </svg>
 
   <div id="vignette"></div>
-  <div id="scene-badge">गहलौर की वो दीवार</div>
+  <div id="scene-badge">1967 का अनोखा प्रयोग</div>
 
   <div id="subtitle-pill">
     <div id="caption-words"></div>
@@ -1013,39 +1407,79 @@ function smoothstep(edge0, edge1, x) {
   return t * t * (3 - 2 * t);
 }
 
-// Create ambient dust motes
+// Create ambient floating dust motes (30 subtle atmospheric particles)
 const motesLayer = document.getElementById("motes-layer");
 const motes = [];
-for (let i = 0; i < 28; i++) {
+for (let i = 0; i < 30; i++) {
   const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  const cx = 45 + ((i * 73) % 630);
-  const cy = 150 + ((i * 97) % 860);
-  const r = 1.6 + (i % 4) * 1.1;
+  const cx = 42 + ((i * 71) % 636);
+  const cy = 140 + ((i * 97) % 880);
+  const r = 1.5 + (i % 4) * 0.9;
   c.setAttribute("cx", cx);
   c.setAttribute("cy", cy);
   c.setAttribute("r", r);
-  c.setAttribute("fill", i % 3 === 0 ? "#fff3b0" : "#ffd166");
-  c.setAttribute("opacity", (0.16 + (i % 5) * 0.08).toFixed(2));
+  c.setAttribute("fill", i % 3 === 0 ? "#bae6fd" : "#ffd166");
+  c.setAttribute("opacity", (0.14 + (i % 5) * 0.07).toFixed(2));
   motesLayer.appendChild(c);
   motes.push({ el: c, cx, cy, idx: i });
 }
 
-// Populate monsoon rain streaks for Scene 15
-const rainLayer = document.getElementById("rain-layer-15");
-const rainDrops = [];
-for (let i = 0; i < 36; i++) {
-  const ln = document.createElementNS("http://www.w3.org/2000/svg", "line");
-  const x = (i * 53) % 760;
-  const y0 = (i * 89) % 1000;
-  rainLayer.appendChild(ln);
-  rainDrops.push({ el: ln, x, y0, speed: 520 + (i % 5) * 65 });
+// Populate CRT static snow dots once for Scene 39
+const snowLayer = document.getElementById("s39-snow");
+const snowDots = [];
+if (snowLayer) {
+  for (let i = 0; i < 42; i++) {
+    const dot = document.createElementNS("http://www.w3.org/2000/svg", "rect");
+    const bx = 118 + ((i * 67) % 472);
+    const by = 258 + ((i * 43) % 292);
+    dot.setAttribute("x", bx);
+    dot.setAttribute("y", by);
+    dot.setAttribute("width", 10 + (i % 4) * 8);
+    dot.setAttribute("height", 3 + (i % 2) * 2);
+    dot.setAttribute("fill", i % 3 === 0 ? "#ffffff" : "#93c5fd");
+    snowLayer.appendChild(dot);
+    snowDots.push({ el: dot, bx, by, idx: i });
+  }
 }
 
+// Cache scene nodes, cameras, breathing rigs & HUD nodes for 60fps performance
 const sceneNodes = Array.from(document.querySelectorAll(".scene-layer"));
+const sceneCams = sceneNodes.map((n) => n.querySelector(".cam"));
+const sceneBreaths = sceneNodes.map((n) => {
+  const list = Array.from(n.querySelectorAll(".breath"));
+  return list.map((el) => ({ el, base: el.getAttribute("transform") || "" }));
+});
+
+const badgeEl = document.getElementById("scene-badge");
+const progFillEl = document.getElementById("progress-fill");
+const capBoxEl = document.getElementById("caption-words");
+
+const P = {};
+[
+  "s0-flag","s0-cloud","s1-qglow","s1-qmark","s2-lamp","s2-shaft","s3-pendulum","s3-mind",
+  "s4-banner","s5-spine","s5-floor","s6-hand","s6-arc","s7-rows",
+  "s8-bar1","s8-bar2","s8-bar3","s8-bar4","s8-bar5","s9-spot","s10-needle",
+  "s11-bell","s12-w1","s12-w2","s12-w3","s12-chalk","s13-arc","s13-arm",
+  "s14-ring1","s14-ring2","s14-ring3","s15-pass","s16-link","s17-rings","s18-crest",
+  "s19-c1","s19-c2","s19-c3","s19-c4","s19-c5","s20-card","s20-x","s21-links",
+  "s22-s1","s22-s2","s22-s3","s22-s4","s23-spies","s24-beam","s25-crack","s25-stamp",
+  "s26-beam","s27-bar","s27-crowd","s28-p1","s28-p2","s28-p3","s29-left","s29-right",
+  "s30-halo","s31-crack","s32-shadow","s33-pendulum","s33-moon","s34-wire",
+  "s35-s1","s35-s2","s36-dl","s36-dr","s36-latch","s37-arms","s38-min","s38-btn",
+  "s39-b1","s39-b2","s39-b3","s39-b4","s39-b5","s39-b6","s40-march","s40-glare",
+  "s41-haze","s42-halo","s43-f1","s43-f2","s43-f3","s43-f4","s43-f5",
+  "s44-ring1","s44-ring2","s44-feed","s45-wave","s45-beacon"
+].forEach((id) => { P[id] = document.getElementById(id); });
+
+const s31Cracks = P["s31-crack"] ? Array.from(P["s31-crack"].querySelectorAll("path")) : [];
+const s23Spies = P["s23-spies"] ? Array.from(P["s23-spies"].children) : [];
+
+let lastSceneIdx = -1;
+let lastCaptionKey = "";
 
 function renderAtTime(t) {
-  const totalDur = JOB.total_duration || 115;
-  document.getElementById("progress-fill").style.width = (clamp01(t / totalDur) * 100).toFixed(2) + "%";
+  const totalDur = JOB.total_duration || 315;
+  progFillEl.style.width = (clamp01(t / totalDur) * 100).toFixed(2) + "%";
 
   const scenes = JOB.scenes || [];
   let sIdx = 0;
@@ -1064,148 +1498,324 @@ function renderAtTime(t) {
   const sceneDur = Math.max(0.5, scene.end - scene.start);
   const prog = clamp01(localT / sceneDur);
 
-  // Top badge title
-  const badge = document.getElementById("scene-badge");
-  badge.textContent = scene.kinetic_title || scene.label || ("Scene " + (sIdx + 1));
+  if (sIdx !== lastSceneIdx) {
+    badgeEl.textContent = scene.kinetic_title || scene.label || ("Scene " + (sIdx + 1));
+    lastSceneIdx = sIdx;
+  }
 
-  // Cross-dissolve visibility (previous scene fades out over first 0.25s)
+  // Smooth cross-dissolve between scenes
   for (let i = 0; i < sceneNodes.length; i++) {
     const node = sceneNodes[i];
     if (i === sIdx) {
-      const fadeIn = sIdx === 0 ? 1 : smoothstep(0, 0.25, localT);
+      const fadeIn = sIdx === 0 ? 1 : smoothstep(0, 0.24, localT);
       node.setAttribute("display", "inline");
       node.setAttribute("opacity", fadeIn.toFixed(3));
-    } else if (i === sIdx - 1 && localT < 0.25) {
+    } else if (i === sIdx - 1 && localT < 0.24) {
       node.setAttribute("display", "inline");
-      node.setAttribute("opacity", (1 - smoothstep(0, 0.25, localT)).toFixed(3));
+      node.setAttribute("opacity", (1 - smoothstep(0, 0.24, localT)).toFixed(3));
     } else {
       node.setAttribute("display", "none");
       node.setAttribute("opacity", "0");
     }
   }
 
-  // Smooth Ken Burns camera push-in on active scene's .cam group
-  const activeNode = sceneNodes[sIdx];
-  if (activeNode) {
-    const cam = activeNode.querySelector(".cam");
-    if (cam) {
-      const scale = 1.0 + 0.055 * prog;
-      const panX = Math.sin(sIdx * 1.4 + prog * 1.2) * 8;
-      const cx = 360;
-      const cy = 540;
-      const tx = cx * (1 - scale) + panX;
-      const ty = cy * (1 - scale);
-      cam.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
-    }
+  // Ken Burns push-in & calm breathing (zero character body jitter)
+  const cam = sceneCams[sIdx];
+  if (cam) {
+    const scale = 1.0 + 0.052 * prog;
+    const panX = Math.sin(sIdx * 1.3 + prog * 1.1) * 7;
+    const tx = 360 * (1 - scale) + panX;
+    const ty = 540 * (1 - scale);
+    cam.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
+  }
 
-    // Ultra-calm grounded breathing (zero body-shake/jitter)
-    const breathGroups = activeNode.querySelectorAll(".breath");
-    const breathY = Math.sin(t * 1.45) * 1.6;
-    for (let b = 0; b < breathGroups.length; b++) {
-      const base = breathGroups[b].getAttribute("data-base-transform");
-      if (base === null) {
-        breathGroups[b].setAttribute("data-base-transform", breathGroups[b].getAttribute("transform") || "");
+  const breaths = sceneBreaths[sIdx] || [];
+  const breathY = Math.sin(t * 1.45) * 1.6;
+  for (let b = 0; b < breaths.length; b++) {
+    breaths[b].el.setAttribute("transform", `${breaths[b].base} translate(0, ${breathY.toFixed(2)})`);
+  }
+
+  // Scene-specific deterministic prop animations via t & prog
+  switch (sIdx) {
+    case 0:
+      if (P["s0-cloud"]) P["s0-cloud"].setAttribute("transform", `translate(${(prog * 34).toFixed(1)}, 0)`);
+      if (P["s0-flag"]) P["s0-flag"].setAttribute("points", `192,366 ${(256 + Math.sin(t * 3.2) * 8).toFixed(1)},${(382 + Math.cos(t * 2.5) * 3).toFixed(1)} 192,398`);
+      break;
+    case 1:
+      if (P["s1-qglow"]) P["s1-qglow"].setAttribute("r", (155 + Math.sin(t * 2.2) * 18).toFixed(1));
+      if (P["s1-qmark"]) P["s1-qmark"].setAttribute("opacity", (0.78 + Math.sin(t * 2.2) * 0.18).toFixed(2));
+      break;
+    case 2:
+      if (P["s2-lamp"]) P["s2-lamp"].setAttribute("r", (168 + Math.sin(t * 2.4) * 16).toFixed(1));
+      if (P["s2-shaft"]) P["s2-shaft"].setAttribute("opacity", (0.72 + Math.sin(t * 1.5) * 0.16).toFixed(2));
+      break;
+    case 3:
+      if (P["s3-pendulum"]) P["s3-pendulum"].setAttribute("transform", `translate(180,545) rotate(${(Math.sin(t * 2.6) * 18).toFixed(2)})`);
+      if (P["s3-mind"]) P["s3-mind"].setAttribute("transform", `translate(540,485) rotate(${(t * 18).toFixed(1)})`);
+      break;
+    case 4:
+      if (P["s4-banner"]) {
+        const up = (1 - smoothstep(0.05, 0.45, prog)) * 28;
+        P["s4-banner"].setAttribute("transform", `translate(360, ${(335 + up).toFixed(1)})`);
+        P["s4-banner"].setAttribute("opacity", smoothstep(0, 0.35, prog).toFixed(2));
       }
-      const orig = breathGroups[b].getAttribute("data-base-transform") || "";
-      breathGroups[b].setAttribute("transform", `${orig} translate(0, ${breathY.toFixed(2)})`);
+      break;
+    case 5:
+      if (P["s5-spine"]) P["s5-spine"].setAttribute("stroke-dashoffset", (360 * (1 - smoothstep(0.05, 0.72, prog))).toFixed(1));
+      if (P["s5-floor"]) P["s5-floor"].setAttribute("opacity", (0.55 + Math.sin(t * 2.4) * 0.25).toFixed(2));
+      break;
+    case 6: {
+      const cyc = (localT % 3.0) / 3.0;
+      if (P["s6-hand"]) P["s6-hand"].setAttribute("transform", `translate(360,400) rotate(${(cyc * 360).toFixed(1)})`);
+      if (P["s6-arc"]) P["s6-arc"].setAttribute("stroke-dashoffset", (911 * (1 - cyc)).toFixed(1));
+      break;
     }
-  }
-
-  // Scene-specific deterministic prop animations
-  if (sIdx === 4) {
-    const fallEl = document.getElementById("scene4-fall");
-    if (fallEl) fallEl.setAttribute("transform", `translate(${(prog * 22).toFixed(1)}, ${(prog * prog * 110).toFixed(1)})`);
-    const p1 = document.getElementById("pebble-1");
-    const p2 = document.getElementById("pebble-2");
-    if (p1) p1.setAttribute("transform", `translate(${(prog * 28).toFixed(1)}, ${(prog * 145).toFixed(1)})`);
-    if (p2) p2.setAttribute("transform", `translate(${(prog * 36).toFixed(1)}, ${(prog * 185).toFixed(1)})`);
-  }
-
-  if (sIdx === 6) {
-    const diyaHalo = document.getElementById("diya-halo");
-    if (diyaHalo) diyaHalo.setAttribute("r", (222 + Math.sin(t * 3.1) * 16).toFixed(1));
-  }
-
-  if (sIdx === 10) {
-    const cycle = (localT * 0.85) % 1;
-    const armAngle = cycle < 0.45 ? -28 * Math.sin((cycle / 0.45) * Math.PI * 0.5) : -28 * (1 - smoothstep(0.45, 0.72, cycle));
-    const arm = document.getElementById("strike-arm-10");
-    if (arm) arm.setAttribute("transform", `translate(36,84) rotate(${armAngle.toFixed(2)})`);
-    const spk = document.getElementById("spark-10");
-    if (spk) {
-      const spOpacity = (cycle >= 0.68 && cycle <= 0.88) ? Math.sin(((cycle - 0.68) / 0.20) * Math.PI) : 0;
-      spk.setAttribute("opacity", spOpacity.toFixed(2));
+    case 7:
+      if (P["s7-rows"]) {
+        const settle = 1 - smoothstep(0.05, 0.55, prog);
+        P["s7-rows"].setAttribute("transform", `translate(${(settle * 14).toFixed(1)}, ${(settle * 10).toFixed(1)})`);
+      }
+      break;
+    case 8: {
+      const ids = ["s8-bar1","s8-bar2","s8-bar3","s8-bar4","s8-bar5"];
+      ids.forEach((id, k) => {
+        const el = P[id];
+        if (!el) return;
+        const h = 75 + 75 * Math.abs(Math.sin(t * 3.1 + k * 0.85));
+        el.setAttribute("height", h.toFixed(1));
+        el.setAttribute("y", (160 - h).toFixed(1));
+      });
+      break;
     }
-  }
-
-  if (sIdx === 12) {
-    const sun12 = document.getElementById("sun-blaze-12");
-    if (sun12) sun12.setAttribute("r", (275 + Math.sin(t * 2.1) * 20).toFixed(1));
-    const hw = document.getElementById("heat-waves-12");
-    if (hw) hw.setAttribute("transform", `translate(${(Math.sin(t * 2.2) * 14).toFixed(1)}, ${(Math.cos(t * 1.5) * 6).toFixed(1)})`);
-  }
-
-  if (sIdx === 14) {
-    const lh = document.getElementById("lantern-halo-14");
-    if (lh) lh.setAttribute("r", (272 + Math.sin(t * 2.6) * 18).toFixed(1));
-  }
-
-  if (sIdx === 15) {
-    for (let r = 0; r < rainDrops.length; r++) {
-      const d = rainDrops[r];
-      const ry = (d.y0 + t * d.speed) % 1080;
-      const rx = d.x - (ry * 0.14);
-      d.el.setAttribute("x1", rx.toFixed(1));
-      d.el.setAttribute("y1", ry.toFixed(1));
-      d.el.setAttribute("x2", (rx - 8).toFixed(1));
-      d.el.setAttribute("y2", (ry + 32).toFixed(1));
+    case 9:
+      if (P["s9-spot"]) P["s9-spot"].setAttribute("r", (265 - smoothstep(0.1, 0.85, prog) * 75).toFixed(1));
+      break;
+    case 10:
+      if (P["s10-needle"]) {
+        const ang = -72 + smoothstep(0.1, 0.82, prog) * 142;
+        P["s10-needle"].setAttribute("transform", `translate(540,585) rotate(${ang.toFixed(1)})`);
+      }
+      break;
+    case 11:
+      if (P["s11-bell"]) P["s11-bell"].setAttribute("transform", `translate(360,220) rotate(${(Math.sin(t * 1.9) * 5).toFixed(2)})`);
+      break;
+    case 12: {
+      const p1 = smoothstep(0.05, 0.36, prog);
+      const p2 = smoothstep(0.32, 0.64, prog);
+      const p3 = smoothstep(0.60, 0.92, prog);
+      if (P["s12-w1"]) P["s12-w1"].setAttribute("stroke-dashoffset", (560 * (1 - p1)).toFixed(1));
+      if (P["s12-w2"]) P["s12-w2"].setAttribute("stroke-dashoffset", (560 * (1 - p2)).toFixed(1));
+      if (P["s12-w3"]) P["s12-w3"].setAttribute("stroke-dashoffset", (560 * (1 - p3)).toFixed(1));
+      if (P["s12-chalk"]) {
+        const activeP = p3 > 0 && p3 < 1 ? p3 : (p2 > 0 && p2 < 1 ? p2 : p1);
+        const activeY = p3 > 0 && p3 < 1 ? 520 : (p2 > 0 && p2 < 1 ? 450 : 380);
+        P["s12-chalk"].setAttribute("cx", (125 + activeP * 470).toFixed(1));
+        P["s12-chalk"].setAttribute("cy", (activeY - Math.sin(activeP * Math.PI * 2) * 52).toFixed(1));
+      }
+      break;
     }
-  }
-
-  if (sIdx === 17) {
-    const cycle = (localT * 0.9) % 1;
-    const shiftX = cycle < 0.5 ? -38 * Math.sin((cycle / 0.5) * Math.PI * 0.5) : -38 * (1 - smoothstep(0.5, 0.72, cycle));
-    const h17 = document.getElementById("hammer-17");
-    if (h17) h17.setAttribute("transform", `translate(${(95 + shiftX).toFixed(1)}, 465)`);
-    const sp17 = document.getElementById("spark-17");
-    if (sp17) {
-      const spOp = (cycle >= 0.68 && cycle <= 0.92) ? Math.sin(((cycle - 0.68) / 0.24) * Math.PI) : 0;
-      sp17.setAttribute("opacity", spOp.toFixed(2));
-      const sc = 0.8 + 0.45 * spOp;
-      sp17.setAttribute("transform", `translate(345,540) scale(${sc.toFixed(2)})`);
+    case 13:
+      if (P["s13-arc"]) P["s13-arc"].setAttribute("stroke-dashoffset", (320 * (1 - smoothstep(0.08, 0.85, prog))).toFixed(1));
+      if (P["s13-arm"]) P["s13-arm"].setAttribute("transform", `translate(175,215) rotate(${(-14 * smoothstep(0.1, 0.78, prog)).toFixed(1)})`);
+      break;
+    case 14:
+      if (P["s14-ring1"]) P["s14-ring1"].setAttribute("r", (120 + ((t * 55) % 120)).toFixed(1));
+      if (P["s14-ring2"]) P["s14-ring2"].setAttribute("r", (220 + ((t * 55 + 40) % 120)).toFixed(1));
+      if (P["s14-ring3"]) P["s14-ring3"].setAttribute("r", (320 + ((t * 55 + 80) % 120)).toFixed(1));
+      break;
+    case 15:
+      if (P["s15-pass"]) P["s15-pass"].setAttribute("transform", `translate(${(-60 + prog * 185).toFixed(1)}, 0)`);
+      break;
+    case 16:
+      if (P["s16-link"]) P["s16-link"].setAttribute("r", (135 + Math.sin(t * 2.5) * 24).toFixed(1));
+      break;
+    case 17:
+      if (P["s17-rings"]) P["s17-rings"].setAttribute("transform", `translate(540,520) rotate(${(t * 22).toFixed(1)})`);
+      break;
+    case 18:
+      if (P["s18-crest"]) {
+        const sc = 0.82 + 0.18 * smoothstep(0.05, 0.65, prog);
+        P["s18-crest"].setAttribute("transform", `translate(360,365) scale(${sc.toFixed(3)})`);
+      }
+      break;
+    case 19: {
+      const fan = smoothstep(0.08, 0.72, prog);
+      const angles = [-24, -12, 0, 12, 24];
+      const shifts = [-90, -45, 0, 45, 90];
+      ["s19-c1","s19-c2","s19-c3","s19-c4","s19-c5"].forEach((id, k) => {
+        if (P[id]) P[id].setAttribute("transform", `translate(${(shifts[k] * fan).toFixed(1)}, ${(Math.abs(shifts[k]) * 0.25 * fan).toFixed(1)}) rotate(${(angles[k] * fan).toFixed(1)})`);
+      });
+      break;
     }
-  }
-
-  if (sIdx === 19) {
-    const split = smoothstep(0.1, 0.85, prog);
-    const cl = document.getElementById("cliff-left-19");
-    const cr = document.getElementById("cliff-right-19");
-    const sun19 = document.getElementById("breakthrough-sun-19");
-    const deb = document.getElementById("debris-19");
-    if (cl) cl.setAttribute("transform", `translate(${(-18 * split).toFixed(1)}, 0)`);
-    if (cr) cr.setAttribute("transform", `translate(${(18 * split).toFixed(1)}, 0)`);
-    if (sun19) sun19.setAttribute("r", (240 + 180 * split).toFixed(1));
-    if (deb) {
-      deb.setAttribute("transform", `translate(0, ${(split * 125).toFixed(1)})`);
-      deb.setAttribute("opacity", (1 - split * 0.7).toFixed(2));
+    case 20: {
+      const flip = smoothstep(0.15, 0.68, prog);
+      const sx = Math.max(0.08, Math.abs(Math.cos(flip * Math.PI)));
+      if (P["s20-card"]) P["s20-card"].setAttribute("transform", `translate(360,470) scale(${sx.toFixed(3)}, 1)`);
+      if (P["s20-x"]) P["s20-x"].setAttribute("opacity", (flip >= 0.45 ? 1 : 0.12).toFixed(2));
+      break;
     }
+    case 21:
+      if (P["s21-links"]) P["s21-links"].setAttribute("stroke-dashoffset", (-t * 48).toFixed(1));
+      break;
+    case 22: {
+      const basePos = [
+        [210, 590, -6], [230, 545, 5], [195, 495, -3], [225, 445, 3]
+      ];
+      ["s22-s1","s22-s2","s22-s3","s22-s4"].forEach((id, k) => {
+        const el = P[id];
+        if (!el) return;
+        const p = smoothstep(k * 0.16, k * 0.16 + 0.35, prog);
+        const dx = (1 - p) * 260;
+        el.setAttribute("transform", `translate(${(basePos[k][0] + dx).toFixed(1)}, ${basePos[k][1]}) rotate(${basePos[k][2]})`);
+        el.setAttribute("opacity", p.toFixed(2));
+      });
+      break;
+    }
+    case 23:
+      s23Spies.forEach((el, k) => {
+        const p = smoothstep(k * 0.14, k * 0.14 + 0.25, prog);
+        el.setAttribute("opacity", p.toFixed(2));
+      });
+      break;
+    case 24:
+      if (P["s24-beam"]) P["s24-beam"].setAttribute("transform", `translate(360,120) rotate(${(Math.sin(t * 1.4) * 26).toFixed(1)})`);
+      break;
+    case 25:
+      if (P["s25-crack"]) P["s25-crack"].setAttribute("stroke-dashoffset", (520 * (1 - smoothstep(0.05, 0.65, prog))).toFixed(1));
+      if (P["s25-stamp"]) {
+        const p = smoothstep(0.42, 0.72, prog);
+        P["s25-stamp"].setAttribute("opacity", p.toFixed(2));
+        P["s25-stamp"].setAttribute("transform", `translate(430,625) rotate(-14) scale(${(1.4 - 0.4 * p).toFixed(2)})`);
+      }
+      break;
+    case 26:
+      if (P["s26-beam"]) P["s26-beam"].setAttribute("transform", `translate(360,360) rotate(${(smoothstep(0.1, 0.75, prog) * 18).toFixed(1)})`);
+      break;
+    case 27:
+      if (P["s27-bar"]) P["s27-bar"].setAttribute("width", (80 + smoothstep(0.05, 0.85, prog) * 356).toFixed(1));
+      if (P["s27-crowd"]) P["s27-crowd"].setAttribute("opacity", (0.45 + 0.55 * smoothstep(0, 0.5, prog)).toFixed(2));
+      break;
+    case 28:
+      if (P["s28-p1"]) P["s28-p1"].setAttribute("opacity", smoothstep(0.04, 0.28, prog).toFixed(2));
+      if (P["s28-p2"]) P["s28-p2"].setAttribute("opacity", smoothstep(0.28, 0.54, prog).toFixed(2));
+      if (P["s28-p3"]) P["s28-p3"].setAttribute("opacity", smoothstep(0.52, 0.80, prog).toFixed(2));
+      break;
+    case 29: {
+      const closeIn = smoothstep(0.1, 0.85, prog) * 42;
+      if (P["s29-left"]) P["s29-left"].setAttribute("transform", `translate(${closeIn.toFixed(1)}, 0)`);
+      if (P["s29-right"]) P["s29-right"].setAttribute("transform", `translate(${(-closeIn).toFixed(1)}, 0)`);
+      break;
+    }
+    case 30:
+      if (P["s30-halo"]) P["s30-halo"].setAttribute("r", (255 + Math.sin(t * 2.4) * 22).toFixed(1));
+      break;
+    case 31:
+      s31Cracks.forEach((pathEl, k) => {
+        const len = k < 2 ? 280 : 360;
+        const p = smoothstep(k * 0.14, k * 0.14 + 0.45, prog);
+        pathEl.setAttribute("stroke-dashoffset", (len * (1 - p)).toFixed(1));
+      });
+      break;
+    case 32: {
+      const sc = 1.0 + 0.44 * smoothstep(0.08, 0.88, prog);
+      if (P["s32-shadow"]) P["s32-shadow"].setAttribute("transform", `translate(360,790) scale(${sc.toFixed(3)})`);
+      break;
+    }
+    case 33:
+      if (P["s33-pendulum"]) P["s33-pendulum"].setAttribute("transform", `translate(555,334) rotate(${(Math.sin(t * 2.1) * 16).toFixed(1)})`);
+      if (P["s33-moon"]) P["s33-moon"].setAttribute("r", (210 + Math.sin(t * 1.6) * 18).toFixed(1));
+      break;
+    case 34:
+      if (P["s34-wire"]) P["s34-wire"].setAttribute("stroke-dashoffset", (-t * 42).toFixed(1));
+      break;
+    case 35:
+      if (P["s35-s1"]) P["s35-s1"].setAttribute("transform", `translate(210,80) rotate(${(Math.sin(t * 1.2) * 16).toFixed(1)})`);
+      if (P["s35-s2"]) P["s35-s2"].setAttribute("transform", `translate(510,80) rotate(${(-Math.sin(t * 1.1) * 16).toFixed(1)})`);
+      break;
+    case 36: {
+      const open = (1 - smoothstep(0.05, 0.55, prog)) * 55;
+      if (P["s36-dl"]) P["s36-dl"].setAttribute("transform", `translate(${(-open).toFixed(1)}, 0)`);
+      if (P["s36-dr"]) P["s36-dr"].setAttribute("transform", `translate(${open.toFixed(1)}, 0)`);
+      if (P["s36-latch"]) {
+        const drop = (1 - smoothstep(0.45, 0.78, prog)) * -45;
+        P["s36-latch"].setAttribute("transform", `translate(360, ${(555 + drop).toFixed(1)})`);
+        P["s36-latch"].setAttribute("opacity", smoothstep(0.40, 0.65, prog).toFixed(2));
+      }
+      break;
+    }
+    case 37: {
+      const lift = (1 - smoothstep(0.05, 0.65, prog)) * 28;
+      if (P["s37-arms"]) P["s37-arms"].setAttribute("transform", `translate(0, ${lift.toFixed(1)})`);
+      break;
+    }
+    case 38:
+      if (P["s38-min"]) P["s38-min"].setAttribute("transform", `translate(360,240) rotate(${(-32 + smoothstep(0.05, 0.78, prog) * 32).toFixed(1)})`);
+      if (P["s38-btn"]) P["s38-btn"].setAttribute("r", (11 + Math.sin(t * 5.0) * 3).toFixed(1));
+      break;
+    case 39: {
+      const bars = ["s39-b1","s39-b2","s39-b3","s39-b4","s39-b5","s39-b6"];
+      bars.forEach((id, k) => {
+        const el = P[id];
+        if (!el) return;
+        const y = 255 + ((k * 48 + Math.floor(t * (140 + k * 25))) % 290);
+        el.setAttribute("y", y);
+        el.setAttribute("opacity", (0.22 + 0.36 * Math.abs(Math.sin(t * 7.5 + k * 1.7))).toFixed(2));
+      });
+      for (let i = 0; i < snowDots.length; i++) {
+        const d = snowDots[i];
+        d.el.setAttribute("x", 116 + ((d.bx + Math.floor(t * 240) + d.idx * 17) % 470));
+        d.el.setAttribute("opacity", (0.15 + 0.65 * Math.abs(Math.sin(t * 9.0 + d.idx))).toFixed(2));
+      }
+      break;
+    }
+    case 40:
+      if (P["s40-march"]) P["s40-march"].setAttribute("transform", `translate(${(-18 + prog * 36).toFixed(1)}, 0)`);
+      if (P["s40-glare"]) P["s40-glare"].setAttribute("opacity", (0.36 + 0.14 * Math.sin(t * 6.2)).toFixed(2));
+      break;
+    case 41:
+      if (P["s41-haze"]) P["s41-haze"].setAttribute("r", (275 + Math.sin(t * 1.3) * 18).toFixed(1));
+      break;
+    case 42:
+      if (P["s42-halo"]) P["s42-halo"].setAttribute("r", (245 + Math.sin(t * 1.8) * 14).toFixed(1));
+      break;
+    case 43: {
+      const cards = [
+        { id: "s43-f1", x: 150, y: 240, r: -18, dy: 290 },
+        { id: "s43-f2", x: 450, y: 210, r: 22, dy: 330 },
+        { id: "s43-f3", x: 300, y: 320, r: 8, dy: 250 },
+        { id: "s43-f4", x: 215, y: 430, r: -28, dy: 210 },
+        { id: "s43-f5", x: 415, y: 450, r: 14, dy: 195 },
+      ];
+      const drop = smoothstep(0.05, 0.88, prog);
+      cards.forEach((c, k) => {
+        const el = P[c.id];
+        if (!el) return;
+        const sway = Math.sin(t * 1.8 + k) * 18 * (1 - drop);
+        el.setAttribute("transform", `translate(${(c.x + sway).toFixed(1)}, ${(c.y + c.dy * drop).toFixed(1)}) rotate(${(c.r + drop * 18 * (k % 2 === 0 ? 1 : -1)).toFixed(1)})`);
+      });
+      break;
+    }
+    case 44:
+      if (P["s44-ring1"]) P["s44-ring1"].setAttribute("transform", `translate(540,495) rotate(${(t * 25).toFixed(1)}) translate(-540,-495)`);
+      if (P["s44-ring2"]) P["s44-ring2"].setAttribute("transform", `translate(540,495) rotate(${(-t * 18).toFixed(1)}) translate(-540,-495)`);
+      if (P["s44-feed"]) P["s44-feed"].setAttribute("transform", `translate(0, ${(-((t * 26) % 48)).toFixed(1)})`);
+      break;
+    case 45:
+      if (P["s45-wave"]) P["s45-wave"].setAttribute("opacity", (0.55 - 0.38 * prog).toFixed(2));
+      if (P["s45-beacon"]) P["s45-beacon"].setAttribute("r", (265 + Math.sin(t * 1.8) * 18).toFixed(1));
+      break;
   }
 
-  if (sIdx === 23) {
-    const birds = document.getElementById("birds-23");
-    if (birds) birds.setAttribute("transform", `translate(${(prog * 36).toFixed(1)}, ${(-prog * 22).toFixed(1)})`);
-  }
-
-  // Ambient floating stone dust motes
+  // Ambient floating dust motes
   for (let i = 0; i < motes.length; i++) {
     const m = motes[i];
-    const dy = -((t * (14 + (m.idx % 4) * 5)) % 220) + Math.sin(t * 1.1 + m.idx) * 14;
-    const dx = Math.cos(t * 0.7 + m.idx) * 16;
+    const dy = -((t * (12 + (m.idx % 4) * 4)) % 210) + Math.sin(t * 1.0 + m.idx) * 12;
+    const dx = Math.cos(t * 0.65 + m.idx) * 14;
     m.el.setAttribute("cx", (m.cx + dx).toFixed(1));
     m.el.setAttribute("cy", (((m.cy + dy + 1000) % 960) + 120).toFixed(1));
   }
 
-  // Compact bottom Devanagari subtitle pill (4 words per chunk)
+  // Compact bottom Devanagari subtitle pill (4 words per chunk, cached DOM rebuild)
   const words = scene.words || [];
   const chunkSize = 4;
   let activeWordGlobal = -1;
@@ -1217,16 +1827,18 @@ function renderAtTime(t) {
     if (t > words[i].end) activeWordGlobal = i;
   }
   const cIdx = activeWordGlobal >= 0 ? Math.floor(activeWordGlobal / chunkSize) : 0;
-  const startW = cIdx * chunkSize;
-  const slice = words.slice(startW, startW + chunkSize);
-
-  const capBox = document.getElementById("caption-words");
-  capBox.innerHTML = slice.map((w) => {
-    let cls = "word-chip";
-    if (t >= w.start && t <= w.end) cls += " active";
-    else if (t > w.end) cls += " spoken";
-    return `<span class="${cls}">${w.word}</span>`;
-  }).join("");
+  const captionKey = `${sIdx}:${cIdx}:${activeWordGlobal}`;
+  if (captionKey !== lastCaptionKey) {
+    lastCaptionKey = captionKey;
+    const startW = cIdx * chunkSize;
+    const slice = words.slice(startW, startW + chunkSize);
+    capBoxEl.innerHTML = slice.map((w) => {
+      let cls = "word-chip";
+      if (t >= w.start && t <= w.end) cls += " active";
+      else if (t > w.end) cls += " spoken";
+      return `<span class="${cls}">${w.word}</span>`;
+    }).join("");
+  }
 }
 
 window.renderAtTime = renderAtTime;
