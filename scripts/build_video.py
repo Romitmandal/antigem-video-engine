@@ -124,9 +124,10 @@ def main():
 
         compiled_scenes.append({
             "label": sc.get("label", f"Scene {idx + 1}"),
+            "highlight_text": sc.get("highlight_text", ""),
             "start": round(cursor, 3),
             "end": round(cursor + dur, 3),
-            "bg_url": bg_files[bg_idx],
+            "bg_index": bg_idx,
             "show_character": sc.get("show_character", True),
             "characters": sc.get("characters", [{"preset": "boy_anime", "expression": "neutral", "speaking": True}]),
             "words": words,
@@ -136,7 +137,7 @@ def main():
 
     total_duration = round(cursor + 0.35, 3)
 
-    # Concatenate scene voiceovers into master narration WAV
+    # Normalize and concatenate scene voiceovers into master narration WAV
     concat_list = os.path.join(work_dir, "wav_list.txt")
     with open(concat_list, "w", encoding="utf-8") as f:
         for w in scene_wavs:
@@ -144,7 +145,10 @@ def main():
 
     voice_master = os.path.join(work_dir, "voice_master.wav")
     subprocess.run(
-        ["ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_list, "-c", "copy", voice_master],
+        [
+            "ffmpeg", "-y", "-f", "concat", "-safe", "0", "-i", concat_list,
+            "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", voice_master,
+        ],
         check=True,
     )
 
@@ -180,13 +184,14 @@ def main():
         "badge_title": job.get("badge_title", "KAHANI"),
         "badge_tag": job.get("badge_tag", "9:16 • 60FPS"),
         "total_duration": total_duration,
+        "bg_sources": bg_files,
         "scenes": compiled_scenes,
     }
     rendered_html_path = os.path.abspath(os.path.join(work_dir, "render_stage.html"))
     with open(rendered_html_path, "w", encoding="utf-8") as f:
         f.write(html_tpl.replace("__JOB_DATA__", json.dumps(render_payload, ensure_ascii=False)))
 
-    # Stream 60fps PNG frames from headless Chromium directly into FFmpeg MP4 encoder
+    # Stream 60fps JPEG frames from headless Chromium directly into FFmpeg MP4 encoder
     total_frames = int(total_duration * fps)
     out_name = job.get("output_name", "final_video.mp4")
     output_mp4 = os.path.join("output", out_name)
@@ -194,7 +199,7 @@ def main():
     ffmpeg_cmd = [
         "ffmpeg", "-y",
         "-f", "image2pipe",
-        "-vcodec", "png",
+        "-vcodec", "mjpeg",
         "-r", str(fps),
         "-i", "-",
         "-i", final_audio,
@@ -216,8 +221,8 @@ def main():
         for frame_idx in range(total_frames):
             t_sec = frame_idx / float(fps)
             page.evaluate(f"window.renderAtTime({t_sec:.4f})")
-            png_bytes = page.screenshot(type="png")
-            proc.stdin.write(png_bytes)
+            jpg_bytes = page.screenshot(type="jpeg", quality=92)
+            proc.stdin.write(jpg_bytes)
 
         proc.stdin.close()
         proc.wait()
