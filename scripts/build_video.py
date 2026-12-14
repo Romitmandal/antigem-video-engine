@@ -92,15 +92,15 @@ def main():
     if not scenes_in:
         raise ValueError("Job JSON must contain at least one scene in 'scenes'.")
 
-    # Fetch at most 2 background images per video to keep credit usage near zero
+    # Fetch at most 2 full-screen AI illustrations per video to keep credit usage near zero
     bg_prompts = job.get("background_prompts") or [
-        scenes_in[0].get("bg_prompt", "warm cinematic anime room sunset window")
+        scenes_in[0].get("bg_prompt", "cinematic anime boy looking out window at golden sunset, warm light rays")
     ]
     bg_prompts = bg_prompts[:2]
     bg_files = []
     for idx, prompt in enumerate(bg_prompts):
         bg_file = os.path.abspath(os.path.join(work_dir, f"bg_{idx}.jpg"))
-        fetch_background_image(prompt, bg_file, theme=theme, seed=101 + idx)
+        fetch_background_image(prompt, bg_file, theme=theme, seed=202 + idx)
         bg_files.append(f"file://{bg_file}")
 
     # Generate TTS per scene and compute exact word-level timings
@@ -115,23 +115,23 @@ def main():
         wav_path = os.path.join(work_dir, f"scene_{idx}.wav")
         style_inst = sc.get(
             "voice_style",
-            job.get("voice_style", "Speak naturally in Hindi/Hinglish with warm, expressive storytelling emotion."),
+            job.get("voice_style", "Speak naturally in Hindi with warm, expressive storytelling emotion."),
         )
         generate_voiceover(narration, wav_path, voice_name=voice, style_instruction=style_inst)
         dur = get_wav_duration(wav_path)
         words = build_word_timings(narration, cursor, dur)
         bg_idx = min(int(sc.get("bg_index", idx % len(bg_files))), len(bg_files) - 1)
 
-        compiled_scenes.append({
+        compiled_scene = dict(sc)
+        compiled_scene.update({
             "label": sc.get("label", f"Scene {idx + 1}"),
-            "highlight_text": sc.get("highlight_text", ""),
+            "kinetic_title": sc.get("kinetic_title", ""),
             "start": round(cursor, 3),
             "end": round(cursor + dur, 3),
             "bg_index": bg_idx,
-            "show_character": sc.get("show_character", True),
-            "characters": sc.get("characters", [{"preset": "boy_anime", "expression": "neutral", "speaking": True}]),
             "words": words,
         })
+        compiled_scenes.append(compiled_scene)
         scene_wavs.append(wav_path)
         cursor += dur
 
@@ -175,14 +175,17 @@ def main():
             check=True,
         )
 
-    # Inject compiled timeline into HTML5 motion template
-    with open("scripts/template.html", "r", encoding="utf-8") as f:
+    # Prefer AI-generated dynamic stage (jobs/stage.html) if present, else fallback to scripts/template.html
+    custom_stage = job.get("stage_html", "jobs/stage.html")
+    template_path = custom_stage if os.path.exists(custom_stage) else "scripts/template.html"
+    print(f"[build_video] Rendering using stage template: {template_path}")
+
+    with open(template_path, "r", encoding="utf-8") as f:
         html_tpl = f.read()
 
     render_payload = {
         "theme": theme,
-        "badge_title": job.get("badge_title", "KAHANI"),
-        "badge_tag": job.get("badge_tag", "9:16 • 60FPS"),
+        "meta": job.get("meta", {}),
         "total_duration": total_duration,
         "bg_sources": bg_files,
         "scenes": compiled_scenes,

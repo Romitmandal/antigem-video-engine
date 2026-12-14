@@ -5,27 +5,21 @@
 <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
 <style>
   :root {
-    --accent: #ffb703;
-    --accent-glow: rgba(255, 183, 3, 0.55);
-    --card-bg: rgba(22, 14, 10, 0.64);
-    --card-border: rgba(255, 198, 92, 0.35);
-    --vignette: radial-gradient(circle at 50% 42%, rgba(0,0,0,0.12) 0%, rgba(10,6,4,0.84) 100%);
+    --accent: #ffd166;
+    --accent-glow: rgba(255, 209, 102, 0.75);
+    --ray-color: rgba(255, 195, 95, 0.16);
   }
 
   body.theme-dark_cyber {
     --accent: #00f5d4;
-    --accent-glow: rgba(0, 245, 212, 0.55);
-    --card-bg: rgba(10, 16, 30, 0.70);
-    --card-border: rgba(0, 245, 212, 0.38);
-    --vignette: radial-gradient(circle at 50% 42%, rgba(0,0,0,0.18) 0%, rgba(5,8,18,0.88) 100%);
+    --accent-glow: rgba(0, 245, 212, 0.75);
+    --ray-color: rgba(0, 245, 212, 0.14);
   }
 
   body.theme-clean_explainer {
-    --accent: #60a5fa;
-    --accent-glow: rgba(96, 165, 250, 0.50);
-    --card-bg: rgba(15, 23, 42, 0.74);
-    --card-border: rgba(148, 163, 184, 0.35);
-    --vignette: radial-gradient(circle at 50% 42%, rgba(0,0,0,0.15) 0%, rgba(10,15,28,0.85) 100%);
+    --accent: #7dd3fc;
+    --accent-glow: rgba(125, 211, 252, 0.75);
+    --ray-color: rgba(125, 211, 252, 0.14);
   }
 
   * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -33,7 +27,7 @@
     width: 720px;
     height: 1280px;
     overflow: hidden;
-    background: #0b0908;
+    background: #070606;
     font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
     color: #ffffff;
     position: relative;
@@ -41,9 +35,9 @@
 
   #bg-container {
     position: absolute;
-    inset: -45px;
+    inset: -50px;
     transform-origin: center center;
-    filter: brightness(0.84) saturate(1.14);
+    filter: contrast(1.06) saturate(1.15) brightness(0.92);
     z-index: 1;
   }
 
@@ -56,17 +50,36 @@
     opacity: 0;
   }
 
-  #vignette-layer {
+  #light-rays {
+    position: absolute;
+    top: -120px;
+    left: -120px;
+    width: 960px;
+    height: 960px;
+    background: radial-gradient(circle at 30% 20%, var(--ray-color) 0%, transparent 68%);
+    mix-blend-mode: screen;
+    z-index: 2;
+    pointer-events: none;
+  }
+
+  #cinematic-vignette {
     position: absolute;
     inset: 0;
-    background: var(--vignette);
-    z-index: 2;
+    background: linear-gradient(
+      180deg,
+      rgba(0, 0, 0, 0.28) 0%,
+      rgba(0, 0, 0, 0.04) 38%,
+      rgba(0, 0, 0, 0.35) 66%,
+      rgba(0, 0, 0, 0.88) 100%
+    );
+    z-index: 3;
+    pointer-events: none;
   }
 
   #particles {
     position: absolute;
     inset: 0;
-    z-index: 3;
+    z-index: 4;
     pointer-events: none;
   }
 
@@ -74,108 +87,36 @@
     position: absolute;
     border-radius: 50%;
     background: var(--accent);
-    opacity: 0.36;
-    filter: blur(1px);
+    box-shadow: 0 0 10px var(--accent-glow);
   }
 
-  #top-badge {
+  #kinetic-header {
     position: absolute;
-    top: 54px;
-    left: 44px;
-    right: 44px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 10;
-  }
-
-  .pill {
-    background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    padding: 10px 22px;
-    border-radius: 999px;
-    font-size: 21px;
-    font-weight: 800;
-    letter-spacing: 0.5px;
-    color: var(--accent);
-    box-shadow: 0 8px 24px rgba(0,0,0,0.35);
-  }
-
-  #stage-card {
-    position: absolute;
-    top: 138px;
-    left: 44px;
-    right: 44px;
-    height: 610px;
-    background: var(--card-bg);
-    border: 2px solid var(--card-border);
-    border-radius: 36px;
-    box-shadow: 0 24px 60px rgba(0,0,0,0.55), inset 0 0 36px rgba(255,255,255,0.04);
-    z-index: 6;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: flex-end;
-    overflow: hidden;
-    transform-origin: center center;
-  }
-
-  #scene-tag {
-    position: absolute;
-    top: 24px;
-    left: 28px;
-    font-size: 22px;
-    font-weight: 800;
-    color: rgba(255,255,255,0.92);
-    background: rgba(0,0,0,0.44);
-    padding: 8px 18px;
-    border-radius: 14px;
-    border: 1px solid rgba(255,255,255,0.14);
-  }
-
-  #faceless-card {
-    display: none;
-    width: 100%;
-    height: 100%;
-    padding: 90px 44px 44px 44px;
-    align-items: center;
-    justify-content: center;
+    top: 96px;
+    left: 48px;
+    right: 48px;
     text-align: center;
-    font-size: 44px;
-    font-weight: 900;
-    line-height: 1.35;
-    color: var(--accent);
-    text-shadow: 0 6px 24px rgba(0,0,0,0.65);
+    z-index: 8;
+    pointer-events: none;
   }
 
-  #characters-wrap {
-    display: flex;
-    align-items: flex-end;
-    justify-content: center;
-    gap: 28px;
-    width: 100%;
-    height: 510px;
-    padding-bottom: 0;
-  }
-
-  .char-box {
-    width: 320px;
-    height: 490px;
-    transform-origin: bottom center;
-    filter: drop-shadow(0 16px 28px rgba(0,0,0,0.55));
-  }
-
-  .char-box.single {
-    width: 390px;
-    height: 510px;
+  #kinetic-title {
+    display: inline-block;
+    font-size: 30px;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: rgba(255, 255, 255, 0.92);
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
+    border-bottom: 2.5px solid var(--accent);
+    padding-bottom: 6px;
   }
 
   #caption-zone {
     position: absolute;
-    top: 785px;
-    left: 38px;
-    right: 38px;
-    height: 360px;
+    bottom: 118px;
+    left: 44px;
+    right: 44px;
+    min-height: 240px;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -188,42 +129,43 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 14px 18px;
-    line-height: 1.28;
+    gap: 10px 16px;
+    line-height: 1.32;
   }
 
   .word-chip {
-    font-size: 56px;
+    font-size: 54px;
     font-weight: 900;
-    color: #ffffff;
-    text-shadow: 0 5px 0 #000000, 0 10px 24px rgba(0,0,0,0.85);
-    opacity: 0.34;
-    transform: scale(0.92);
+    color: rgba(255, 255, 255, 0.58);
+    text-shadow:
+      0 3px 0 #000000,
+      0 -2px 0 #000000,
+      2px 0 0 #000000,
+      -2px 0 0 #000000,
+      0 10px 26px rgba(0, 0, 0, 0.92);
     display: inline-block;
-    padding: 4px 12px;
-    border-radius: 16px;
+    transform-origin: center center;
   }
 
   .word-chip.spoken {
-    opacity: 0.94;
-    transform: scale(1.0);
+    color: rgba(255, 255, 255, 0.95);
   }
 
   .word-chip.active {
-    opacity: 1;
-    color: #111111;
-    background: var(--accent);
-    text-shadow: none;
-    box-shadow: 0 10px 30px var(--accent-glow);
+    color: var(--accent);
+    text-shadow:
+      0 3px 0 #000000,
+      0 0 24px var(--accent-glow),
+      0 12px 28px rgba(0, 0, 0, 0.95);
   }
 
-  #progress-track {
+  #progress-bar {
     position: absolute;
-    bottom: 44px;
-    left: 44px;
-    right: 44px;
-    height: 12px;
-    background: rgba(255,255,255,0.16);
+    bottom: 34px;
+    left: 48px;
+    right: 48px;
+    height: 6px;
+    background: rgba(255, 255, 255, 0.18);
     border-radius: 999px;
     overflow: hidden;
     z-index: 15;
@@ -233,39 +175,31 @@
     width: 0%;
     height: 100%;
     background: var(--accent);
-    box-shadow: 0 0 18px var(--accent-glow);
-    border-radius: 999px;
+    box-shadow: 0 0 14px var(--accent-glow);
   }
 </style>
 </head>
 <body class="theme-warm_story">
   <div id="bg-container"></div>
-  <div id="vignette-layer"></div>
+  <div id="light-rays"></div>
+  <div id="cinematic-vignette"></div>
   <div id="particles"></div>
 
-  <div id="top-badge">
-    <div class="pill" id="title-pill">KAHANI</div>
-    <div class="pill" id="mood-pill">STORY • 60FPS</div>
-  </div>
-
-  <div id="stage-card">
-    <div id="scene-tag">Scene 1</div>
-    <div id="faceless-card"></div>
-    <div id="characters-wrap"></div>
+  <div id="kinetic-header">
+    <div id="kinetic-title"></div>
   </div>
 
   <div id="caption-zone">
     <div id="caption-words"></div>
   </div>
 
-  <div id="progress-track">
+  <div id="progress-bar">
     <div id="progress-fill"></div>
   </div>
 
 <script>
 const JOB = __JOB_DATA__;
 
-// Built-in Spring & Cubic-Bezier Physics Curves (Zero external CDN latency)
 function easeOutBack(x) {
   const c1 = 1.70158;
   const c3 = c1 + 1;
@@ -277,10 +211,7 @@ function clamp01(v) {
 }
 
 document.body.className = "theme-" + (JOB.theme || "warm_story");
-document.getElementById("title-pill").textContent = JOB.badge_title || "STORY";
-document.getElementById("mood-pill").textContent = JOB.badge_tag || "9:16 • 60FPS";
 
-// Preload all background images as <img> elements to prevent scene-change flicker
 const bgContainer = document.getElementById("bg-container");
 const bgSources = JOB.bg_sources || [];
 const bgElements = bgSources.map((src, idx) => {
@@ -293,93 +224,16 @@ const bgElements = bgSources.map((src, idx) => {
 });
 
 const pWrap = document.getElementById("particles");
-for (let i = 0; i < 20; i++) {
+for (let i = 0; i < 24; i++) {
   const dot = document.createElement("div");
   dot.className = "particle";
-  const sz = 6 + (i % 5) * 4;
+  const sz = 3 + (i % 4) * 2.5;
   dot.style.width = sz + "px";
   dot.style.height = sz + "px";
-  dot.style.left = ((i * 53) % 690 + 15) + "px";
-  dot.style.top = ((i * 97) % 1180 + 40) + "px";
+  dot.style.left = ((i * 61) % 680 + 20) + "px";
+  dot.style.top = ((i * 89) % 1160 + 40) + "px";
+  dot.style.opacity = (0.18 + (i % 5) * 0.08).toFixed(2);
   pWrap.appendChild(dot);
-}
-
-function buildAnimeSVG(preset, expression, mouthOpen, isBlinking) {
-  const isGirl = preset === "girl_anime";
-  const hairMain = isGirl ? "#2b1d38" : "#181c28";
-  const hairHighlight = isGirl ? "#5e3a78" : "#2f3952";
-  const outfit = isGirl ? "#d94e67" : "#263248";
-  const collar = isGirl ? "#ffe5ec" : "#ffb703";
-  const skin = "#ffdfc4";
-  const skinShadow = "#eebc99";
-
-  let browL = "M112,176 Q130,168 148,176";
-  let browR = "M172,176 Q190,168 208,176";
-  let eyeScaleY = isBlinking ? 0.08 : 1;
-  let tear = "";
-  let sweat = "";
-  let blush = isGirl ? 0.45 : 0.2;
-
-  if (expression === "sad") {
-    browL = "M112,182 Q130,174 148,168";
-    browR = "M172,168 Q190,174 208,182";
-    if (!isBlinking) eyeScaleY = 0.78;
-    tear = `<ellipse cx="118" cy="222" rx="4" ry="8" fill="#7dd3fc" opacity="0.85"/>`;
-  } else if (expression === "surprised") {
-    browL = "M112,164 Q130,152 148,164";
-    browR = "M172,164 Q190,152 208,164";
-    if (!isBlinking) eyeScaleY = 1.15;
-    sweat = `<path d="M226,158 Q232,172 226,180 Q220,172 226,158 Z" fill="#7dd3fc"/>`;
-  } else if (expression === "serious" || expression === "thinking") {
-    browL = "M112,172 Q130,180 148,182";
-    browR = "M172,182 Q190,180 208,172";
-    if (!isBlinking) eyeScaleY = 0.85;
-  } else if (expression === "happy") {
-    blush = 0.6;
-  }
-
-  let mouthPath = `<path d="M148,248 Q160,256 172,248" stroke="#9e4747" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
-  if (expression === "sad") {
-    mouthPath = `<path d="M148,255 Q160,246 172,255" stroke="#9e4747" stroke-width="4.5" fill="none" stroke-linecap="round"/>`;
-  } else if (expression === "surprised") {
-    mouthPath = `<ellipse cx="160" cy="252" rx="9" ry="12" fill="#8f2d3b"/>`;
-  } else if (mouthOpen) {
-    mouthPath = `<path d="M145,246 Q160,268 175,246 Z" fill="#a83244" stroke="#7a1f2d" stroke-width="2.5"/>`;
-  }
-
-  const backHair = isGirl
-    ? `<path d="M72,175 Q62,330 86,435 L234,435 Q258,330 248,175 Z" fill="${hairMain}"/>`
-    : `<path d="M84,165 Q82,250 98,280 L222,280 Q238,250 236,165 Z" fill="${hairMain}"/>`;
-
-  const frontBangs = isGirl
-    ? `<path d="M84,175 C84,96 236,96 236,175 C224,142 204,132 192,168 C178,136 164,136 160,172 C152,136 136,136 126,168 C112,134 94,144 84,175 Z" fill="${hairMain}"/>`
-    : `<path d="M82,176 C80,92 240,92 238,176 L222,148 L205,176 L184,142 L162,178 L142,140 L118,175 L100,146 Z" fill="${hairMain}"/>`;
-
-  return `
-  <svg viewBox="0 0 320 490" width="100%" height="100%">
-    ${backHair}
-    <rect x="142" y="274" width="36" height="48" rx="14" fill="${skinShadow}"/>
-    <path d="M58,490 C62,360 98,318 160,318 C222,318 258,360 262,490 Z" fill="${outfit}"/>
-    <path d="M126,318 L160,366 L194,318 L178,314 L160,342 L142,314 Z" fill="${collar}"/>
-    <path d="M96,172 C96,112 224,112 224,172 C224,236 196,282 160,282 C124,282 96,236 96,172 Z" fill="${skin}"/>
-    <ellipse cx="118" cy="228" rx="14" ry="7" fill="#ff758f" opacity="${blush}"/>
-    <ellipse cx="202" cy="228" rx="14" ry="7" fill="#ff758f" opacity="${blush}"/>
-    <g transform="translate(0, ${204 * (1 - eyeScaleY)}) scale(1, ${eyeScaleY})">
-      <ellipse cx="130" cy="204" rx="14" ry="17" fill="#1a1a2e"/>
-      <circle cx="130" cy="206" r="10" fill="#3a86ff"/>
-      <circle cx="125" cy="197" r="4.5" fill="#ffffff"/>
-      <ellipse cx="190" cy="204" rx="14" ry="17" fill="#1a1a2e"/>
-      <circle cx="190" cy="206" r="10" fill="#3a86ff"/>
-      <circle cx="185" cy="197" r="4.5" fill="#ffffff"/>
-    </g>
-    <path d="${browL}" stroke="${hairMain}" stroke-width="5" fill="none" stroke-linecap="round"/>
-    <path d="${browR}" stroke="${hairMain}" stroke-width="5" fill="none" stroke-linecap="round"/>
-    ${tear}
-    ${sweat}
-    ${mouthPath}
-    ${frontBangs}
-    <path d="M116,124 Q160,108 204,124" stroke="${hairHighlight}" stroke-width="4" fill="none" opacity="0.6"/>
-  </svg>`;
 }
 
 let activeSceneIdx = -1;
@@ -387,21 +241,8 @@ let sceneEnterTime = 0;
 
 function renderAtTime(t) {
   const totalDur = JOB.total_duration || 10;
-  const pct = Math.min(100, Math.max(0, (t / totalDur) * 100));
-  document.getElementById("progress-fill").style.width = pct + "%";
-
-  // Smooth continuous Ken Burns camera zoom & drift
-  const zoom = 1.04 + 0.09 * Math.sin((t / Math.max(1, totalDur)) * Math.PI);
-  const panX = Math.sin(t * 0.45) * 16;
-  const panY = Math.cos(t * 0.35) * 10;
-  bgContainer.style.transform = `scale(${zoom.toFixed(4)}) translate(${panX.toFixed(2)}px, ${panY.toFixed(2)}px)`;
-
-  const dots = pWrap.children;
-  for (let i = 0; i < dots.length; i++) {
-    const dy = Math.sin(t * 1.4 + i) * 18;
-    const dx = Math.cos(t * 0.9 + i) * 8;
-    dots[i].style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
-  }
+  const pct = clamp01(t / totalDur) * 100;
+  document.getElementById("progress-fill").style.width = pct.toFixed(2) + "%";
 
   const scenes = JOB.scenes || [];
   let sIdx = 0;
@@ -422,56 +263,43 @@ function renderAtTime(t) {
     bgElements.forEach((el, bIdx) => {
       el.style.opacity = bIdx === targetBg ? "1" : "0";
     });
-    document.getElementById("scene-tag").textContent = scene.label || `Scene ${sIdx + 1}`;
-  }
-
-  // Elastic spring entrance on stage card
-  const dtScene = clamp01((t - sceneEnterTime) / 0.32);
-  const stageScale = dtScene < 1 ? (0.90 + 0.10 * easeOutBack(dtScene)) : 1.0;
-  const stageCard = document.getElementById("stage-card");
-  stageCard.style.transform = `scale(${stageScale.toFixed(4)})`;
-
-  const words = scene.words || [];
-  let speaking = false;
-  for (let w of words) {
-    if (t >= w.start && t <= w.end) {
-      speaking = (Math.floor(t * 9) % 2) === 0;
-      break;
+    const kTitle = document.getElementById("kinetic-title");
+    if (scene.kinetic_title) {
+      kTitle.textContent = scene.kinetic_title;
+      kTitle.style.display = "inline-block";
+    } else {
+      kTitle.style.display = "none";
     }
   }
 
-  // Natural eye blink every ~3.2 seconds for 0.12s
-  const blinkCycle = t % 3.2;
-  const isBlinking = blinkCycle > 3.05;
+  // Smooth Ken Burns camera push-in & gentle drift per scene
+  const sceneDur = Math.max(0.5, scene.end - scene.start);
+  const sceneProg = clamp01((t - scene.start) / sceneDur);
+  const zoom = 1.03 + 0.09 * sceneProg;
+  const panX = Math.sin(t * 0.42 + sIdx) * 16;
+  const panY = Math.cos(t * 0.30 + sIdx) * 10;
+  bgContainer.style.transform = `scale(${zoom.toFixed(4)}) translate(${panX.toFixed(2)}px, ${panY.toFixed(2)}px)`;
 
-  const charWrap = document.getElementById("characters-wrap");
-  const facelessCard = document.getElementById("faceless-card");
+  // Subtle light ray pulse
+  const rayScale = 1.0 + 0.06 * Math.sin(t * 1.1);
+  document.getElementById("light-rays").style.transform = `scale(${rayScale.toFixed(3)})`;
 
-  if (scene.show_character === false) {
-    charWrap.style.display = "none";
-    facelessCard.style.display = "flex";
-    facelessCard.textContent = scene.highlight_text || scene.label || "";
-    stageCard.style.height = "380px";
-    document.getElementById("caption-zone").style.top = "560px";
-  } else {
-    charWrap.style.display = "flex";
-    facelessCard.style.display = "none";
-    stageCard.style.height = "610px";
-    document.getElementById("caption-zone").style.top = "785px";
-
-    const chars = scene.characters || [{ preset: "boy_anime", expression: "neutral", speaking: true }];
-    const singleCls = chars.length === 1 ? " single" : "";
-    charWrap.innerHTML = chars.map((c, idx) => {
-      const isTalking = (c.speaking !== false) && speaking;
-      const bobY = isTalking ? -7 : Math.sin(t * 2.4 + idx) * 3.5;
-      const tiltDeg = isTalking ? Math.sin(t * 7 + idx) * 1.4 : Math.sin(t * 1.3 + idx) * 0.8;
-      return `<div class="char-box${singleCls}" style="transform: translateY(${bobY.toFixed(1)}px) rotate(${tiltDeg.toFixed(2)}deg)">
-        ${buildAnimeSVG(c.preset || "boy_anime", c.expression || "neutral", isTalking, isBlinking)}
-      </div>`;
-    }).join("");
+  // Floating dust motes
+  const dots = pWrap.children;
+  for (let i = 0; i < dots.length; i++) {
+    const dy = Math.sin(t * 1.1 + i * 0.7) * 22;
+    const dx = Math.cos(t * 0.75 + i * 0.5) * 12;
+    dots[i].style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
   }
 
-  // Word-by-Word Spring Pop-Up Captions in chunks of 4 words
+  // Kinetic header smooth fade-slide entry
+  const dtHeader = clamp01((t - sceneEnterTime) / 0.35);
+  const kTitleEl = document.getElementById("kinetic-title");
+  kTitleEl.style.opacity = dtHeader.toFixed(3);
+  kTitleEl.style.transform = `translateY(${((1 - dtHeader) * -14).toFixed(1)}px)`;
+
+  // Word-by-word cinematic subtitles (chunks of 4 words)
+  const words = scene.words || [];
   const chunkSize = 4;
   let activeWordGlobal = -1;
   for (let i = 0; i < words.length; i++) {
@@ -492,8 +320,8 @@ function renderAtTime(t) {
     if (t >= w.start && t <= w.end) {
       cls += " active";
       const wProgress = clamp01((t - w.start) / 0.14);
-      const popScale = 0.82 + 0.32 * easeOutBack(wProgress);
-      inlineStyle = `style="transform: scale(${popScale.toFixed(3)}) translateY(-5px);"`;
+      const popScale = 0.92 + 0.18 * easeOutBack(wProgress);
+      inlineStyle = `style="transform: scale(${popScale.toFixed(3)}) translateY(-4px);"`;
     } else if (t > w.end) {
       cls += " spoken";
     }
