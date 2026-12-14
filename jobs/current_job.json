@@ -1,18 +1,21 @@
 {
   "theme": "warm_story",
-  "voice": "Puck",
-  "fps": 60,
-  "bgm_mood": "warm_story",
-  "badge_title": "ANTI-GRAVITY TEST",
+  "badge_title": "TEST STORY",
   "badge_tag": "9:16 • 60FPS",
-  "output_name": "sample_test.mp4",
+  "voice": "Puck",
+  "voice_style": "Speak naturally in Hindi with warm, expressive storytelling tone.",
+  "bgm_mood": "warm_story",
+  "fps": 60,
+  "output_name": "test_sample_video.mp4",
   "background_prompts": [
-    "cozy anime study room at sunset with warm golden light coming through window"
+    "cozy study desk near window at golden sunset, warm light rays, anime background art",
+    "peaceful evening rooftop overlooking city lights, warm sky, anime background art"
   ],
   "scenes": [
     {
-      "label": "Scene 1 • Beginning",
+      "label": "Scene 1 • Shuruaat",
       "bg_index": 0,
+      "narration": "Kabhi kabhi ek chhota sa idea poori zindagi badal deta hai.",
       "show_character": true,
       "characters": [
         {
@@ -20,21 +23,25 @@
           "expression": "thinking",
           "speaking": true
         }
-      ],
-      "narration": "Kabhi-kabhi ek chhota sa idea hi poori game badal deta hai."
+      ]
     },
     {
-      "label": "Scene 2 • Success",
-      "bg_index": 0,
+      "label": "Scene 2 • Kamyabi",
+      "bg_index": 1,
+      "narration": "Aur jab mehnat aur sahi system mil jaaye, to sapne haqeeqat ban jaate hain!",
       "show_character": true,
       "characters": [
         {
           "preset": "boy_anime",
           "expression": "happy",
           "speaking": true
+        },
+        {
+          "preset": "girl_anime",
+          "expression": "surprised",
+          "speaking": false
         }
-      ],
-      "narration": "Aur ab hamara cloud video engine bilkul taiyar hai!"
+      ]
     }
   ]
 }
