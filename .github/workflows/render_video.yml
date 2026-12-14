@@ -30,7 +30,7 @@ jobs:
       - name: Install FFmpeg and system fonts
         run: |
           sudo apt-get update
-          sudo apt-get install -y ffmpeg fonts-noto-core fonts-noto-extra
+          sudo apt-get install -y ffmpeg fonts-noto-core 
 
       - name: Install Python dependencies and Chromium
         run: |
