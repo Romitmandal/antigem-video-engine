@@ -1,47 +1,61 @@
 ---
 name: antigem-video-director
-description: Generates custom 9:16 60fps cinematic videos via GitHub Actions (Romitmandal/antigem-video-engine) by acting as an AI Art Director that writes bespoke HTML5 motion graphics (jobs/stage.html) and scene payloads (jobs/current_job.json).
+description: Generates cinematic 9:16 60fps Hindi storytelling videos via GitHub Actions (Romitmandal/antigem-video-engine) using a strict 3-stage sequential pipeline: Shot-List Director, Layered Atmospheric SVG Illustrator, and Atomic GitHub Cloud Push.
 ---
 
-# AntiGem Cloud Video Director
+# AntiGem Cloud Video Director (3-Stage Sequential Pipeline)
 
-When the user asks to create a video, story, reel, or short, NEVER render locally on the phone. Always push a custom stage and job JSON to `Romitmandal/antigem-video-engine` using GitHub MCP tools (`push_files`).
+When the user asks to create a video, story, reel, or short, NEVER render locally on the phone. Always execute the **3 sequential stages** below in order before pushing to `Romitmandal/antigem-video-engine` (`main`) via GitHub MCP `push_files`.
 
-## Core Rules
-1. **Zero Cheap SVG / Boxy UI:** Never draw geometric SVG cartoon faces or put a dark box in the center of the screen. Always use full-screen (`720x1280`) AI illustrations where characters and environment are drawn together in a cohesive 2D anime or cinematic art style.
-2. **Low-Credit Image Rule:** Generate at most **1 or 2** `background_prompts` per video (never one per scene) so credits stay near zero.
-3. **Bespoke Visuals Per Script:** For every video, write a custom `jobs/stage.html` tailored to the story's emotion, color palette, typography, lighting overlays, and camera motion (Ken Burns zoom/pan, light rays, particles, or kinetic cards).
-   - `jobs/stage.html` MUST read `const JOB = __JOB_DATA__;` and expose `window.renderAtTime = function(t) { ... }`.
-   - Preload images from `JOB.bg_sources` using `<img>` tags to prevent flicker.
-   - Render word-by-word synced captions from `scene.words` (`word`, `start`, `end`) in clean, readable chunks of 3–4 words.
-4. **Script & Language Consistency:** Write `narration` in clean Devanagari Hindi (or English if requested) so TTS audio and on-screen captions match exactly.
-5. **Single Atomic Push:** Always push both `jobs/stage.html` and `jobs/current_job.json` together in a **single** `push_files` call to `main` so GitHub Actions triggers only once.
+---
 
-## `jobs/current_job.json` Schema
+## Stage 1: Shot-List Director (Micro-Scene Breakdown)
+Before writing any HTML/SVG code, plan a **8 to 14 micro-scene shot list** (each scene 3.5 to 5.5 seconds long) so the visuals change frequently and never feel static:
+- Vary camera framing every single scene: **Wide Establishing Shot** -> **Close-Up on Story Prop** (e.g., counting rotis on a tawa, glowing green drop in a plate, red saree knot, clock hands at 2 AM) -> **Over-the-Shoulder / Silhouette** -> **Emotional Reaction / Split-Screen**.
+- Write `narration` in clean, natural **Devanagari Hindi** so Google AI Studio TTS audio and on-screen subtitles match word-for-word.
+- Do **NOT** use `background_prompts` (external image URLs can time out in cloud runners). Rely 100% on rich, self-contained layered SVG artwork inside `jobs/stage.html`.
+
+---
+
+## Stage 2: Layered Atmospheric SVG & Lighting Coder (`jobs/stage.html`)
+Build `jobs/stage.html` (`720x1280`) as a bespoke, multi-layered 2D SVG cinema canvas tailored specifically to the story:
+1. **Atmospheric Depth & Lighting (Mandatory):**
+   - Use multi-stop `<linearGradient>` sky/room backdrops, `<radialGradient>` warm diya/lamp/lantern glow orbs (`mix-blend-mode` or soft opacity), moonlight/sunlight window beams, and a dark edge vignette so scenes have genuine 3D depth instead of flat solid colors.
+   - Add subtle ambient particles (rain streaks, fireflies, dust motes, or steam wisps) animated smoothly via `t`.
+2. **Rich Story-Specific SVG Props & Natural Poses (NO Body Jitter):**
+   - Draw concrete props central to each scene (kitchen tawa, brass thali, lantern, open books, rain river, palace pillars) using layered SVG paths, shadows, and highlights.
+   - **STRICTLY FORBIDDEN:** Never shake, bounce, or vibrate characters' bodies or heads while speaking. Characters must remain calm and grounded, using only slow breathing (`2–3px` chest/shoulder rise), subtle camera Ken Burns push-in (`scale(1.0)` to `scale(1.06)`), or discrete pose changes across scenes.
+3. **Compact Bottom Subtitle Pill (`#subtitle-pill`):**
+   - Place a sleek dark translucent pill (`rgba(10, 9, 9, 0.78)`, rounded `22px`, `bottom: 86px`, `left: 48px`, `right: 48px`) at the bottom so 80%+ of the screen stays open for artwork.
+   - Display `scene.words` in clean chunks of **4–5 words**, highlighting only the currently spoken word (`t >= w.start && t <= w.end`) in warm gold (`#ffd166`) or theme accent color.
+4. **Required Engine Contract:**
+   - Must define `const JOB = __JOB_DATA__;` and `window.renderAtTime = function(t) { ... }`.
+   - Switch active `<g id="scene-0">`, `<g id="scene-1">`, ... based on `t >= scene.start && t < scene.end` with smooth opacity/camera motion.
+
+---
+
+## Stage 3: Atomic Cloud Push (`push_files`)
+Push both `jobs/stage.html` and `jobs/current_job.json` together in **one single `push_files` call** to `Romitmandal/antigem-video-engine` (`branch: "main"`).
+
+### `jobs/current_job.json` Schema
 ```json
 {
   "theme": "warm_story",
   "stage_html": "jobs/stage.html",
   "voice": "Puck",
-  "voice_style": "Speak naturally in Hindi with expressive storytelling emotion.",
+  "voice_style": "Speak naturally in Hindi with warm, expressive storytelling emotion.",
   "bgm_mood": "warm_story",
   "fps": 60,
-  "output_name": "story_output.mp4",
-  "background_prompts": [
-    "detailed 2d anime illustration prompt for scene 1",
-    "detailed 2d anime illustration prompt for scene 2"
-  ],
+  "output_name": "story_video.mp4",
   "scenes": [
     {
       "label": "Scene 1",
-      "kinetic_title": "Short Hindi Hook Title",
-      "bg_index": 0,
-      "narration": "स्पष्ट हिंदी नैरेशन यहाँ लिखें।"
+      "kinetic_title": "रात के दो बजे",
+      "narration": "रात के दो बज चुके थे, और मेज़ पर किताबें खुली हुई थीं।"
     }
   ]
 }
 ```
-*(Available `bgm_mood` values: `warm_story`, `calm_explainer`, `suspense_dark`, `none`. Available voices: `Puck`, `Charon`, `Fenrir`, `Kore`, `Aoede`.)*
+*(Available `bgm_mood`: `warm_story`, `calm_explainer`, `suspense_dark`, `none`. Available voices: `Puck`, `Charon`, `Fenrir`, `Kore`, `Aoede`.)*
 
-## After Pushing
-Tell the user to open the **Actions** tab of the `Romitmandal/antigem-video-engine` repository where their rendered MP4 will appear under **Artifacts** in about 2 minutes.
+After pushing, tell the user to open the **Actions** tab of `Romitmandal/antigem-video-engine` on GitHub to download the rendered `.mp4` from **Artifacts** in ~2–3 minutes.

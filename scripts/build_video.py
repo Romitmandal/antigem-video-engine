@@ -92,18 +92,16 @@ def main():
     if not scenes_in:
         raise ValueError("Job JSON must contain at least one scene in 'scenes'.")
 
-    # Fetch at most 2 full-screen AI illustrations per video to keep credit usage near zero
-    bg_prompts = job.get("background_prompts") or [
-        scenes_in[0].get("bg_prompt", "cinematic anime boy looking out window at golden sunset, warm light rays")
-    ]
-    bg_prompts = bg_prompts[:2]
+    # Optional external backgrounds (at most 2); pure SVG stages skip external image fetches completely
+    bg_prompts = (job.get("background_prompts") or [])[:2]
     bg_files = []
     for idx, prompt in enumerate(bg_prompts):
-        bg_file = os.path.abspath(os.path.join(work_dir, f"bg_{idx}.jpg"))
-        fetch_background_image(prompt, bg_file, theme=theme, seed=202 + idx)
-        bg_files.append(f"file://{bg_file}")
+        if prompt and str(prompt).strip():
+            bg_file = os.path.abspath(os.path.join(work_dir, f"bg_{idx}.jpg"))
+            fetch_background_image(str(prompt), bg_file, theme=theme, seed=202 + idx)
+            bg_files.append(f"file://{bg_file}")
 
-    # Generate TTS per scene and compute exact word-level timings
+    # Generate TTS per micro-scene and compute exact word-level timestamps
     scene_wavs = []
     compiled_scenes = []
     cursor = 0.0
@@ -120,10 +118,11 @@ def main():
         generate_voiceover(narration, wav_path, voice_name=voice, style_instruction=style_inst)
         dur = get_wav_duration(wav_path)
         words = build_word_timings(narration, cursor, dur)
-        bg_idx = min(int(sc.get("bg_index", idx % len(bg_files))), len(bg_files) - 1)
+        bg_idx = min(int(sc.get("bg_index", 0)), max(0, len(bg_files) - 1))
 
         compiled_scene = dict(sc)
         compiled_scene.update({
+            "scene_index": idx,
             "label": sc.get("label", f"Scene {idx + 1}"),
             "kinetic_title": sc.get("kinetic_title", ""),
             "start": round(cursor, 3),
@@ -135,7 +134,7 @@ def main():
         scene_wavs.append(wav_path)
         cursor += dur
 
-    total_duration = round(cursor + 0.35, 3)
+    total_duration = round(cursor + 0.4, 3)
 
     # Normalize and concatenate scene voiceovers into master narration WAV
     concat_list = os.path.join(work_dir, "wav_list.txt")
@@ -178,7 +177,7 @@ def main():
     # Prefer AI-generated dynamic stage (jobs/stage.html) if present, else fallback to scripts/template.html
     custom_stage = job.get("stage_html", "jobs/stage.html")
     template_path = custom_stage if os.path.exists(custom_stage) else "scripts/template.html"
-    print(f"[build_video] Rendering using stage template: {template_path}")
+    print(f"[build_video] Rendering {len(compiled_scenes)} scenes ({total_duration}s @ {fps}fps) via {template_path}")
 
     with open(template_path, "r", encoding="utf-8") as f:
         html_tpl = f.read()

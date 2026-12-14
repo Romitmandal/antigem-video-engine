@@ -4,124 +4,62 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=720, height=1280, initial-scale=1.0" />
 <style>
-  :root {
-    --accent: #ffd166;
-    --accent-glow: rgba(255, 209, 102, 0.75);
-    --ray-color: rgba(255, 195, 95, 0.16);
-  }
-
-  body.theme-dark_cyber {
-    --accent: #00f5d4;
-    --accent-glow: rgba(0, 245, 212, 0.75);
-    --ray-color: rgba(0, 245, 212, 0.14);
-  }
-
-  body.theme-clean_explainer {
-    --accent: #7dd3fc;
-    --accent-glow: rgba(125, 211, 252, 0.75);
-    --ray-color: rgba(125, 211, 252, 0.14);
-  }
-
   * { box-sizing: border-box; margin: 0; padding: 0; }
   body {
     width: 720px;
     height: 1280px;
     overflow: hidden;
-    background: #070606;
+    background: #090707;
     font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
     color: #ffffff;
     position: relative;
   }
 
-  #bg-container {
+  #stage-svg {
     position: absolute;
-    inset: -50px;
-    transform-origin: center center;
-    filter: contrast(1.06) saturate(1.15) brightness(0.92);
+    inset: 0;
+    width: 720px;
+    height: 1280px;
     z-index: 1;
   }
 
-  .bg-img {
+  #vignette {
     position: absolute;
     inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    opacity: 0;
-  }
-
-  #light-rays {
-    position: absolute;
-    top: -120px;
-    left: -120px;
-    width: 960px;
-    height: 960px;
-    background: radial-gradient(circle at 30% 20%, var(--ray-color) 0%, transparent 68%);
-    mix-blend-mode: screen;
-    z-index: 2;
-    pointer-events: none;
-  }
-
-  #cinematic-vignette {
-    position: absolute;
-    inset: 0;
-    background: linear-gradient(
-      180deg,
-      rgba(0, 0, 0, 0.28) 0%,
-      rgba(0, 0, 0, 0.04) 38%,
-      rgba(0, 0, 0, 0.35) 66%,
-      rgba(0, 0, 0, 0.88) 100%
-    );
-    z-index: 3;
-    pointer-events: none;
-  }
-
-  #particles {
-    position: absolute;
-    inset: 0;
+    background: radial-gradient(circle at 50% 44%, rgba(0,0,0,0) 42%, rgba(0,0,0,0.82) 100%);
     z-index: 4;
     pointer-events: none;
   }
 
-  .particle {
+  #scene-badge {
     position: absolute;
-    border-radius: 50%;
-    background: var(--accent);
-    box-shadow: 0 0 10px var(--accent-glow);
+    top: 68px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(12, 10, 10, 0.68);
+    border: 1.5px solid rgba(255, 209, 102, 0.42);
+    padding: 8px 24px;
+    border-radius: 999px;
+    font-size: 26px;
+    font-weight: 800;
+    color: #ffd166;
+    letter-spacing: 0.4px;
+    z-index: 10;
+    white-space: nowrap;
   }
 
-  #kinetic-header {
+  #subtitle-pill {
     position: absolute;
-    top: 96px;
+    bottom: 92px;
     left: 48px;
     right: 48px;
-    text-align: center;
-    z-index: 8;
-    pointer-events: none;
-  }
-
-  #kinetic-title {
-    display: inline-block;
-    font-size: 30px;
-    font-weight: 800;
-    letter-spacing: 0.6px;
-    color: rgba(255, 255, 255, 0.92);
-    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.85);
-    border-bottom: 2.5px solid var(--accent);
-    padding-bottom: 6px;
-  }
-
-  #caption-zone {
-    position: absolute;
-    bottom: 118px;
-    left: 44px;
-    right: 44px;
-    min-height: 240px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    background: rgba(10, 9, 9, 0.78);
+    border: 1.5px solid rgba(255, 255, 255, 0.14);
+    border-radius: 24px;
+    padding: 20px 26px;
     text-align: center;
     z-index: 12;
+    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.75);
   }
 
   #caption-words {
@@ -129,43 +67,34 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 10px 16px;
-    line-height: 1.32;
+    gap: 8px 13px;
+    line-height: 1.35;
   }
 
   .word-chip {
-    font-size: 54px;
-    font-weight: 900;
-    color: rgba(255, 255, 255, 0.58);
-    text-shadow:
-      0 3px 0 #000000,
-      0 -2px 0 #000000,
-      2px 0 0 #000000,
-      -2px 0 0 #000000,
-      0 10px 26px rgba(0, 0, 0, 0.92);
+    font-size: 40px;
+    font-weight: 800;
+    color: rgba(255, 255, 255, 0.72);
     display: inline-block;
-    transform-origin: center center;
   }
 
   .word-chip.spoken {
-    color: rgba(255, 255, 255, 0.95);
+    color: #ffffff;
   }
 
   .word-chip.active {
-    color: var(--accent);
-    text-shadow:
-      0 3px 0 #000000,
-      0 0 24px var(--accent-glow),
-      0 12px 28px rgba(0, 0, 0, 0.95);
+    color: #ffd166;
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.75);
+    transform: scale(1.07);
   }
 
   #progress-bar {
     position: absolute;
-    bottom: 34px;
+    bottom: 28px;
     left: 48px;
     right: 48px;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.18);
+    height: 5px;
+    background: rgba(255, 255, 255, 0.16);
     border-radius: 999px;
     overflow: hidden;
     z-index: 15;
@@ -174,22 +103,37 @@
   #progress-fill {
     width: 0%;
     height: 100%;
-    background: var(--accent);
-    box-shadow: 0 0 14px var(--accent-glow);
+    background: #ffd166;
   }
 </style>
 </head>
-<body class="theme-warm_story">
-  <div id="bg-container"></div>
-  <div id="light-rays"></div>
-  <div id="cinematic-vignette"></div>
-  <div id="particles"></div>
+<body>
+  <svg id="stage-svg" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="bgGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#141018"/>
+        <stop offset="55%" stop-color="#281812"/>
+        <stop offset="100%" stop-color="#0d0908"/>
+      </linearGradient>
+      <radialGradient id="lampGlow" cx="50%" cy="38%" r="48%">
+        <stop offset="0%" stop-color="#ffb703" stop-opacity="0.34"/>
+        <stop offset="55%" stop-color="#fb8500" stop-opacity="0.10"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+    </defs>
+    <rect width="720" height="1280" fill="url(#bgGrad)"/>
+    <circle id="glow-orb" cx="360" cy="480" r="460" fill="url(#lampGlow)"/>
+    <g id="camera-rig">
+      <!-- Minimal architectural depth lines & floating dust -->
+      <rect x="70" y="180" width="580" height="740" rx="28" fill="none" stroke="rgba(255,209,102,0.14)" stroke-width="2"/>
+      <g id="motes-layer"></g>
+    </g>
+  </svg>
 
-  <div id="kinetic-header">
-    <div id="kinetic-title"></div>
-  </div>
+  <div id="vignette"></div>
+  <div id="scene-badge">कहानी</div>
 
-  <div id="caption-zone">
+  <div id="subtitle-pill">
     <div id="caption-words"></div>
   </div>
 
@@ -200,48 +144,25 @@
 <script>
 const JOB = __JOB_DATA__;
 
-function easeOutBack(x) {
-  const c1 = 1.70158;
-  const c3 = c1 + 1;
-  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
-}
-
-function clamp01(v) {
-  return Math.max(0, Math.min(1, v));
-}
-
-document.body.className = "theme-" + (JOB.theme || "warm_story");
-
-const bgContainer = document.getElementById("bg-container");
-const bgSources = JOB.bg_sources || [];
-const bgElements = bgSources.map((src, idx) => {
-  const img = document.createElement("img");
-  img.className = "bg-img";
-  img.src = src;
-  img.style.opacity = idx === 0 ? "1" : "0";
-  bgContainer.appendChild(img);
-  return img;
-});
-
-const pWrap = document.getElementById("particles");
+const motesLayer = document.getElementById("motes-layer");
+const motes = [];
 for (let i = 0; i < 24; i++) {
-  const dot = document.createElement("div");
-  dot.className = "particle";
-  const sz = 3 + (i % 4) * 2.5;
-  dot.style.width = sz + "px";
-  dot.style.height = sz + "px";
-  dot.style.left = ((i * 61) % 680 + 20) + "px";
-  dot.style.top = ((i * 89) % 1160 + 40) + "px";
-  dot.style.opacity = (0.18 + (i % 5) * 0.08).toFixed(2);
-  pWrap.appendChild(dot);
+  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+  const cx = 80 + ((i * 67) % 560);
+  const cy = 200 + ((i * 93) % 720);
+  const r = 2 + (i % 3) * 1.5;
+  c.setAttribute("cx", cx);
+  c.setAttribute("cy", cy);
+  c.setAttribute("r", r);
+  c.setAttribute("fill", "#ffd166");
+  c.setAttribute("opacity", (0.22 + (i % 4) * 0.1).toFixed(2));
+  motesLayer.appendChild(c);
+  motes.push({ el: c, cx, cy, idx: i });
 }
-
-let activeSceneIdx = -1;
-let sceneEnterTime = 0;
 
 function renderAtTime(t) {
   const totalDur = JOB.total_duration || 10;
-  const pct = clamp01(t / totalDur) * 100;
+  const pct = Math.max(0, Math.min(100, (t / totalDur) * 100));
   document.getElementById("progress-fill").style.width = pct.toFixed(2) + "%";
 
   const scenes = JOB.scenes || [];
@@ -256,51 +177,28 @@ function renderAtTime(t) {
   const scene = scenes[sIdx];
   if (!scene) return;
 
-  if (sIdx !== activeSceneIdx) {
-    activeSceneIdx = sIdx;
-    sceneEnterTime = t;
-    const targetBg = scene.bg_index || 0;
-    bgElements.forEach((el, bIdx) => {
-      el.style.opacity = bIdx === targetBg ? "1" : "0";
-    });
-    const kTitle = document.getElementById("kinetic-title");
-    if (scene.kinetic_title) {
-      kTitle.textContent = scene.kinetic_title;
-      kTitle.style.display = "inline-block";
-    } else {
-      kTitle.style.display = "none";
-    }
-  }
+  const badge = document.getElementById("scene-badge");
+  badge.textContent = scene.kinetic_title || scene.label || `Scene ${sIdx + 1}`;
 
-  // Smooth Ken Burns camera push-in & gentle drift per scene
+  // Gentle camera breathing & lamp pulse (zero character body jitter)
   const sceneDur = Math.max(0.5, scene.end - scene.start);
-  const sceneProg = clamp01((t - scene.start) / sceneDur);
-  const zoom = 1.03 + 0.09 * sceneProg;
-  const panX = Math.sin(t * 0.42 + sIdx) * 16;
-  const panY = Math.cos(t * 0.30 + sIdx) * 10;
-  bgContainer.style.transform = `scale(${zoom.toFixed(4)}) translate(${panX.toFixed(2)}px, ${panY.toFixed(2)}px)`;
+  const prog = Math.max(0, Math.min(1, (t - scene.start) / sceneDur));
+  const scale = 1.0 + 0.05 * prog;
+  const tx = 360 * (1 - scale);
+  const ty = 560 * (1 - scale);
+  document.getElementById("camera-rig").setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
+  document.getElementById("glow-orb").setAttribute("r", (440 + Math.sin(t * 2.2) * 28).toFixed(1));
 
-  // Subtle light ray pulse
-  const rayScale = 1.0 + 0.06 * Math.sin(t * 1.1);
-  document.getElementById("light-rays").style.transform = `scale(${rayScale.toFixed(3)})`;
-
-  // Floating dust motes
-  const dots = pWrap.children;
-  for (let i = 0; i < dots.length; i++) {
-    const dy = Math.sin(t * 1.1 + i * 0.7) * 22;
-    const dx = Math.cos(t * 0.75 + i * 0.5) * 12;
-    dots[i].style.transform = `translate(${dx.toFixed(1)}px, ${dy.toFixed(1)}px)`;
+  for (const m of motes) {
+    const dy = Math.sin(t * 1.2 + m.idx) * 18;
+    const dx = Math.cos(t * 0.8 + m.idx) * 10;
+    m.el.setAttribute("cx", (m.cx + dx).toFixed(1));
+    m.el.setAttribute("cy", (m.cy + dy).toFixed(1));
   }
 
-  // Kinetic header smooth fade-slide entry
-  const dtHeader = clamp01((t - sceneEnterTime) / 0.35);
-  const kTitleEl = document.getElementById("kinetic-title");
-  kTitleEl.style.opacity = dtHeader.toFixed(3);
-  kTitleEl.style.transform = `translateY(${((1 - dtHeader) * -14).toFixed(1)}px)`;
-
-  // Word-by-word cinematic subtitles (chunks of 4 words)
+  // Word-by-word Devanagari subtitle pill (5 words per line)
   const words = scene.words || [];
-  const chunkSize = 4;
+  const chunkSize = 5;
   let activeWordGlobal = -1;
   for (let i = 0; i < words.length; i++) {
     if (t >= words[i].start && t <= words[i].end) {
@@ -316,16 +214,9 @@ function renderAtTime(t) {
   const capBox = document.getElementById("caption-words");
   capBox.innerHTML = slice.map((w) => {
     let cls = "word-chip";
-    let inlineStyle = "";
-    if (t >= w.start && t <= w.end) {
-      cls += " active";
-      const wProgress = clamp01((t - w.start) / 0.14);
-      const popScale = 0.92 + 0.18 * easeOutBack(wProgress);
-      inlineStyle = `style="transform: scale(${popScale.toFixed(3)}) translateY(-4px);"`;
-    } else if (t > w.end) {
-      cls += " spoken";
-    }
-    return `<span class="${cls}" ${inlineStyle}>${w.word}</span>`;
+    if (t >= w.start && t <= w.end) cls += " active";
+    else if (t > w.end) cls += " spoken";
+    return `<span class="${cls}">${w.word}</span>`;
   }).join("");
 }
 
