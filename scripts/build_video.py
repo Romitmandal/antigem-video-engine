@@ -38,7 +38,7 @@ def build_word_timings(text: str, start_time: float, duration: float) -> list:
 
 
 def _synthesize_ambient_bgm(mood: str, out_wav: str, duration: float = 16.0, sr: int = 24000) -> str:
-    """Synthesize a clean, royalty-free ambient pad chord loop tailored to mood."""
+    """Synthesize a warm, non-intrusive ambient pad chord loop tailored to mood."""
     chords = {
         "warm_story": [261.63, 329.63, 392.00, 493.88],      # Cmaj7 warm pad
         "calm_explainer": [220.00, 261.63, 329.63, 392.00],  # Am7 soft pad
@@ -54,9 +54,9 @@ def _synthesize_ambient_bgm(mood: str, out_wav: str, duration: float = 16.0, sr:
         frames = bytearray()
         for i in range(n_samples):
             t = i / float(sr)
-            env = 0.75 + 0.25 * math.sin(2.0 * math.pi * (t / duration))
+            env = 0.72 + 0.28 * math.sin(2.0 * math.pi * (t / duration))
             val = sum(math.sin(2.0 * math.pi * f * t) for f in freqs) / len(freqs)
-            sample = int(max(-32767, min(32767, val * env * 9000)))
+            sample = int(max(-32767, min(32767, val * env * 8500)))
             frames.extend(struct.pack("<h", sample))
         wf.writeframes(bytes(frames))
     return out_wav
@@ -92,7 +92,7 @@ def main():
     if not scenes_in:
         raise ValueError("Job JSON must contain at least one scene in 'scenes'.")
 
-    # Optional external backgrounds (at most 2); pure SVG stages skip external image fetches completely
+    # Optional external backgrounds (skipped completely for pure SVG stages)
     bg_prompts = (job.get("background_prompts") or [])[:2]
     bg_files = []
     for idx, prompt in enumerate(bg_prompts):
@@ -101,7 +101,7 @@ def main():
             fetch_background_image(str(prompt), bg_file, theme=theme, seed=202 + idx)
             bg_files.append(f"file://{bg_file}")
 
-    # Generate TTS per micro-scene and compute exact word-level timestamps
+    # Generate TTS per micro-scene using consistent neural Hindi voice and exact timestamps
     scene_wavs = []
     compiled_scenes = []
     cursor = 0.0
@@ -136,7 +136,7 @@ def main():
 
     total_duration = round(cursor + 0.4, 3)
 
-    # Normalize and concatenate scene voiceovers into master narration WAV
+    # Concatenate scene voiceovers into master narration WAV
     concat_list = os.path.join(work_dir, "wav_list.txt")
     with open(concat_list, "w", encoding="utf-8") as f:
         for w in scene_wavs:
@@ -151,7 +151,7 @@ def main():
         check=True,
     )
 
-    # Optional mood-based background music mix
+    # Mix background music with automatic sidechain ducking under voiceover + loudness normalization
     bgm_path = resolve_bgm(job.get("bgm_mood", "warm_story"), work_dir)
     final_audio = os.path.join(work_dir, "final_audio.m4a")
     if bgm_path:
@@ -161,7 +161,11 @@ def main():
                 "-i", voice_master,
                 "-stream_loop", "-1", "-i", bgm_path,
                 "-filter_complex",
-                "[1:a]volume=0.14[bgm];[0:a][bgm]amix=inputs=2:duration=first:dropout_transition=2[aout]",
+                "[0:a]asplit=2[vo][sc];"
+                "[1:a]volume=0.18[bgm];"
+                "[bgm][sc]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=350[ducked];"
+                "[vo][ducked]amix=inputs=2:duration=first:dropout_transition=2,"
+                "loudnorm=I=-15:TP=-1.5:LRA=11[aout]",
                 "-map", "[aout]",
                 "-c:a", "aac", "-b:a", "192k",
                 final_audio,
@@ -170,11 +174,14 @@ def main():
         )
     else:
         subprocess.run(
-            ["ffmpeg", "-y", "-i", voice_master, "-c:a", "aac", "-b:a", "192k", final_audio],
+            [
+                "ffmpeg", "-y", "-i", voice_master,
+                "-af", "loudnorm=I=-15:TP=-1.5:LRA=11",
+                "-c:a", "aac", "-b:a", "192k", final_audio,
+            ],
             check=True,
         )
 
-    # Prefer AI-generated dynamic stage (jobs/stage.html) if present, else fallback to scripts/template.html
     custom_stage = job.get("stage_html", "jobs/stage.html")
     template_path = custom_stage if os.path.exists(custom_stage) else "scripts/template.html"
     print(f"[build_video] Rendering {len(compiled_scenes)} scenes ({total_duration}s @ {fps}fps) via {template_path}")
@@ -193,7 +200,6 @@ def main():
     with open(rendered_html_path, "w", encoding="utf-8") as f:
         f.write(html_tpl.replace("__JOB_DATA__", json.dumps(render_payload, ensure_ascii=False)))
 
-    # Stream 60fps JPEG frames from headless Chromium directly into FFmpeg MP4 encoder
     total_frames = int(total_duration * fps)
     out_name = job.get("output_name", "final_video.mp4")
     output_mp4 = os.path.join("output", out_name)
@@ -206,7 +212,7 @@ def main():
         "-i", "-",
         "-i", final_audio,
         "-c:v", "libx264",
-        "-preset", "medium",
+        "-preset", "fast",
         "-crf", "20",
         "-pix_fmt", "yuv420p",
         "-c:a", "copy",
@@ -223,7 +229,7 @@ def main():
         for frame_idx in range(total_frames):
             t_sec = frame_idx / float(fps)
             page.evaluate(f"window.renderAtTime({t_sec:.4f})")
-            jpg_bytes = page.screenshot(type="jpeg", quality=92)
+            jpg_bytes = page.screenshot(type="jpeg", quality=88)
             proc.stdin.write(jpg_bytes)
 
         proc.stdin.close()
