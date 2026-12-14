@@ -1,0 +1,47 @@
+{
+  "output_name": "sample_test_v1.mp4",
+  "theme": "warm_story",
+  "badge_title": "TEST RUN",
+  "badge_tag": "9:16 • 60FPS",
+  "voice": "Puck",
+  "voice_style": "Speak naturally in clear, warm Hindi storytelling tone.",
+  "bgm_mood": "warm_story",
+  "fps": 60,
+  "background_prompts": [
+    "cozy study desk near window at warm golden sunset, anime background art",
+    "rooftop view of city lights at twilight sky, warm anime illustration"
+  ],
+  "scenes": [
+    {
+      "label": "Scene 1 • Beginning",
+      "bg_index": 0,
+      "show_character": true,
+      "characters": [
+        {
+          "preset": "boy_anime",
+          "expression": "thinking",
+          "speaking": true
+        }
+      ],
+      "narration": "हर बड़ा सफर एक छोटे से कदम से शुरू होता है।"
+    },
+    {
+      "label": "Scene 2 • Success",
+      "bg_index": 1,
+      "show_character": true,
+      "characters": [
+        {
+          "preset": "boy_anime",
+          "expression": "happy",
+          "speaking": true
+        },
+        {
+          "preset": "girl_anime",
+          "expression": "happy",
+          "speaking": false
+        }
+      ],
+      "narration": "और आज हमारा क्लाउड वीडियो इंजन पूरी तरह तैयार है!"
+    }
+  ]
+}
