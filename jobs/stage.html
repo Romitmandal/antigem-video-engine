@@ -35,7 +35,7 @@
     position: absolute;
     inset: 0;
     border: 6px solid rgba(225, 29, 72, 0.0);
-    background: radial-gradient(circle at 50% 50%, rgba(225,29,72,0) 50%, rgba(225,29,72,0.32) 100%);
+    background: radial-gradient(circle at 50% 50%, rgba(225,29,72,0) 50%, rgba(225,29,72,0.34) 100%);
     opacity: 0;
     z-index: 5;
     pointer-events: none;
@@ -55,7 +55,7 @@
   }
 
   #chapter-pill {
-    background: rgba(8, 11, 20, 0.72);
+    background: rgba(8, 11, 20, 0.74);
     border: 1px solid rgba(148, 163, 184, 0.28);
     padding: 4px 16px;
     border-radius: 999px;
@@ -66,7 +66,7 @@
   }
 
   #scene-badge {
-    background: rgba(7, 9, 16, 0.84);
+    background: rgba(7, 9, 16, 0.86);
     border: 1.5px solid rgba(225, 29, 72, 0.55);
     padding: 8px 24px;
     border-radius: 999px;
@@ -89,7 +89,7 @@
   }
 
   #speaker-badge {
-    background: rgba(10, 14, 24, 0.88);
+    background: rgba(10, 14, 24, 0.90);
     border: 1.5px solid #38bdf8;
     border-radius: 12px;
     padding: 5px 16px;
@@ -109,7 +109,7 @@
     display: flex;
     align-items: center;
     justify-content: center;
-    background: rgba(6, 8, 14, 0.84);
+    background: rgba(6, 8, 14, 0.86);
     border: 1.5px solid rgba(255, 255, 255, 0.16);
     border-radius: 22px;
     padding: 18px 22px;
@@ -166,7 +166,6 @@
 <body>
   <svg id="stage-svg" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- Atmospheric Dark Anime Sky & Interior Gradients -->
       <linearGradient id="bgMidnight" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#03050b"/>
         <stop offset="50%" stop-color="#0d172a"/>
@@ -199,7 +198,6 @@
         <stop offset="100%" stop-color="#020204"/>
       </linearGradient>
 
-      <!-- Radial Lighting & Rim Orbs -->
       <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
         <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.85"/>
         <stop offset="42%" stop-color="#0284c7" stop-opacity="0.34"/>
@@ -221,31 +219,30 @@
         <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
       </radialGradient>
 
-      <!-- Anime Skin & Eye Gradients -->
-      <linearGradient id="skinCool" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#e2d5cc"/>
-        <stop offset="65%" stop-color="#b8a398"/>
-        <stop offset="100%" stop-color="#6b5853"/>
+      <linearGradient id="skinCel" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#f0dfd5"/>
+        <stop offset="58%" stop-color="#d2b6a6"/>
+        <stop offset="100%" stop-color="#8b6f63"/>
       </linearGradient>
       <linearGradient id="skinShadow" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#2a242c"/>
-        <stop offset="60%" stop-color="#b59f95"/>
-        <stop offset="100%" stop-color="#d8c7bd"/>
+        <stop offset="0%" stop-color="#221d27"/>
+        <stop offset="55%" stop-color="#8f7469"/>
+        <stop offset="100%" stop-color="#e7d3c7"/>
       </linearGradient>
       <linearGradient id="irisCrimson" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#7f1d1d"/>
+        <stop offset="0%" stop-color="#4c0519"/>
         <stop offset="55%" stop-color="#e11d48"/>
-        <stop offset="100%" stop-color="#fda4af"/>
+        <stop offset="100%" stop-color="#fecdd3"/>
       </linearGradient>
       <linearGradient id="irisCyan" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0c4a6e"/>
-        <stop offset="55%" stop-color="#0ea5e9"/>
+        <stop offset="0%" stop-color="#082f49"/>
+        <stop offset="55%" stop-color="#0284c7"/>
         <stop offset="100%" stop-color="#bae6fd"/>
       </linearGradient>
       <linearGradient id="irisAmber" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#78350f"/>
+        <stop offset="0%" stop-color="#451a03"/>
         <stop offset="55%" stop-color="#d97706"/>
-        <stop offset="100%" stop-color="#fde68a"/>
+        <stop offset="100%" stop-color="#fef08a"/>
       </linearGradient>
       <linearGradient id="lightShaft" x1="0" y1="0" x2="0" y2="1">
         <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.24"/>
@@ -304,111 +301,142 @@ function smoothstep(a, b, x) {
   return t * t * (3 - 2 * t);
 }
 
-// Reusable 2D Dark Anime Vector Primitives
+const root = document.getElementById("scenes-root");
+const P = {};
+const sceneNodes = [];
+const charRigs = {};
+
 function drawAnimeEye(parent, cx, cy, scale, irisGrad, pupilR, lookX, glare, idPrefix) {
   const g = el("g", { transform: `translate(${cx},${cy}) scale(${scale})` }, parent);
-  // Sclera & deep lid shadow
-  el("path", { d: "M-95,0 Q-20,-48 90,-10 Q35,34 -95,0 Z", fill: "#e2e8f0" }, g);
-  el("path", { d: "M-95,0 Q-20,-48 90,-10 Q10,-18 -95,0 Z", fill: "rgba(15,23,42,0.45)" }, g);
-  // Iris & dynamic pupil
+  el("path", { d: "M-98,2 C-55,-44 38,-48 94,-12 C62,28 -38,34 -98,2 Z", fill: "#f1f5f9" }, g);
+  el("path", { d: "M-98,2 C-55,-44 38,-48 94,-12 C32,-16 -46,-14 -98,2 Z", fill: "rgba(15,23,42,0.42)" }, g);
+
   const iris = el("g", { ...(idPrefix ? { id: `${idPrefix}-iris` } : {}), transform: `translate(${lookX || 0}, 0)` }, g);
-  el("circle", { cx: 0, cy: -6, r: 30, fill: `url(#${irisGrad})` }, iris);
-  el("circle", { cx: 0, cy: -6, r: 29, fill: "none", stroke: "#020617", "stroke-width": 3 }, iris);
-  el("circle", { ...(idPrefix ? { id: `${idPrefix}-pupil` } : {}), cx: 0, cy: -6, r: pupilR || 12, fill: "#020617" }, iris);
-  el("circle", { cx: -11, cy: -16, r: 7.5, fill: "#ffffff", opacity: 0.95 }, iris);
-  el("circle", { cx: 12, cy: 4, r: 4, fill: "#ffffff", opacity: 0.78 }, iris);
-  // Sharp anime lashes & brow
-  el("path", { d: "M-104,4 Q-20,-56 96,-12 L88,-4 Q-18,-42 -96,4 Z", fill: "#020617" }, g);
-  el("path", { d: "M-82,8 Q-12,30 76,6", fill: "none", stroke: "#020617", "stroke-width": 4.5, "stroke-linecap": "round" }, g);
-  el("path", { d: "M-98,-46 Q-10,-72 95,-36", fill: "none", stroke: "#0f172a", "stroke-width": 8, "stroke-linecap": "round" }, g);
+  el("circle", { cx: 0, cy: -5, r: 32, fill: `url(#${irisGrad})` }, iris);
+  el("circle", { cx: 0, cy: -5, r: 22, fill: "none", stroke: "rgba(255,255,255,0.22)", "stroke-width": 2 }, iris);
+  el("circle", { cx: 0, cy: -5, r: 31, fill: "none", stroke: "#020617", "stroke-width": 3.5 }, iris);
+  el("circle", { ...(idPrefix ? { id: `${idPrefix}-pupil` } : {}), cx: 0, cy: -5, r: pupilR || 12, fill: "#020617" }, iris);
+  el("circle", { cx: -12, cy: -17, r: 8, fill: "#ffffff", opacity: 0.96 }, iris);
+  el("circle", { cx: 13, cy: 5, r: 4.2, fill: "#ffffff", opacity: 0.8 }, iris);
+
+  el("path", { d: "M-108,5 C-55,-56 42,-58 100,-12 L90,-3 C36,-42 -48,-40 -98,5 Z", fill: "#020617" }, g);
+  el("path", { d: "M-84,9 C-22,30 34,26 78,6", fill: "none", stroke: "#020617", "stroke-width": 4.2, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-102,-46 C-42,-72 34,-66 96,-34", fill: "none", stroke: "#0f172a", "stroke-width": 7.5, "stroke-linecap": "round" }, g);
   if (glare) {
-    el("polygon", { points: "-115,-55 110,-55 85,45 -115,45", fill: "rgba(255,255,255,0.16)", stroke: "#94a3b8", "stroke-width": 3 }, g);
-    el("polygon", { points: "-85,-48 -35,-48 -70,38 -108,38", fill: "rgba(255,255,255,0.78)" }, g);
+    el("polygon", { points: "-118,-56 112,-56 88,46 -118,46", fill: "rgba(255,255,255,0.16)", stroke: "#94a3b8", "stroke-width": 3 }, g);
+    el("polygon", { points: "-86,-48 -34,-48 -68,38 -110,38", fill: "rgba(255,255,255,0.8)" }, g);
   }
   return g;
 }
 
 function drawAnimeBust(parent, opts) {
   const {
+    sceneIdx = -1,
     cx = 360, cy = 620, scale = 1.0,
-    rim = "#38bdf8", coat = "#0b1120", hair = "#05070e",
+    rim = "#38bdf8", coat = "#0a0f1d", hair = "#05070e",
     iris = "irisCyan", expr = "calm", glasses = false,
-    shadowHalf = false, female = false, old = false, id = ""
+    shadowHalf = false, female = false, old = false
   } = opts;
 
-  const g = el("g", { id, transform: `translate(${cx},${cy}) scale(${scale})` }, parent);
-  // Shoulders & high collar anime coat
-  el("path", { d: "M-185,310 L-135,120 L-58,82 L58,82 L135,120 L185,310 Z", fill: coat }, g);
-  el("path", { d: "M-185,310 L-135,120 L-58,82", fill: "none", stroke: rim, "stroke-width": 3.5, opacity: 0.85 }, g);
-  el("path", { d: "M185,310 L135,120 L58,82", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.65 }, g);
-  // High upturned anime collar & shirt tie
-  el("polygon", { points: "-72,145 -48,68 -16,105", fill: "#1e293b", stroke: rim, "stroke-width": 1.8 }, g);
-  el("polygon", { points: "72,145 48,68 16,105", fill: "#1e293b", stroke: rim, "stroke-width": 1.8 }, g);
-  el("polygon", { points: "-28,96 28,96 0,210", fill: "#e2e8f0", opacity: 0.9 }, g);
-  el("polygon", { points: "-9,96 9,96 6,215 0,235 -6,215", fill: old ? "#7f1d1d" : "#e11d48" }, g);
+  const rootG = el("g", { transform: `translate(${cx},${cy}) scale(${scale})` }, parent);
+  const breathG = el("g", {}, rootG);
 
-  // Neck
-  el("rect", { x: -24, y: 35, width: 48, height: 68, fill: "#a1887f" }, g);
-  el("polygon", { points: "-24,35 24,35 0,68", fill: "rgba(10,10,18,0.55)" }, g);
-
-  // Sharp anime jawline face
-  const jawPath = female
-    ? "M-58,-75 L58,-75 L52,5 L0,52 L-52,5 Z"
-    : "M-64,-78 L64,-78 L58,10 L0,58 L-58,10 Z";
-  el("path", { d: jawPath, fill: shadowHalf ? "url(#skinShadow)" : "url(#skinCool)" }, g);
-  if (shadowHalf) {
-    el("path", { d: "M-64,-78 L0,-78 L0,58 L-58,10 Z", fill: "rgba(4,6,14,0.68)" }, g);
+  if (female) {
+    el("path", { d: "M-82,-55 C-98,15 -92,88 -66,138 L66,138 C92,88 98,15 82,-55 Z", fill: "#060812" }, breathG);
   }
 
-  // Eyes
+  el("path", { d: "M-192,315 C-178,205 -154,132 -134,114 L-56,78 L56,78 L134,114 C154,132 178,205 192,315 Z", fill: coat }, breathG);
+  el("path", { d: "M-192,315 C-178,205 -154,132 -134,114 L-56,78", fill: "none", stroke: rim, "stroke-width": 3.5, opacity: 0.88 }, breathG);
+  el("path", { d: "M192,315 C178,205 154,132 134,114 L56,78", fill: "none", stroke: rim, "stroke-width": 2.4, opacity: 0.6 }, breathG);
+  el("path", { d: "M-112,135 C-92,190 -84,250 -86,315", fill: "none", stroke: "rgba(255,255,255,0.08)", "stroke-width": 4 }, breathG);
+  el("path", { d: "M112,135 C92,190 84,250 86,315", fill: "none", stroke: "rgba(255,255,255,0.06)", "stroke-width": 4 }, breathG);
+
+  el("path", { d: "M-78,150 L-50,62 L-16,102 L-32,162 Z", fill: "#172033", stroke: rim, "stroke-width": 1.8 }, breathG);
+  el("path", { d: "M78,150 L50,62 L16,102 L32,162 Z", fill: "#172033", stroke: rim, "stroke-width": 1.8 }, breathG);
+  el("polygon", { points: "-28,92 28,92 0,215", fill: "#e2e8f0", opacity: 0.92 }, breathG);
+  el("polygon", { points: "-9,92 9,92 6,218 0,242 -6,218", fill: old ? "#7f1d1d" : "#e11d48" }, breathG);
+
+  const headG = el("g", {}, breathG);
+
+  el("path", { d: "M-24,28 L24,28 L27,96 L-27,96 Z", fill: "#b09284" }, headG);
+  el("path", { d: "M-24,28 L24,28 L0,70 Z", fill: "rgba(8,10,18,0.62)" }, headG);
+
+  el("ellipse", { cx: -61, cy: 2, rx: 9, ry: 18, fill: "#b59688" }, headG);
+  el("ellipse", { cx: 61, cy: 2, rx: 9, ry: 18, fill: "#d2b6a6" }, headG);
+
+  const facePath = female
+    ? "M-58,-72 C-60,-18 -56,16 -38,34 C-18,50 -6,54 0,55 C6,54 18,50 38,34 C56,16 60,-18 58,-72 Z"
+    : "M-62,-76 C-64,-16 -58,18 -40,36 C-20,52 -7,58 0,59 C7,58 20,52 40,36 C58,18 64,-16 62,-76 Z";
+  el("path", { d: facePath, fill: shadowHalf ? "url(#skinShadow)" : "url(#skinCel)" }, headG);
+
+  if (shadowHalf) {
+    el("path", { d: "M-62,-76 C-64,-16 -58,18 -40,36 C-20,52 -7,58 0,59 L0,-76 Z", fill: "rgba(3,5,12,0.72)" }, headG);
+  }
+
   const eyeY = -12;
   const eyeTilt = expr === "intense" || expr === "smirk" ? 6 : (expr === "shock" ? -4 : 2);
-  [-28, 28].forEach((ex, idx) => {
+  const pupils = [];
+  const lids = [];
+
+  [-27, 27].forEach((ex, idx) => {
     const dir = idx === 0 ? 1 : -1;
-    const eg = el("g", { transform: `translate(${ex},${eyeY}) rotate(${dir * eyeTilt})` }, g);
-    const h = expr === "shock" ? 13 : 9;
-    el("ellipse", { cx: 0, cy: 0, rx: 16, ry: h, fill: "#f8fafc" }, eg);
-    el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 6.5 : 8, fill: `url(#${iris})` }, eg);
-    el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 3 : 4, fill: "#020617" }, eg);
-    el("circle", { cx: -3, cy: -3, r: 2.2, fill: "#ffffff" }, eg);
-    el("path", { d: `M-18,${-h + 2} Q0,${-h - 5} 18,${-h + 2}`, fill: "none", stroke: "#020617", "stroke-width": 4 }, eg);
-    const browY = expr === "shock" ? -18 : -13;
-    el("path", { d: `M-18,${browY} L16,${browY + dir * (expr === "intense" ? 4 : 1)}`, fill: "none", stroke: "#020617", "stroke-width": 3.5 }, eg);
+    const eg = el("g", { transform: `translate(${ex},${eyeY}) rotate(${dir * eyeTilt})` }, headG);
+    const h = expr === "shock" ? 13 : 9.5;
+    el("path", { d: `M-17,1 C-10,${-h} 10,${-h} 17,1 C10,${h * 0.75} -10,${h * 0.75} -17,1 Z`, fill: "#f8fafc" }, eg);
+    el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 6.8 : 8.4, fill: `url(#${iris})` }, eg);
+    const pup = el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 3.2 : 4.2, fill: "#020617" }, eg);
+    pupils.push(pup);
+    el("circle", { cx: -3, cy: -3, r: 2.3, fill: "#ffffff" }, eg);
+    el("circle", { cx: 3, cy: 2.5, r: 1.2, fill: "#ffffff", opacity: 0.75 }, eg);
+    el("path", { d: `M-19,1 C-10,${-h - 4} 10,${-h - 4} 19,1`, fill: "none", stroke: "#020617", "stroke-width": 4.2, "stroke-linecap": "round" }, eg);
+    el("path", { d: `M-13,${h * 0.7} C-4,${h * 0.9} 4,${h * 0.9} 13,${h * 0.7}`, fill: "none", stroke: "#020617", "stroke-width": 1.6 }, eg);
+    const lid = el("ellipse", { cx: 0, cy: 0, rx: 19, ry: h + 1, fill: "#b59688", opacity: 0 }, eg);
+    lids.push(lid);
+    const browY = expr === "shock" ? -18 : -14;
+    el("path", { d: `M-18,${browY} Q0,${browY - 3} 17,${browY + dir * (expr === "intense" ? 4.5 : 1)}`, fill: "none", stroke: "#020617", "stroke-width": 3.4, "stroke-linecap": "round" }, eg);
   });
 
-  // Glasses glare for Professor Sen
   if (glasses) {
-    el("rect", { x: -50, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.22)", stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
-    el("rect", { x: 8, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.22)", stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
-    el("line", { x1: -8, y1: -14, x2: 8, y2: -14, stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
+    el("rect", { x: -50, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.18)", stroke: "#cbd5e1", "stroke-width": 2.4 }, headG);
+    el("rect", { x: 8, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.18)", stroke: "#cbd5e1", "stroke-width": 2.4 }, headG);
+    el("line", { x1: -8, y1: -14, x2: 8, y2: -14, stroke: "#cbd5e1", "stroke-width": 2.4 }, headG);
     if (expr === "glare") {
-      el("polygon", { points: "-46,-24 -22,-24 -36,-2 -48,-2", fill: "#ffffff", opacity: 0.88 }, g);
-      el("polygon", { points: "12,-24 36,-24 22,-2 10,-2", fill: "#ffffff", opacity: 0.88 }, g);
+      el("polygon", { points: "-46,-24 -22,-24 -36,-2 -48,-2", fill: "#ffffff", opacity: 0.88 }, headG);
+      el("polygon", { points: "12,-24 36,-24 22,-2 10,-2", fill: "#ffffff", opacity: 0.88 }, headG);
     }
   }
 
-  // Nose & Mouth
-  el("path", { d: "M0,2 L-3,16 L3,18", fill: "none", stroke: "#5c4a45", "stroke-width": 2 }, g);
-  if (expr === "smirk") {
-    el("path", { d: "M-16,32 Q2,36 22,26", fill: "none", stroke: "#1e1b18", "stroke-width": 2.8, "stroke-linecap": "round" }, g);
-  } else if (expr === "shock") {
-    el("ellipse", { cx: 0, cy: 35, rx: 8, ry: 6, fill: "#1e1b18" }, g);
+  el("path", { d: "M0,2 L-3.5,16 L3,18", fill: "none", stroke: "#695149", "stroke-width": 2.1, "stroke-linecap": "round" }, headG);
+  const mouthOpen = el("ellipse", { cx: 0, cy: 33, rx: 10, ry: 1.8, fill: "#1e1214" }, headG);
+  const mouthClosed = el("path", {
+    d: expr === "smirk" ? "M-16,32 Q2,36 22,26" : "M-14,33 Q0,34 14,32",
+    fill: "none", stroke: "#1e1214", "stroke-width": 2.7, "stroke-linecap": "round"
+  }, headG);
+  if (expr === "shock") {
+    mouthOpen.setAttribute("ry", "6.5");
+    mouthClosed.setAttribute("opacity", "0");
   } else {
-    el("line", { x1: -14, y1: 33, x2: 14, y2: 32, stroke: "#1e1b18", "stroke-width": 2.6, "stroke-linecap": "round" }, g);
+    mouthOpen.setAttribute("opacity", "0");
   }
 
-  // Hair silhouette
   if (female) {
-    el("path", { d: "M-76,48 Q-84,-80 0,-125 Q84,-80 76,48 L56,12 L48,-62 L18,-28 L0,-65 L-22,-24 L-52,-62 L-56,12 Z", fill: hair }, g);
-    el("path", { d: "M-72,-45 Q0,-125 72,-45", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.7 }, g);
+    el("path", { d: "M-78,42 C-86,-68 -44,-122 0,-128 C44,-122 86,-68 78,42 L58,8 C54,-42 42,-68 22,-28 L8,-66 L-12,-24 L-30,-66 L-50,-22 L-58,8 Z", fill: hair }, headG);
+    el("path", { d: "M-70,-42 C-42,-112 42,-112 70,-42", fill: "none", stroke: rim, "stroke-width": 2.6, opacity: 0.78 }, headG);
+    el("path", { d: "M-58,-68 L-30,-24 M34,-68 L52,-20", fill: "none", stroke: rim, "stroke-width": 1.6, opacity: 0.45 }, headG);
   } else if (old) {
-    el("path", { d: "M-68,-12 Q-74,-108 0,-120 Q74,-108 68,-12 L58,-52 L28,-74 L0,-56 L-28,-74 L-58,-52 Z", fill: "#334155" }, g);
-    el("path", { d: "M-48,-82 Q0,-112 48,-82", fill: "none", stroke: "#cbd5e1", "stroke-width": 4, opacity: 0.65 }, g);
+    el("path", { d: "M-68,-14 C-74,-104 -32,-122 0,-122 C32,-122 74,-104 68,-14 L56,-54 L28,-74 L0,-56 L-28,-74 L-56,-54 Z", fill: "#334155" }, headG);
+    el("path", { d: "M-48,-82 Q0,-112 48,-82", fill: "none", stroke: "#cbd5e1", "stroke-width": 4.2, opacity: 0.72 }, headG);
   } else {
-    el("path", { d: "M-74,-8 L-86,-52 L-58,-96 L-22,-130 L8,-105 L44,-132 L78,-84 L84,-34 L66,-8 L48,-58 L22,-18 L2,-66 L-18,-14 L-44,-58 Z", fill: hair }, g);
-    el("path", { d: "M-58,-96 L-22,-130 L8,-105 L44,-132 L78,-84", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.8 }, g);
+    el("path", { d: "M-74,-6 C-88,-48 -68,-94 -48,-108 L-22,-132 L4,-106 L38,-134 L74,-92 C86,-64 86,-30 68,-6 L48,-56 L22,-16 L2,-66 L-18,-14 L-44,-56 Z", fill: hair }, headG);
+    el("path", { d: "M-54,-98 L-22,-132 L4,-106 L38,-134 L74,-92", fill: "none", stroke: rim, "stroke-width": 2.6, opacity: 0.85 }, headG);
+    el("path", { d: "M-32,-90 L-18,-22 M28,-92 L22,-24", fill: "none", stroke: rim, "stroke-width": 1.6, opacity: 0.4 }, headG);
   }
-  return g;
+
+  if (sceneIdx >= 0) {
+    if (!charRigs[sceneIdx]) charRigs[sceneIdx] = [];
+    charRigs[sceneIdx].push({ breathG, headG, lids, pupils, mouthOpen, mouthClosed, baseExpr: expr });
+  }
+  return rootG;
 }
 
 function drawChessPiece(parent, type, x, y, sc, fill, rim) {
@@ -441,12 +469,6 @@ function drawSkyline(parent, yBase, color) {
   });
 }
 
-// Build all 34 bespoke dark anime scenes
-const root = document.getElementById("scenes-root");
-const P = {}; // animated element cache
-const sceneNodes = [];
-const sceneMeta = [];
-
 function addScene(idx, bgId, orbId, orbX, orbY, builderFn) {
   const sg = el("g", { id: `scene-${idx}`, opacity: 0, display: "none" }, root);
   const cam = el("g", { id: `cam-${idx}` }, sg);
@@ -462,49 +484,45 @@ function addScene(idx, bgId, orbId, orbX, orbY, builderFn) {
 }
 
 function buildAllScenes() {
-  // 0: 7-Second Silence Hook — Close-up dark anime eye reflecting 07s ring
-  addScene(0, "bgCrimsonDark", "orbCrimson", 360, 460, (c) => {
+  addScene(0, "bgCrimsonDark", "orbCrimson", 360, 460, () => {
+    const c = document.getElementById("cnt-0");
     drawAnimeEye(c, 360, 440, 2.1, "irisCrimson", 15, 0, false, "s0");
     el("circle", { cx: 360, cy: 760, r: 120, fill: "rgba(5,7,14,0.8)", stroke: "#e11d48", "stroke-width": 4 }, c);
     P["s0-arc"] = el("circle", { cx: 360, cy: 760, r: 102, fill: "none", stroke: "#ffd166", "stroke-width": 8, "stroke-dasharray": "640", "stroke-dashoffset": "640", transform: "rotate(-90 360 760)" }, c);
     el("text", { x: 360, y: 782, "text-anchor": "middle", "font-size": 64, "font-weight": 900, fill: "#ffffff" }, c).textContent = "07";
     P["s0-pupil"] = document.getElementById("s0-pupil");
+    P["s0-iris"] = document.getElementById("s0-iris");
   });
 
-  // 1: Night Library & Aarav
-  addScene(1, "bgLibraryWarm", "orbCyan", 510, 420, (c) => {
+  addScene(1, "bgLibraryWarm", "orbCyan", 510, 420, (c, i) => {
     el("rect", { x: 420, y: 160, width: 230, height: 420, fill: "#0b192c", stroke: "#1e293b", "stroke-width": 10 }, c);
     el("polygon", { points: "420,160 650,160 400,860 120,860", fill: "url(#lightShaft)" }, c);
-    for (let i = 0; i < 4; i++) el("rect", { x: 40, y: 210 + i * 110, width: 220, height: 18, fill: "#1e293b" }, c);
-    drawAnimeBust(c, { cx: 310, cy: 565, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "smirk" });
+    for (let k = 0; k < 4; k++) el("rect", { x: 40, y: 210 + k * 110, width: 220, height: 18, fill: "#1e293b" }, c);
+    drawAnimeBust(c, { sceneIdx: i, cx: 310, cy: 565, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "smirk" });
     P["s1-pen"] = el("rect", { x: 480, y: 740, width: 120, height: 10, rx: 4, fill: "#38bdf8", transform: "rotate(-22 540 745)" }, c);
   });
 
-  // 2: Micro-Expressions HUD
-  addScene(2, "bgMidnight", "orbCyan", 360, 480, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 510, scale: 1.5, rim: "#38bdf8", iris: "irisCyan", expr: "intense", shadowHalf: true });
+  addScene(2, "bgMidnight", "orbCyan", 360, 480, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 510, scale: 1.5, rim: "#38bdf8", iris: "irisCyan", expr: "intense", shadowHalf: true });
     el("rect", { x: 80, y: 210, width: 560, height: 590, rx: 16, fill: "none", stroke: "rgba(56,189,248,0.4)", "stroke-width": 2, "stroke-dasharray": "14 10" }, c);
     P["s2-scan"] = el("line", { x1: 85, y1: 280, x2: 635, y2: 280, stroke: "#38bdf8", "stroke-width": 4, opacity: 0.78 }, c);
     el("polyline", { points: "110,740 190,740 220,695 250,775 280,740 380,740 410,670 445,785 480,740 610,740", fill: "none", stroke: "#e11d48", "stroke-width": 4.5 }, c);
   });
 
-  // 3: Professor Sen Warning by Chessboard
-  addScene(3, "bgLibraryWarm", "orbAmber", 360, 420, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 495, scale: 1.55, rim: "#f59e0b", coat: "#171717", iris: "irisAmber", expr: "glare", glasses: true, old: true });
+  addScene(3, "bgLibraryWarm", "orbAmber", 360, 420, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 495, scale: 1.55, rim: "#f59e0b", coat: "#171717", iris: "irisAmber", expr: "glare", glasses: true, old: true });
     el("polygon", { points: "60,760 660,760 740,1040 -20,1040", fill: "#111827", stroke: "#f59e0b", "stroke-width": 2.5 }, c);
     P["s3-piece"] = drawChessPiece(c, "king", 360, 810, 0.95, "#05070e", "#ffd166");
   });
 
-  // 4: Dark Inner Ego Voice
-  addScene(4, "bgCrimsonDark", "orbCrimson", 360, 470, (c) => {
+  addScene(4, "bgCrimsonDark", "orbCrimson", 360, 470, (c, i) => {
     P["s4-aura"] = el("circle", { cx: 360, cy: 480, r: 240, fill: "none", stroke: "#e11d48", "stroke-width": 6, opacity: 0.55 }, c);
-    el("path", { d: "M120,960 L185,430 Q360,210 535,430 L600,960 Z", fill: "#040205", stroke: "#e11d48", "stroke-width": 3 }, c);
+    el("path", { d: "M120,960 C150,620 185,430 220,380 Q360,210 500,380 C535,430 570,620 600,960 Z", fill: "#040205", stroke: "#e11d48", "stroke-width": 3 }, c);
     el("ellipse", { cx: 290, cy: 440, rx: 32, ry: 12, fill: "#e11d48", transform: "rotate(14 290 440)" }, c);
     el("ellipse", { cx: 430, cy: 440, rx: 32, ry: 12, fill: "#e11d48", transform: "rotate(-14 430 440)" }, c);
-    drawAnimeBust(c, { cx: 360, cy: 670, scale: 1.2, rim: "#e11d48", iris: "irisCrimson", expr: "smirk" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 670, scale: 1.2, rim: "#e11d48", iris: "irisCrimson", expr: "smirk" });
   });
 
-  // 5: Dopamine Loop Rule
   addScene(5, "bgVioletNeon", "orbViolet", 360, 480, (c) => {
     const pts = [[180,310],[520,290],[360,470],[160,640],[540,660],[360,800]];
     const links = [[0,2],[1,2],[2,3],[2,4],[3,5],[4,5],[0,1]];
@@ -513,96 +531,92 @@ function buildAllScenes() {
     pts.forEach(([x,y]) => el("circle", { cx: x, cy: y, r: 18, fill: "#e11d48", stroke: "#fde68a", "stroke-width": 3 }, c));
   });
 
-  // 6: Ananya in Rain + Falling Chess Note
-  addScene(6, "bgStormBlue", "orbViolet", 360, 420, (c) => {
+  addScene(6, "bgStormBlue", "orbViolet", 360, 420, (c, i) => {
     drawSkyline(c, 830, "#09101f");
-    // Umbrella & Ananya silhouette
     el("path", { d: "M170,400 Q360,250 550,400 Z", fill: "#1e1b4b", stroke: "#a855f7", "stroke-width": 3 }, c);
     el("line", { x1: 360, y1: 330, x2: 360, y2: 590, stroke: "#94a3b8", "stroke-width": 5 }, c);
-    drawAnimeBust(c, { cx: 360, cy: 590, scale: 1.25, rim: "#c084fc", iris: "irisAmber", female: true, expr: "calm" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 590, scale: 1.25, rim: "#c084fc", iris: "irisAmber", female: true, expr: "calm" });
     P["s6-note"] = el("g", { transform: "translate(500,560) rotate(16)" }, c);
     el("rect", { x: -34, y: -44, width: 68, height: 88, fill: "#fef3c7", stroke: "#475569", "stroke-width": 2 }, P["s6-note"]);
     el("text", { x: 0, y: 12, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#0f172a" }, P["s6-note"]).textContent = "E4";
   });
 
-  // 7: Aarav Analyzing Ananya
-  addScene(7, "bgMidnight", "orbCyan", 360, 470, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 530, scale: 1.6, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
+  addScene(7, "bgMidnight", "orbCyan", 360, 470, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 530, scale: 1.6, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
     P["s7-ring"] = el("circle", { cx: 405, cy: 510, r: 62, fill: "none", stroke: "#38bdf8", "stroke-width": 3, "stroke-dasharray": "12 8" }, c);
   });
 
-  // 8: Mirroring Cafe Split-Screen
-  addScene(8, "bgVioletNeon", "orbAmber", 360, 490, (c) => {
+  addScene(8, "bgVioletNeon", "orbAmber", 360, 490, (c, i) => {
     const l = el("g", { "clip-path": "url(#leftHalf)" }, c);
-    drawAnimeBust(l, { cx: 190, cy: 560, scale: 1.22, rim: "#38bdf8", iris: "irisCyan", expr: "calm" });
+    drawAnimeBust(l, { sceneIdx: i, cx: 190, cy: 560, scale: 1.22, rim: "#38bdf8", iris: "irisCyan", expr: "calm" });
     el("rect", { x: 145, y: 760, width: 52, height: 54, rx: 6, fill: "#e2e8f0", stroke: "#38bdf8", "stroke-width": 2.5 }, l);
     const r = el("g", { "clip-path": "url(#rightHalf)" }, c);
-    drawAnimeBust(r, { cx: 530, cy: 560, scale: 1.22, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
+    drawAnimeBust(r, { sceneIdx: i, cx: 530, cy: 560, scale: 1.22, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
     el("rect", { x: 523, y: 760, width: 52, height: 54, rx: 6, fill: "#e2e8f0", stroke: "#c084fc", "stroke-width": 2.5 }, r);
     P["s8-line"] = el("line", { x1: 360, y1: 160, x2: 360, y2: 960, stroke: "#ffd166", "stroke-width": 5 }, c);
   });
 
-  // 9: Ananya's Psychological Bait
-  addScene(9, "bgVioletNeon", "orbCrimson", 360, 450, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 535, scale: 1.65, rim: "#e879f9", iris: "irisAmber", female: true, expr: "smirk", shadowHalf: true });
+  addScene(9, "bgVioletNeon", "orbCrimson", 360, 450, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 535, scale: 1.65, rim: "#e879f9", iris: "irisAmber", female: true, expr: "smirk", shadowHalf: true });
   });
 
-  // 10: Dopamine Spike in Aarav's Brain
-  addScene(10, "bgCrimsonDark", "orbAmber", 360, 470, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 560, scale: 1.45, rim: "#ffd166", iris: "irisAmber", expr: "intense" });
+  addScene(10, "bgCrimsonDark", "orbAmber", 360, 470, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 560, scale: 1.45, rim: "#ffd166", iris: "irisAmber", expr: "intense" });
     P["s10-bolt"] = el("polyline", { points: "170,280 310,410 265,430 430,570", fill: "none", stroke: "#ffd166", "stroke-width": 9, "stroke-linecap": "round" }, c);
     el("polyline", { points: "560,290 420,420 465,440 310,565", fill: "none", stroke: "#e11d48", "stroke-width": 7, "stroke-linecap": "round" }, c);
   });
 
-  // 11: Seminar Hall 7-Second Stare
-  addScene(11, "bgMidnight", "orbCyan", 360, 450, (c) => {
-    for (let i = 0; i < 6; i++) el("circle", { cx: 110 + i * 100, cy: 840, r: 36, fill: "#0f172a" }, c);
-    drawAnimeBust(c, { cx: 360, cy: 510, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
+  addScene(11, "bgMidnight", "orbCyan", 360, 450, (c, i) => {
+    for (let k = 0; k < 6; k++) el("circle", { cx: 110 + k * 100, cy: 840, r: 36, fill: "#0f172a" }, c);
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 510, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
     P["s11-timer"] = el("circle", { cx: 360, cy: 250, r: 58, fill: "rgba(4,6,14,0.85)", stroke: "#ffd166", "stroke-width": 6 }, c);
     el("text", { x: 360, y: 266, "text-anchor": "middle", "font-size": 42, "font-weight": 900, fill: "#ffd166" }, c).textContent = "7s";
   });
 
-  // 12: Cold Half-Glance
-  addScene(12, "bgStormBlue", "orbViolet", 500, 460, (c) => {
-    drawAnimeBust(c, { cx: 245, cy: 585, scale: 1.35, rim: "#38bdf8", iris: "irisCyan", expr: "shock" });
-    P["s12-ananya"] = drawAnimeBust(c, { cx: 560, cy: 540, scale: 1.1, rim: "#a855f7", iris: "irisAmber", female: true, expr: "calm", shadowHalf: true });
+  addScene(12, "bgStormBlue", "orbViolet", 500, 460, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 245, cy: 585, scale: 1.35, rim: "#38bdf8", iris: "irisCyan", expr: "shock" });
+    P["s12-ananya"] = drawAnimeBust(c, { sceneIdx: i, cx: 560, cy: 540, scale: 1.1, rim: "#a855f7", iris: "irisAmber", female: true, expr: "calm", shadowHalf: true });
   });
 
-  // 13: Corridor Warning from Professor Sen
-  addScene(13, "bgLibraryWarm", "orbAmber", 360, 440, (c) => {
+  addScene(13, "bgLibraryWarm", "orbAmber", 360, 440, (c, i) => {
     el("polygon", { points: "120,140 600,140 500,860 220,860", fill: "#0c1322", stroke: "#1e293b", "stroke-width": 4 }, c);
-    drawAnimeBust(c, { cx: 360, cy: 540, scale: 1.5, rim: "#f59e0b", coat: "#111827", iris: "irisAmber", glasses: true, old: true, expr: "calm" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 540, scale: 1.5, rim: "#f59e0b", coat: "#111827", iris: "irisAmber", glasses: true, old: true, expr: "calm" });
   });
 
-  // 14: CCTV Twist Footage
-  addScene(14, "bgVoid", "orbCrimson", 360, 420, (c) => {
+  addScene(14, "bgVoid", "orbCrimson", 360, 420, (c, i) => {
     el("rect", { x: 90, y: 240, width: 540, height: 370, rx: 18, fill: "#071019", stroke: "#475569", "stroke-width": 14 }, c);
     const screen = el("g", { "clip-path": "url(#tvClip)" }, c);
-    drawAnimeBust(screen, { cx: 360, cy: 480, scale: 0.9, rim: "#94a3b8", iris: "irisAmber", female: true, expr: "calm" });
+    drawAnimeBust(screen, { sceneIdx: i, cx: 360, cy: 480, scale: 0.9, rim: "#94a3b8", iris: "irisAmber", female: true, expr: "calm" });
     P["s14-rec"] = el("circle", { cx: 145, cy: 295, r: 11, fill: "#e11d48" }, screen);
     el("text", { x: 170, y: 304, "font-size": 24, "font-weight": 900, fill: "#e11d48" }, screen).textContent = "REC  00:20:14";
     for (let y = 265; y < 590; y += 16) el("line", { x1: 110, y1: y, x2: 610, y2: y, stroke: "rgba(255,255,255,0.06)", "stroke-width": 2 }, screen);
     el("text", { x: 360, y: 740, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#fda4af" }, c).textContent = "बीस मिनट पहले...";
   });
 
-  // 15: Puppet Strings Twist
-  addScene(15, "bgCrimsonDark", "orbCrimson", 360, 460, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 610, scale: 1.35, rim: "#e11d48", iris: "irisCrimson", expr: "shock", shadowHalf: true });
+  addScene(15, "bgCrimsonDark", "orbCrimson", 360, 460, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 610, scale: 1.35, rim: "#e11d48", iris: "irisCrimson", expr: "shock", shadowHalf: true });
     P["s15-strings"] = el("g", {}, c);
     [210, 290, 360, 430, 510].forEach((x) => {
       el("line", { x1: x, y1: 60, x2: 360 + (x - 360) * 0.45, y2: 660, stroke: "#fb7185", "stroke-width": 3, opacity: 0.85 }, P["s15-strings"]);
     });
   });
 
-  // 16: Fake Secret in Diary
   addScene(16, "bgLibraryWarm", "orbAmber", 360, 520, (c) => {
-    el("polygon", { points: "110,360 610,360 650,860 70,860", fill: "#1e120a" }, c);
-    el("rect", { x: 155, y: 310, width: 410, height: 480, rx: 10, fill: "#f5ebd6", stroke: "#78350f", "stroke-width": 8 }, c);
-    el("line", { x1: 360, y1: 310, x2: 360, y2: 790, stroke: "#d6c5a3", "stroke-width": 4 }, c);
-    P["s16-ink"] = el("path", { d: "M195,430 L325,430 M195,485 L310,485 M395,430 L525,430 M395,485 L515,485", stroke: "#b91c1c", "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "600", "stroke-dashoffset": "600" }, c);
+    el("polygon", { points: "100,340 620,340 660,870 60,870", fill: "#1e120a" }, c);
+    el("rect", { x: 135, y: 290, width: 450, height: 500, rx: 12, fill: "#f5ebd6", stroke: "#78350f", "stroke-width": 9 }, c);
+    el("line", { x1: 360, y1: 290, x2: 360, y2: 790, stroke: "#cbb896", "stroke-width": 4 }, c);
+    for (let y = 365; y < 740; y += 44) {
+      el("line", { x1: 165, y1: y, x2: 335, y2: y, stroke: "rgba(120,53,15,0.22)", "stroke-width": 2 }, c);
+      el("line", { x1: 385, y1: y, x2: 555, y2: y, stroke: "rgba(120,53,15,0.22)", "stroke-width": 2 }, c);
+    }
+    el("text", { x: 250, y: 356, "text-anchor": "middle", "font-size": 22, "font-weight": 800, fill: "#78350f" }, c).textContent = "गुप्त डायरी";
+    P["s16-ink"] = el("path", {
+      d: "M172,404 Q210,392 248,406 T322,402 M172,448 Q218,438 256,450 T318,446 M172,492 Q220,482 268,494 T316,490 M392,404 Q440,390 488,406 T542,402 M392,448 Q442,438 490,450 T538,446",
+      fill: "none", stroke: "#b91c1c", "stroke-width": 5, "stroke-linecap": "round", "stroke-dasharray": "900", "stroke-dashoffset": "900"
+    }, c);
+    P["s16-pen"] = el("polygon", { points: "0,0 16,-48 26,-42 6,4", fill: "#0f172a", stroke: "#ffd166", "stroke-width": 2 }, c);
   });
 
-  // 17: False Victory Chess Trap
   addScene(17, "bgCrimsonDark", "orbCrimson", 360, 500, (c) => {
     el("polygon", { points: "90,420 630,420 710,880 10,880", fill: "#0f172a", stroke: "#475569", "stroke-width": 3 }, c);
     drawChessPiece(c, "pawn", 210, 680, 0.7, "#cbd5e1", "#38bdf8");
@@ -610,19 +624,22 @@ function buildAllScenes() {
     P["s17-king"] = drawChessPiece(c, "king", 360, 540, 1.55, "#050205", "#e11d48");
   });
 
-  // 18: Stormy Rooftop Confrontation
-  addScene(18, "bgStormBlue", "orbViolet", 360, 380, (c) => {
+  addScene(18, "bgStormBlue", "orbViolet", 360, 380, (c, i) => {
     drawSkyline(c, 850, "#050914");
-    P["s18-bolt"] = el("polyline", { points: "510,70 445,240 495,255 410,440", fill: "none", stroke: "#e0f2fe", "stroke-width": 8, opacity: 0.9 }, c);
-    drawAnimeBust(c, { cx: 360, cy: 575, scale: 1.4, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
+    for (let x = 20; x < 720; x += 55) {
+      el("line", { x1: x, y1: 420, x2: x, y2: 860, stroke: "rgba(148,163,184,0.22)", "stroke-width": 2.5 }, c);
+    }
+    el("line", { x1: -20, y1: 420, x2: 740, y2: 420, stroke: "#475569", "stroke-width": 6 }, c);
+    P["s18-bolt"] = el("g", {}, c);
+    el("polyline", { points: "530,50 455,220 505,240 410,430", fill: "none", stroke: "#e0f2fe", "stroke-width": 9, "stroke-linecap": "round" }, P["s18-bolt"]);
+    el("polyline", { points: "475,232 545,310 515,375", fill: "none", stroke: "#bae6fd", "stroke-width": 5, "stroke-linecap": "round" }, P["s18-bolt"]);
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 575, scale: 1.4, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
   });
 
-  // 19: Aarav Smirk Freezing
-  addScene(19, "bgStormBlue", "orbCyan", 360, 480, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 540, scale: 1.55, rim: "#38bdf8", iris: "irisCyan", expr: "shock", shadowHalf: true });
+  addScene(19, "bgStormBlue", "orbCyan", 360, 480, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 540, scale: 1.55, rim: "#38bdf8", iris: "irisCyan", expr: "shock", shadowHalf: true });
   });
 
-  // 20: Vintage Tape Recorder Twist
   addScene(20, "bgCrimsonDark", "orbCrimson", 360, 500, (c) => {
     el("rect", { x: 110, y: 310, width: 500, height: 320, rx: 22, fill: "#1e293b", stroke: "#64748b", "stroke-width": 6 }, c);
     el("rect", { x: 165, y: 360, width: 390, height: 145, rx: 10, fill: "#090d16", stroke: "#475569", "stroke-width": 3 }, c);
@@ -637,15 +654,13 @@ function buildAllScenes() {
     el("polygon", { points: "268,550 290,561 268,572", fill: "#ffffff" }, c);
   });
 
-  // 21: Subconscious Labyrinth
-  addScene(21, "bgVioletNeon", "orbViolet", 360, 480, (c) => {
+  addScene(21, "bgVioletNeon", "orbViolet", 360, 480, (c, i) => {
     P["s21-ring1"] = el("circle", { cx: 360, cy: 480, r: 220, fill: "none", stroke: "#a855f7", "stroke-width": 4, "stroke-dasharray": "42 18" }, c);
     P["s21-ring2"] = el("circle", { cx: 360, cy: 480, r: 155, fill: "none", stroke: "#e11d48", "stroke-width": 5, "stroke-dasharray": "28 14" }, c);
     el("circle", { cx: 360, cy: 480, r: 85, fill: "rgba(225,29,72,0.2)", stroke: "#ffd166", "stroke-width": 3 }, c);
-    drawAnimeBust(c, { cx: 360, cy: 520, scale: 1.0, rim: "#e879f9", iris: "irisCrimson", expr: "shock" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 520, scale: 1.0, rim: "#e879f9", iris: "irisCrimson", expr: "shock" });
   });
 
-  // 22: Invisible Cage of Mind
   addScene(22, "bgCrimsonDark", "orbCrimson", 360, 490, (c) => {
     el("circle", { cx: 360, cy: 470, r: 115, fill: "rgba(251,191,36,0.18)", stroke: "#ffd166", "stroke-width": 4 }, c);
     for (let x = 210; x <= 510; x += 60) {
@@ -654,58 +669,58 @@ function buildAllScenes() {
     el("rect", { x: 185, y: 230, width: 350, height: 550, rx: 14, fill: "none", stroke: "#e11d48", "stroke-width": 8 }, c);
   });
 
-  // 23: Aarav Demanding Truth (Shock Speedlines)
-  addScene(23, "bgStormBlue", "orbCrimson", 360, 470, (c) => {
+  addScene(23, "bgStormBlue", "orbCrimson", 360, 470, (c, i) => {
     for (let a = 0; a < 18; a++) {
       const ang = (a / 18) * Math.PI * 2;
       el("line", { x1: 360 + Math.cos(ang) * 180, y1: 480 + Math.sin(ang) * 180, x2: 360 + Math.cos(ang) * 520, y2: 480 + Math.sin(ang) * 520, stroke: "rgba(255,255,255,0.22)", "stroke-width": 4 }, c);
     }
-    drawAnimeBust(c, { cx: 360, cy: 550, scale: 1.6, rim: "#fb7185", iris: "irisCyan", expr: "shock" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 550, scale: 1.6, rim: "#fb7185", iris: "irisCyan", expr: "shock" });
   });
 
-  // 24: Crimson Tower Window
   addScene(24, "bgMidnight", "orbCrimson", 360, 340, (c) => {
     el("polygon", { points: "210,920 265,240 360,130 455,240 510,920", fill: "#090d16", stroke: "#1e293b", "stroke-width": 4 }, c);
     P["s24-win"] = el("rect", { x: 328, y: 310, width: 64, height: 105, rx: 32, fill: "#e11d48" }, c);
     el("line", { x1: 360, y1: 310, x2: 360, y2: 415, stroke: "#05070e", "stroke-width": 5 }, c);
   });
 
-  // 25: Sprinting Up Spiral Stairs
   addScene(25, "bgCrimsonDark", "orbCrimson", 360, 300, (c) => {
-    for (let i = 0; i < 8; i++) {
-      el("rect", { x: 140 + i * 24, y: 780 - i * 68, width: 440 - i * 48, height: 22, fill: "#1e293b", stroke: "#e11d48", "stroke-width": 2 }, c);
+    for (let k = 0; k < 8; k++) {
+      el("rect", { x: 140 + k * 24, y: 780 - k * 68, width: 440 - k * 48, height: 22, fill: "#1e293b", stroke: "#e11d48", "stroke-width": 2 }, c);
     }
     P["s25-door"] = el("polygon", { points: "310,180 410,180 430,340 290,340", fill: "#fb7185", opacity: 0.85 }, c);
   });
 
-  // 26: 34 Polaroids Wall (Climax Reveal)
   addScene(26, "bgCrimsonDark", "orbAmber", 360, 480, (c) => {
     for (let r = 0; r < 3; r++) {
-      for (let col = 0; col < 4; col++) {
-        const px = 115 + col * 130;
-        const py = 240 + r * 145;
-        el("rect", { x: px, y: py, width: 104, height: 120, fill: "#f8fafc", stroke: "#0f172a", "stroke-width": 3 }, c);
-        el("rect", { x: px + 10, y: py + 10, width: 84, height: 80, fill: "#1e293b" }, c);
-        el("circle", { cx: px + 52, cy: py + 44, r: 16, fill: "#38bdf8", opacity: 0.7 }, c);
+      for (let col = 0; col < 5; col++) {
+        const px = 78 + col * 116;
+        const py = 210 + r * 128;
+        el("rect", { x: px, y: py, width: 96, height: 112, fill: "#f8fafc", stroke: "#0f172a", "stroke-width": 3 }, c);
+        el("rect", { x: px + 9, y: py + 9, width: 78, height: 74, fill: "#1e293b" }, c);
+        el("circle", { cx: px + 48, cy: py + 40, r: 15, fill: "#38bdf8", opacity: 0.72 }, c);
+        el("circle", { cx: px + 48, cy: py + 16, r: 4, fill: "#e11d48" }, c);
       }
     }
-    P["s26-lines"] = el("polyline", { points: "167,290 297,435 427,290 557,435 427,580 167,580", fill: "none", stroke: "#e11d48", "stroke-width": 4.5 }, c);
+    P["s26-lines"] = el("polyline", { points: "126,260 242,390 358,260 474,390 590,260 474,515 242,515", fill: "none", stroke: "#e11d48", "stroke-width": 4 }, c);
+    el("polygon", { points: "60,720 660,720 740,950 -20,950", fill: "#1a110b", stroke: "#78350f", "stroke-width": 3 }, c);
+    el("ellipse", { cx: 360, cy: 760, rx: 90, ry: 22, fill: "#cbd5e1" }, c);
+    el("path", { d: "M305,685 L415,685 L400,755 C382,765 338,765 320,755 Z", fill: "#f8fafc", stroke: "#94a3b8", "stroke-width": 3 }, c);
+    el("path", { d: "M412,698 C442,698 442,738 405,738", fill: "none", stroke: "#f8fafc", "stroke-width": 7 }, c);
+    P["s26-steam1"] = el("path", { d: "M340,670 Q325,635 345,600 T340,545", fill: "none", stroke: "rgba(255,255,255,0.55)", "stroke-width": 4, "stroke-linecap": "round" }, c);
+    P["s26-steam2"] = el("path", { d: "M375,670 Q390,635 370,600 T375,545", fill: "none", stroke: "rgba(255,255,255,0.45)", "stroke-width": 4, "stroke-linecap": "round" }, c);
   });
 
-  // 27: Professor Sen Glasses Glint
-  addScene(27, "bgCrimsonDark", "orbAmber", 360, 460, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 525, scale: 1.75, rim: "#ffd166", coat: "#09090b", iris: "irisAmber", glasses: true, old: true, expr: "glare", shadowHalf: true });
+  addScene(27, "bgCrimsonDark", "orbAmber", 360, 460, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 525, scale: 1.75, rim: "#ffd166", coat: "#09090b", iris: "irisAmber", glasses: true, old: true, expr: "glare", shadowHalf: true });
   });
 
-  // 28: Mastermind Towering Shadow
-  addScene(28, "bgVoid", "orbCrimson", 360, 440, (c) => {
+  addScene(28, "bgVoid", "orbCrimson", 360, 440, (c, i) => {
     P["s28-shadow"] = el("path", { d: "M110,960 L190,340 Q360,180 530,340 L610,960 Z", fill: "#070408", stroke: "#e11d48", "stroke-width": 3.5 }, c);
     drawChessPiece(c, "king", 250, 740, 0.9, "#111827", "#fb7185");
     drawChessPiece(c, "knight", 470, 740, 0.9, "#111827", "#fb7185");
-    drawAnimeBust(c, { cx: 360, cy: 520, scale: 1.2, rim: "#fb7185", iris: "irisAmber", glasses: true, old: true, expr: "glare" });
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 520, scale: 1.2, rim: "#fb7185", iris: "irisAmber", glasses: true, old: true, expr: "glare" });
   });
 
-  // 29: Surrounded White King
   addScene(29, "bgCrimsonDark", "orbCrimson", 360, 520, (c) => {
     el("polygon", { points: "60,640 660,640 740,940 -20,940", fill: "#0b1120", stroke: "#475569", "stroke-width": 3 }, c);
     drawChessPiece(c, "pawn", 170, 620, 0.95, "#05070e", "#e11d48");
@@ -714,47 +729,46 @@ function buildAllScenes() {
     drawChessPiece(c, "king", 360, 600, 1.35, "#f8fafc", "#38bdf8");
   });
 
-  // 30: Pocket Red Recording LED
   addScene(30, "bgMidnight", "orbCyan", 360, 520, (c) => {
-    drawChessPiece(c, "knight", 260, 560, 1.35, "#f8fafc", "#38bdf8");
-    el("rect", { x: 400, y: 460, width: 170, height: 240, rx: 14, fill: "#0b1120", stroke: "#38bdf8", "stroke-width": 3 }, c);
-    P["s30-led"] = el("circle", { cx: 485, cy: 545, r: 16, fill: "#e11d48" }, c);
-    P["s30-ring"] = el("circle", { cx: 485, cy: 545, r: 34, fill: "none", stroke: "#fb7185", "stroke-width": 3 }, c);
+    drawChessPiece(c, "knight", 230, 560, 1.3, "#f8fafc", "#38bdf8");
+    el("path", { d: "M370,415 L610,415 L625,750 L355,750 Z", fill: "#0b1120", stroke: "#38bdf8", "stroke-width": 3 }, c);
+    el("path", { d: "M385,495 L595,495 L575,550 L405,550 Z", fill: "#172033", stroke: "#64748b", "stroke-width": 2.5 }, c);
+    el("rect", { x: 430, y: 535, width: 120, height: 155, rx: 14, fill: "#050811", stroke: "#475569", "stroke-width": 3 }, c);
+    P["s30-led"] = el("circle", { cx: 490, cy: 590, r: 16, fill: "#e11d48" }, c);
+    P["s30-ring"] = el("circle", { cx: 490, cy: 590, r: 34, fill: "none", stroke: "#fb7185", "stroke-width": 3.5 }, c);
   });
 
-  // 31: Aarav Final Twist Smirk
-  addScene(31, "bgCrimsonDark", "orbCyan", 360, 470, (c) => {
-    drawAnimeBust(c, { cx: 360, cy: 530, scale: 1.75, rim: "#38bdf8", iris: "irisCyan", expr: "smirk", shadowHalf: true });
+  addScene(31, "bgCrimsonDark", "orbCyan", 360, 470, (c, i) => {
+    drawAnimeBust(c, { sceneIdx: i, cx: 360, cy: 530, scale: 1.75, rim: "#38bdf8", iris: "irisCyan", expr: "smirk", shadowHalf: true });
   });
 
-  // 32: Professor Sen Dilating Shock Eye
   addScene(32, "bgVoid", "orbCrimson", 360, 450, (c) => {
     drawAnimeEye(c, 360, 460, 2.2, "irisAmber", 11, 0, true, "s32");
     P["s32-pupil"] = document.getElementById("s32-pupil");
+    P["s32-iris"] = document.getElementById("s32-iris");
   });
 
-  // 33: Outro Watchful Eye & Moon
   addScene(33, "bgMidnight", "orbCrimson", 360, 380, (c) => {
     el("circle", { cx: 360, cy: 360, r: 155, fill: "#9f1239", opacity: 0.78 }, c);
     drawAnimeEye(c, 360, 470, 1.7, "irisCrimson", 14, 0, false, "s33");
     P["s33-pupil"] = document.getElementById("s33-pupil");
+    P["s33-iris"] = document.getElementById("s33-iris");
     el("text", { x: 360, y: 720, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ffd166" }, c).textContent = "०७ : ००";
   });
 }
 
 buildAllScenes();
 
-// Global Rain Streaks & Ambient Motes
 const rainLayer = document.getElementById("rain-layer");
 const rainDrops = [];
-for (let i = 0; i < 40; i++) {
+for (let i = 0; i < 48; i++) {
   const rx = (i * 53) % 760;
   const ry = (i * 89) % 1280;
   const line = el("line", {
-    x1: rx, y1: ry, x2: rx - 14, y2: ry + 48,
-    stroke: "rgba(186,230,253,0.42)", "stroke-width": 2
+    x1: rx, y1: ry, x2: rx - 16, y2: ry + 52,
+    stroke: "rgba(186,230,253,0.44)", "stroke-width": 2.2
   }, rainLayer);
-  rainDrops.push({ el: line, x: rx, y: ry, spd: 520 + (i % 5) * 90 });
+  rainDrops.push({ el: line, x: rx, y: ry, spd: 580 + (i % 5) * 95 });
 }
 
 const motesLayer = document.getElementById("motes-layer");
@@ -775,6 +789,7 @@ const SPEAKER_COLORS = {
 };
 
 const RAIN_SCENES = new Set([0, 1, 6, 18, 19, 23, 24, 25]);
+const TREMOR_SCENES = new Set([0, 1, 31, 32, 33]);
 
 const progressEl = document.getElementById("progress-fill");
 const chapterEl = document.getElementById("chapter-pill");
@@ -820,7 +835,7 @@ function renderAtTime(t) {
     speakerEl.textContent = sp;
     speakerEl.style.color = spCol;
     speakerEl.style.borderColor = spCol;
-    rainLayer.setAttribute("opacity", RAIN_SCENES.has(sIdx) ? "0.75" : "0.18");
+    rainLayer.setAttribute("opacity", RAIN_SCENES.has(sIdx) ? "0.78" : "0.14");
     lastSceneIdx = sIdx;
   }
 
@@ -828,20 +843,19 @@ function renderAtTime(t) {
   const sceneDur = Math.max(0.5, scene.end - scene.start);
   const prog = clamp01(localT / sceneDur);
 
-  // Dynamic 2D Anime Camera Motion
   const mode = scene.camera_motion || "slow_zoom_in";
-  let scale = 1.0 + 0.10 * prog;
+  let scale = 1.0 + 0.11 * prog;
   let panX = 0;
   let panY = 0;
 
   if (mode === "dramatic_push") {
-    scale = 1.0 + 0.16 * smoothstep(0.0, 1.0, prog);
+    scale = 1.0 + 0.17 * smoothstep(0.0, 1.0, prog);
   } else if (mode === "whip_pan_left") {
-    const wp = 1 - smoothstep(0.0, 0.38, localT);
+    const wp = 1 - smoothstep(0.0, 0.34, localT);
     panX = 95 * wp;
     scale = 1.04 + 0.06 * prog;
   } else if (mode === "whip_pan_right") {
-    const wp = 1 - smoothstep(0.0, 0.38, localT);
+    const wp = 1 - smoothstep(0.0, 0.34, localT);
     panX = -95 * wp;
     scale = 1.04 + 0.06 * prog;
   } else if (mode === "impact_shake") {
@@ -862,7 +876,6 @@ function renderAtTime(t) {
     P[`orb-${sIdx}`].setAttribute("r", (325 + Math.sin(t * 2.4) * 26).toFixed(1));
   }
 
-  // Twist crimson border pulse
   if (scene.is_twist && localT < 1.1) {
     const flash = Math.exp(-localT * 3.2) * 0.85;
     twistFlashEl.style.opacity = flash.toFixed(2);
@@ -871,11 +884,46 @@ function renderAtTime(t) {
     twistFlashEl.style.opacity = "0";
   }
 
-  // Scene-specific animated props
+  const rigs = charRigs[sIdx];
+  if (rigs) {
+    const isSpeaking = scene.voice !== "narrator_deep" && t <= (scene.speech_end || scene.end);
+    const blinkPhase = (t + sIdx * 0.7) % 3.4;
+    const isBlinking = blinkPhase > 3.24;
+    const mouthWave = isSpeaking ? (0.5 + 0.5 * Math.sin(t * 21.0) * Math.cos(t * 9.5)) : 0;
+
+    for (let r = 0; r < rigs.length; r++) {
+      const rg = rigs[r];
+      const breathY = Math.sin(t * 2.1 + r) * 2.4;
+      rg.breathG.setAttribute("transform", `translate(0, ${breathY.toFixed(2)})`);
+      const headRot = isSpeaking ? Math.sin(t * 3.2 + r) * 1.8 : Math.sin(t * 1.1) * 0.6;
+      const headY = isSpeaking ? Math.abs(Math.sin(t * 5.2)) * 1.8 : 0;
+      rg.headG.setAttribute("transform", `translate(0, ${headY.toFixed(2)}) rotate(${headRot.toFixed(2)})`);
+      for (let k = 0; k < rg.lids.length; k++) {
+        rg.lids[k].setAttribute("opacity", isBlinking ? "1" : "0");
+      }
+      if (isSpeaking) {
+        const ry = 1.6 + mouthWave * 5.2;
+        rg.mouthOpen.setAttribute("ry", ry.toFixed(2));
+        rg.mouthOpen.setAttribute("opacity", mouthWave > 0.18 ? "1" : "0");
+        rg.mouthClosed.setAttribute("opacity", mouthWave > 0.18 ? "0" : "1");
+      } else if (rg.baseExpr !== "shock") {
+        rg.mouthOpen.setAttribute("opacity", "0");
+        rg.mouthClosed.setAttribute("opacity", "1");
+      }
+      if (TREMOR_SCENES.has(sIdx)) {
+        const pr = 4.2 + Math.sin(t * 16) * 0.8 + 1.4 * prog;
+        for (let k = 0; k < rg.pupils.length; k++) {
+          rg.pupils[k].setAttribute("r", pr.toFixed(2));
+        }
+      }
+    }
+  }
+
   switch (sIdx) {
     case 0:
       if (P["s0-arc"]) P["s0-arc"].setAttribute("stroke-dashoffset", (640 * (1 - prog)).toFixed(1));
-      if (P["s0-pupil"]) P["s0-pupil"].setAttribute("r", (15 - 4 * smoothstep(0.1, 0.8, prog)).toFixed(1));
+      if (P["s0-pupil"]) P["s0-pupil"].setAttribute("r", (15 - 4 * smoothstep(0.1, 0.8, prog) + Math.sin(t * 22) * 1.1).toFixed(1));
+      if (P["s0-iris"]) P["s0-iris"].setAttribute("transform", `translate(${(Math.sin(t * 28) * 1.6).toFixed(2)}, 0)`);
       break;
     case 2:
       if (P["s2-scan"]) {
@@ -902,11 +950,14 @@ function renderAtTime(t) {
     case 14:
       if (P["s14-rec"]) P["s14-rec"].setAttribute("opacity", Math.sin(t * 6) > 0 ? "1" : "0.2");
       break;
-    case 16:
-      if (P["s16-ink"]) P["s16-ink"].setAttribute("stroke-dashoffset", (600 * (1 - smoothstep(0.05, 0.8, prog))).toFixed(1));
+    case 16: {
+      const pWrite = smoothstep(0.05, 0.85, prog);
+      if (P["s16-ink"]) P["s16-ink"].setAttribute("stroke-dashoffset", (900 * (1 - pWrite)).toFixed(1));
+      if (P["s16-pen"]) P["s16-pen"].setAttribute("transform", `translate(${(180 + (pWrite * 340) % 340).toFixed(1)}, ${(405 + Math.floor(pWrite * 3) * 44).toFixed(1)})`);
       break;
+    }
     case 18:
-      if (P["s18-bolt"]) P["s18-bolt"].setAttribute("opacity", (Math.sin(t * 11) > 0.72 ? 1 : 0.12).toFixed(2));
+      if (P["s18-bolt"]) P["s18-bolt"].setAttribute("opacity", (Math.sin(t * 11) > 0.65 ? 1 : 0.1).toFixed(2));
       break;
     case 20:
       if (P["s20-r1"]) P["s20-r1"].setAttribute("transform", `translate(270,432) rotate(${(t * 110).toFixed(1)})`);
@@ -918,31 +969,33 @@ function renderAtTime(t) {
       break;
     case 26:
       if (P["s26-lines"]) P["s26-lines"].setAttribute("opacity", (0.55 + 0.45 * Math.sin(t * 3)).toFixed(2));
+      if (P["s26-steam1"]) P["s26-steam1"].setAttribute("transform", `translate(${(Math.sin(t * 2.2) * 6).toFixed(1)}, ${(-((t * 18) % 24)).toFixed(1)})`);
+      if (P["s26-steam2"]) P["s26-steam2"].setAttribute("transform", `translate(${(Math.cos(t * 2.0) * 6).toFixed(1)}, ${(-((t * 15 + 10) % 24)).toFixed(1)})`);
       break;
     case 30:
-      if (P["s30-led"]) P["s30-led"].setAttribute("opacity", Math.sin(t * 7.5) > 0 ? "1" : "0.25");
-      if (P["s30-ring"]) P["s30-ring"].setAttribute("r", (26 + ((t * 35) % 24)).toFixed(1));
+      if (P["s30-led"]) P["s30-led"].setAttribute("opacity", Math.sin(t * 8.5) > 0 ? "1" : "0.25");
+      if (P["s30-ring"]) P["s30-ring"].setAttribute("r", (26 + ((t * 38) % 28)).toFixed(1));
       break;
     case 32:
-      if (P["s32-pupil"]) P["s32-pupil"].setAttribute("r", (10 + 11 * smoothstep(0.15, 0.75, prog)).toFixed(1));
+      if (P["s32-pupil"]) P["s32-pupil"].setAttribute("r", (10 + 11 * smoothstep(0.15, 0.75, prog) + Math.sin(t * 24) * 1.1).toFixed(1));
+      if (P["s32-iris"]) P["s32-iris"].setAttribute("transform", `translate(${(Math.sin(t * 30) * 1.5).toFixed(2)}, 0)`);
       break;
     case 33:
-      if (P["s33-pupil"]) P["s33-pupil"].setAttribute("r", (14 + Math.sin(t * 2.5) * 3).toFixed(1));
+      if (P["s33-pupil"]) P["s33-pupil"].setAttribute("r", (14 + Math.sin(t * 2.5) * 3 + Math.sin(t * 18) * 0.9).toFixed(1));
+      if (P["s33-iris"]) P["s33-iris"].setAttribute("transform", `translate(${(Math.sin(t * 22) * 1.2).toFixed(2)}, 0)`);
       break;
   }
 
-  // Rain streaks
   for (let i = 0; i < rainDrops.length; i++) {
     const d = rainDrops[i];
     const ny = (d.y + t * d.spd) % 1280;
     const nx = (d.x - t * 140 + 7600) % 760;
     d.el.setAttribute("x1", nx.toFixed(1));
     d.el.setAttribute("y1", ny.toFixed(1));
-    d.el.setAttribute("x2", (nx - 14).toFixed(1));
-    d.el.setAttribute("y2", (ny + 48).toFixed(1));
+    d.el.setAttribute("x2", (nx - 16).toFixed(1));
+    d.el.setAttribute("y2", (ny + 52).toFixed(1));
   }
 
-  // Ambient dust / synaptic motes
   for (let i = 0; i < motes.length; i++) {
     const m = motes[i];
     const dy = -((t * (16 + (m.idx % 4) * 5)) % 240) + Math.sin(t * 1.1 + m.idx) * 14;
@@ -951,7 +1004,6 @@ function renderAtTime(t) {
     m.el.setAttribute("cy", (((m.cy + dy + 1000) % 920) + 120).toFixed(1));
   }
 
-  // Word-by-word animated Devanagari subtitles (4 words per chunk)
   const words = scene.words || [];
   const chunkSize = 4;
   let activeWordGlobal = -1;

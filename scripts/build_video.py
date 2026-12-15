@@ -1,10 +1,13 @@
+import base64
 import json
 import math
 import os
 import random
+import shutil
 import struct
 import subprocess
 import sys
+import tempfile
 import wave
 
 from tts_engine import generate_voiceover, DEFAULT_VOICE
@@ -154,6 +157,21 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000, tension_hit_path: str 
             out.append((thud + clank) * env * 0.42)
         return out
 
+    if sfx_type == "heartbeat_60hz":
+        dur = 0.55
+        n = int(dur * sr)
+        out = []
+        for i in range(n):
+            t = i / float(sr)
+            lub = math.exp(-((t - 0.10) ** 2) / 0.0020) * (
+                0.75 * math.sin(2.0 * math.pi * 60.0 * t) + 0.25 * math.sin(2.0 * math.pi * 120.0 * t)
+            )
+            dub = math.exp(-((t - 0.30) ** 2) / 0.0025) * (
+                0.75 * math.sin(2.0 * math.pi * 56.0 * t) + 0.25 * math.sin(2.0 * math.pi * 112.0 * t)
+            ) * 0.72
+            out.append((lub + dub) * 0.26)
+        return out
+
     if sfx_type == "heartbeat":
         dur = 0.85
         n = int(dur * sr)
@@ -199,10 +217,10 @@ def build_sfx_track(scenes: list, total_duration: float, out_wav: str, tension_h
     for idx, sc in enumerate(scenes):
         sfx_name = (sc.get("sfx") or ("whoosh" if idx > 0 else "none")).strip().lower()
         cues = []
-        if sfx_name not in ("", "none"):
-            cues.append(sfx_name)
-        if sc.get("is_twist") and sfx_name != "tension_hit":
+        if sc.get("is_twist"):
             cues.append("tension_hit")
+        elif sfx_name not in ("", "none", "tension_hit"):
+            cues.append(sfx_name)
 
         for cue in cues:
             if cue not in cache:
@@ -216,6 +234,20 @@ def build_sfx_track(scenes: list, total_duration: float, out_wav: str, tension_h
                 pos = start_idx + j
                 if pos < total_samples:
                     buf[pos] += val
+
+        if sc.get("is_tense"):
+            if "heartbeat_60hz" not in cache:
+                cache["heartbeat_60hz"] = _generate_sfx_samples("heartbeat_60hz", sr=sr)
+            pulse = cache["heartbeat_60hz"]
+            t_cur = float(sc.get("start", 0.0)) + 0.4
+            t_end = float(sc.get("end", t_cur)) - 0.5
+            while t_cur < t_end:
+                start_idx = max(0, int(t_cur * sr))
+                for j, val in enumerate(pulse):
+                    pos = start_idx + j
+                    if pos < total_samples:
+                        buf[pos] += val
+                t_cur += 1.25
 
     os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
     with wave.open(out_wav, "wb") as wf:
@@ -291,7 +323,30 @@ def main():
             job.get("voice_style", "Speak naturally in Hindi with dramatic dark psychological storytelling emotion."),
         )
         already_valid = False
-        if os.path.exists(wav_path) and os.path.getsize(wav_path) > 1000:
+        pre_wav = os.path.join("pregenerated_audio", f"scene_{idx}.wav")
+        pre_b64 = os.path.join("pregenerated_audio", f"scene_{idx}.wav.flac.b64")
+        if os.path.exists(pre_wav) and os.path.getsize(pre_wav) > 1000:
+            shutil.copyfile(pre_wav, wav_path)
+            already_valid = True
+            print(f"[build_video] Using pregenerated {pre_wav}")
+        elif os.path.exists(pre_b64) and os.path.getsize(pre_b64) > 200:
+            with open(pre_b64, "r", encoding="ascii") as bf:
+                flac_bytes = base64.b64decode(bf.read())
+            with tempfile.NamedTemporaryFile(suffix=".flac", delete=False) as tf:
+                tmp_flac = tf.name
+            try:
+                with open(tmp_flac, "wb") as ff:
+                    ff.write(flac_bytes)
+                subprocess.run(
+                    ["ffmpeg", "-y", "-i", tmp_flac, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", wav_path],
+                    check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL
+                )
+            finally:
+                if os.path.exists(tmp_flac):
+                    os.remove(tmp_flac)
+            already_valid = True
+            print(f"[build_video] Decoded pregenerated {pre_b64}")
+        elif os.path.exists(wav_path) and os.path.getsize(wav_path) > 1000:
             try:
                 if get_wav_duration(wav_path) > 0.3:
                     already_valid = True
@@ -323,6 +378,7 @@ def main():
             "label": sc.get("label", f"Scene {idx + 1}"),
             "kinetic_title": sc.get("kinetic_title", ""),
             "character": sc.get("character", ""),
+            "voice": sc_voice,
             "sfx": sc.get("sfx", "whoosh" if idx > 0 else "none"),
             "start": round(speech_start, 3),
             "speech_end": round(speech_end, 3),
@@ -364,7 +420,7 @@ def main():
 
     bgm_mood = job.get("bgm_mood", "warm_story")
     bgm_path = resolve_bgm(bgm_mood, work_dir)
-    bgm_vol = float(job.get("bgm_volume", 0.16 if bgm_mood == "dark_drone_bgm" else 0.17))
+    bgm_vol = float(job.get("bgm_volume", 0.28 if bgm_mood == "dark_drone_bgm" else 0.17))
     final_audio = os.path.join(work_dir, "final_audio.m4a")
     if bgm_path:
         subprocess.run(
