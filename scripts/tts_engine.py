@@ -118,17 +118,22 @@ def resolve_edge_voice(voice_name: str) -> tuple[str, str, str]:
     return mapped, "-2%", pitch
 
 
-def _convert_to_pcm_wav(src_path: str, out_wav: str, tempo: float = 1.0) -> None:
+def _convert_to_pcm_wav(src_path: str, out_wav: str, tempo: float = 1.0, extra_af: str = "") -> None:
     os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
     cmd = ["ffmpeg", "-y", "-i", src_path]
+    filters = []
     if abs(tempo - 1.0) > 0.01:
-        cmd.extend(["-filter:a", f"atempo={tempo:.2f}"])
+        filters.append(f"atempo={tempo:.2f}")
+    if extra_af:
+        filters.append(extra_af)
+    if filters:
+        cmd.extend(["-filter:a", ",".join(filters)])
     cmd.extend(["-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", out_wav])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
-def _apply_dark_echo_filter(src_wav: str, out_wav: str) -> None:
-    """Apply dark psychological manipulator pitch & echo effect onto a 24kHz mono WAV."""
+def _apply_dark_echo_filter(src_wav: str, out_wav: str, tempo: float = 1.0) -> None:
+    """Apply subtle dark psychological inner-voice pitch & echo effect onto a 24kHz mono WAV."""
     os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
     with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
         norm_wav = tmp.name
@@ -139,10 +144,13 @@ def _apply_dark_echo_filter(src_wav: str, out_wav: str) -> None:
             stdout=subprocess.DEVNULL,
             stderr=subprocess.DEVNULL,
         )
+        af = "asetrate=24000*0.92,aresample=24000,aecho=0.5:0.6:30:0.2"
+        if abs(tempo - 1.0) > 0.01:
+            af += f",atempo={tempo:.2f}"
         subprocess.run(
             [
                 "ffmpeg", "-y", "-i", norm_wav,
-                "-af", "asetrate=24000*0.82,aresample=24000,aecho=0.8:0.88:60:0.4",
+                "-af", af,
                 "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", out_wav,
             ],
             check=True,
@@ -289,6 +297,8 @@ def generate_voiceover(
     audio_filter: str = "none",
     voicebox_endpoint: str | None = None,
     require_voicebox: bool = False,
+    use_voicebox: bool = True,
+    tempo: float = 1.0,
 ) -> str:
     clean_text = (text or "").strip()
     if not clean_text:
@@ -304,7 +314,7 @@ def generate_voiceover(
     try:
         ok = False
         is_voicebox = voice_name in VOICEBOX_PROFILE_SET or bool(model_name)
-        if is_voicebox:
+        if use_voicebox and is_voicebox:
             vb_model = (model_name or "tts-1").strip()
             vb_url = _resolve_voicebox_url(voicebox_endpoint)
             ok = _try_voicebox(spoken_text, raw_wav, voice_name, vb_model, vb_url)
@@ -319,16 +329,17 @@ def generate_voiceover(
             edge_voice, rate, pitch = resolve_edge_voice(voice_name)
             ok = _try_edge_tts(spoken_text, raw_wav, edge_voice, rate=rate, pitch=pitch)
             if ok:
-                print(f"[tts_engine] Edge-TTS hybrid fallback OK: profile={voice_name} -> {edge_voice}")
+                print(f"[tts_engine] Edge-TTS OK: profile={voice_name} -> {edge_voice}")
 
         if not ok:
             ok = _try_gtts(spoken_text, raw_wav)
 
         if ok:
             if wants_dark_echo:
-                _apply_dark_echo_filter(raw_wav, out_wav)
+                _apply_dark_echo_filter(raw_wav, out_wav, tempo=tempo)
             else:
-                _convert_to_pcm_wav(raw_wav, out_wav)
+                extra_af = "bass=g=4:f=110" if voice_name == "male_old" else ""
+                _convert_to_pcm_wav(raw_wav, out_wav, tempo=tempo, extra_af=extra_af)
             return out_wav
     finally:
         if os.path.exists(raw_wav):

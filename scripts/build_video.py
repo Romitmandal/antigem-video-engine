@@ -290,6 +290,8 @@ def main():
     default_model = job.get("model", "")
     voicebox_endpoint = job.get("voicebox_endpoint")
     require_voicebox = bool(job.get("require_voicebox", False))
+    use_voicebox = bool(job.get("use_voicebox", True))
+    speed_tempo = float(job.get("speed_tempo", 1.0))
     pause_sec = float(job.get("pause_between_scenes", 0.0))
     fps = int(job.get("fps", 60))
     scenes_in = job.get("scenes", [])
@@ -362,6 +364,8 @@ def main():
                 audio_filter=sc_filter,
                 voicebox_endpoint=voicebox_endpoint,
                 require_voicebox=require_voicebox,
+                use_voicebox=use_voicebox,
+                tempo=speed_tempo,
             )
         else:
             print(f"[build_video] Resuming with existing valid {wav_path}")
