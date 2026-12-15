@@ -6,10 +6,8 @@ import struct
 import subprocess
 import sys
 import wave
-from playwright.sync_api import sync_playwright
 
 from tts_engine import generate_voiceover, DEFAULT_VOICE
-from image_engine import fetch_background_image
 
 
 def get_wav_duration(wav_path: str) -> float:
@@ -38,12 +36,73 @@ def build_word_timings(text: str, start_time: float, duration: float) -> list:
     return timings
 
 
+def _write_silence_wav(out_wav: str, duration: float, sr: int = 24000) -> str:
+    n_samples = max(1, int(round(duration * sr)))
+    os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
+    with wave.open(out_wav, "wb") as wf:
+        wf.setnchannels(1)
+        wf.setsampwidth(2)
+        wf.setframerate(sr)
+        wf.writeframes(b"\x00\x00" * n_samples)
+    return out_wav
+
+
+def _synthesize_dark_drone_bgm(out_wav: str, duration: float = 360.0, sr: int = 24000) -> str:
+    """Synthesize a 6-minute atmospheric dark psychological drone via FFmpeg lavfi."""
+    os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i", f"anoisesrc=color=brown:duration={duration:.1f}:sample_rate={sr},lowpass=f=120,volume=0.35",
+            "-f", "lavfi", "-i", f"sine=frequency=55:duration={duration:.1f}:sample_rate={sr}",
+            "-f", "lavfi", "-i", f"sine=frequency=58:duration={duration:.1f}:sample_rate={sr}",
+            "-filter_complex",
+            "[1:a]volume=0.22[s1];[2:a]volume=0.18[s2];"
+            "[0:a][s1][s2]amix=inputs=3:duration=first:normalize=0,"
+            "tremolo=f=0.25:d=0.45,lowpass=f=220[out]",
+            "-map", "[out]", "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", out_wav,
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return out_wav
+
+
+def _synthesize_tension_hit_wav(out_wav: str, sr: int = 24000) -> str:
+    """Synthesize a 1.5s low-frequency bass drop via FFmpeg lavfi."""
+    os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
+    subprocess.run(
+        [
+            "ffmpeg", "-y",
+            "-f", "lavfi", "-i",
+            f"sine=frequency=90:duration=1.5:sample_rate={sr},afade=t=out:st=0.05:d=1.45:curve=exp,volume=0.75",
+            "-ar", str(sr), "-ac", "1", "-c:a", "pcm_s16le", out_wav,
+        ],
+        check=True,
+        stdout=subprocess.DEVNULL,
+        stderr=subprocess.DEVNULL,
+    )
+    return out_wav
+
+
+def _read_wav_floats(wav_path: str) -> list[float]:
+    with wave.open(wav_path, "rb") as wf:
+        raw = wf.readframes(wf.getnframes())
+    count = len(raw) // 2
+    ints = struct.unpack(f"<{count}h", raw)
+    return [v / 32768.0 for v in ints]
+
+
 def _synthesize_ambient_bgm(mood: str, out_wav: str, duration: float = 16.0, sr: int = 24000) -> str:
     """Synthesize a warm, non-intrusive ambient pad chord loop tailored to mood."""
+    if mood == "dark_drone_bgm":
+        return _synthesize_dark_drone_bgm(out_wav, duration=360.0, sr=sr)
+
     chords = {
-        "warm_story": [261.63, 329.63, 392.00, 493.88],      # Cmaj7 warm pad
-        "calm_explainer": [220.00, 261.63, 329.63, 392.00],  # Am7 soft pad
-        "suspense_dark": [146.83, 174.61, 220.00, 277.18],   # Dm(maj7) dark psychological pad
+        "warm_story": [261.63, 329.63, 392.00, 493.88],
+        "calm_explainer": [220.00, 261.63, 329.63, 392.00],
+        "suspense_dark": [146.83, 174.61, 220.00, 277.18],
     }
     freqs = chords.get(mood, chords["warm_story"])
     n_samples = int(duration * sr)
@@ -63,8 +122,11 @@ def _synthesize_ambient_bgm(mood: str, out_wav: str, duration: float = 16.0, sr:
     return out_wav
 
 
-def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
+def _generate_sfx_samples(sfx_type: str, sr: int = 24000, tension_hit_path: str | None = None) -> list[float]:
     """Generate procedural foley/transition SFX samples in [-1.0, 1.0]."""
+    if sfx_type == "tension_hit" and tension_hit_path and os.path.exists(tension_hit_path):
+        return _read_wav_floats(tension_hit_path)
+
     rng = random.Random(42)
     if sfx_type == "whoosh":
         dur = 0.30
@@ -76,7 +138,7 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
             env = math.sin(math.pi * p) ** 1.6
             white = rng.uniform(-1.0, 1.0)
             prev = 0.82 * prev + 0.18 * white
-            out.append(prev * env * 0.22)
+            out.append(prev * env * 0.20)
         return out
 
     if sfx_type == "impact":
@@ -89,7 +151,7 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
             freq = 115.0 * math.exp(-t * 9.0) + 38.0
             thud = math.sin(2.0 * math.pi * freq * t)
             clank = math.sin(2.0 * math.pi * 640.0 * t) * math.exp(-t * 28.0) * 0.35
-            out.append((thud + clank) * env * 0.45)
+            out.append((thud + clank) * env * 0.42)
         return out
 
     if sfx_type == "heartbeat":
@@ -100,7 +162,7 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
             t = i / float(sr)
             lub = math.exp(-((t - 0.12) ** 2) / 0.0022) * math.sin(2.0 * math.pi * 54.0 * t)
             dub = math.exp(-((t - 0.36) ** 2) / 0.0028) * math.sin(2.0 * math.pi * 44.0 * t) * 0.8
-            out.append((lub + dub) * 0.48)
+            out.append((lub + dub) * 0.44)
         return out
 
     if sfx_type == "tick":
@@ -111,7 +173,7 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
             t = i / float(sr)
             t1 = math.exp(-((t - 0.08) ** 2) / 0.00018) * math.sin(2.0 * math.pi * 1150.0 * t)
             t2 = math.exp(-((t - 0.58) ** 2) / 0.00018) * math.sin(2.0 * math.pi * 920.0 * t) * 0.75
-            out.append((t1 + t2) * 0.32)
+            out.append((t1 + t2) * 0.30)
         return out
 
     if sfx_type == "chime":
@@ -122,33 +184,38 @@ def _generate_sfx_samples(sfx_type: str, sr: int = 24000) -> list[float]:
             t = i / float(sr)
             env = math.exp(-t * 4.5) * min(1.0, t * 80.0)
             tone = 0.6 * math.sin(2.0 * math.pi * 523.25 * t) + 0.4 * math.sin(2.0 * math.pi * 783.99 * t)
-            out.append(tone * env * 0.28)
+            out.append(tone * env * 0.26)
         return out
 
     return []
 
 
-def build_sfx_track(scenes: list, total_duration: float, out_wav: str, sr: int = 24000) -> str:
-    """Build a full-length mono SFX track synced to scene transitions and action cues."""
+def build_sfx_track(scenes: list, total_duration: float, out_wav: str, tension_hit_path: str | None = None, sr: int = 24000) -> str:
+    """Build a full-length mono SFX track synced to scene transitions and twist hits."""
     total_samples = int(total_duration * sr) + sr
     buf = [0.0] * total_samples
     cache: dict[str, list[float]] = {}
 
     for idx, sc in enumerate(scenes):
         sfx_name = (sc.get("sfx") or ("whoosh" if idx > 0 else "none")).strip().lower()
-        if sfx_name in ("", "none"):
-            continue
-        if sfx_name not in cache:
-            cache[sfx_name] = _generate_sfx_samples(sfx_name, sr=sr)
-        samples = cache[sfx_name]
-        if not samples:
-            continue
-        offset_sec = float(sc.get("start", 0.0)) + (0.25 if sfx_name in ("impact", "heartbeat", "chime") else 0.0)
-        start_idx = max(0, int(offset_sec * sr))
-        for j, val in enumerate(samples):
-            pos = start_idx + j
-            if pos < total_samples:
-                buf[pos] += val
+        cues = []
+        if sfx_name not in ("", "none"):
+            cues.append(sfx_name)
+        if sc.get("is_twist") and sfx_name != "tension_hit":
+            cues.append("tension_hit")
+
+        for cue in cues:
+            if cue not in cache:
+                cache[cue] = _generate_sfx_samples(cue, sr=sr, tension_hit_path=tension_hit_path)
+            samples = cache[cue]
+            if not samples:
+                continue
+            offset_sec = float(sc.get("start", 0.0)) + (0.12 if cue in ("impact", "heartbeat", "chime") else 0.0)
+            start_idx = max(0, int(offset_sec * sr))
+            for j, val in enumerate(samples):
+                pos = start_idx + j
+                if pos < total_samples:
+                    buf[pos] += val
 
     os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
     with wave.open(out_wav, "wb") as wf:
@@ -157,7 +224,7 @@ def build_sfx_track(scenes: list, total_duration: float, out_wav: str, sr: int =
         wf.setframerate(sr)
         raw = bytearray()
         for v in buf:
-            clamped = int(max(-32767, min(32767, v * 32767.0)))
+            clamped = int(max(-32767, min(32767, math.tanh(v) * 32767.0)))
             raw.extend(struct.pack("<h", clamped))
         wf.writeframes(bytes(raw))
     return out_wav
@@ -166,11 +233,11 @@ def build_sfx_track(scenes: list, total_duration: float, out_wav: str, sr: int =
 def resolve_bgm(mood: str, work_dir: str) -> str | None:
     if not mood or mood == "none":
         return None
-    for ext in ("mp3", "wav", "m4a"):
+    for ext in ("wav", "mp3", "m4a"):
         local_custom = os.path.join("assets", "bgm", f"{mood}.{ext}")
         if os.path.exists(local_custom):
             return local_custom
-    dest = os.path.join(work_dir, f"bgm_{mood}.wav")
+    dest = os.path.join(work_dir, f"{mood}.wav" if mood == "dark_drone_bgm" else f"bgm_{mood}.wav")
     return _synthesize_ambient_bgm(mood, dest)
 
 
@@ -187,7 +254,11 @@ def main():
     os.makedirs("output", exist_ok=True)
 
     theme = job.get("theme", "warm_story")
-    voice = job.get("voice", DEFAULT_VOICE)
+    default_voice = job.get("voice", DEFAULT_VOICE)
+    default_model = job.get("model", "")
+    voicebox_endpoint = job.get("voicebox_endpoint")
+    require_voicebox = bool(job.get("require_voicebox", False))
+    pause_sec = float(job.get("pause_between_scenes", 0.0))
     fps = int(job.get("fps", 60))
     scenes_in = job.get("scenes", [])
     if not scenes_in:
@@ -195,11 +266,13 @@ def main():
 
     bg_prompts = (job.get("background_prompts") or [])[:2]
     bg_files = []
-    for idx, prompt in enumerate(bg_prompts):
-        if prompt and str(prompt).strip():
-            bg_file = os.path.abspath(os.path.join(work_dir, f"bg_{idx}.jpg"))
-            fetch_background_image(str(prompt), bg_file, theme=theme, seed=202 + idx)
-            bg_files.append(f"file://{bg_file}")
+    if bg_prompts:
+        from image_engine import fetch_background_image
+        for idx, prompt in enumerate(bg_prompts):
+            if prompt and str(prompt).strip():
+                bg_file = os.path.abspath(os.path.join(work_dir, f"bg_{idx}.jpg"))
+                fetch_background_image(str(prompt), bg_file, theme=theme, seed=202 + idx)
+                bg_files.append(f"file://{bg_file}")
 
     scene_wavs = []
     compiled_scenes = []
@@ -210,38 +283,71 @@ def main():
         if not narration:
             continue
         wav_path = os.path.join(work_dir, f"scene_{idx}.wav")
+        sc_voice = sc.get("voice", default_voice)
+        sc_model = sc.get("model", default_model)
+        sc_filter = sc.get("audio_filter", "none")
         style_inst = sc.get(
             "voice_style",
-            job.get("voice_style", "Speak naturally in Hindi with warm, expressive storytelling emotion."),
+            job.get("voice_style", "Speak naturally in Hindi with dramatic dark psychological storytelling emotion."),
         )
-        generate_voiceover(narration, wav_path, voice_name=voice, style_instruction=style_inst)
+        already_valid = False
+        if os.path.exists(wav_path) and os.path.getsize(wav_path) > 1000:
+            try:
+                if get_wav_duration(wav_path) > 0.3:
+                    already_valid = True
+            except Exception:
+                already_valid = False
+        if not already_valid:
+            generate_voiceover(
+                narration,
+                wav_path,
+                voice_name=sc_voice,
+                style_instruction=style_inst,
+                model_name=sc_model,
+                audio_filter=sc_filter,
+                voicebox_endpoint=voicebox_endpoint,
+                require_voicebox=require_voicebox,
+            )
+        else:
+            print(f"[build_video] Resuming with existing valid {wav_path}")
         dur = get_wav_duration(wav_path)
-        words = build_word_timings(narration, cursor, dur)
+        speech_start = cursor
+        speech_end = cursor + dur
+        words = build_word_timings(narration, speech_start, dur)
+        scene_end = speech_end + (pause_sec if idx < len(scenes_in) - 1 else 0.0)
         bg_idx = min(int(sc.get("bg_index", 0)), max(0, len(bg_files) - 1))
 
         compiled_scene = dict(sc)
         compiled_scene.update({
-            "scene_index": idx,
+            "scene_index": len(compiled_scenes),
             "label": sc.get("label", f"Scene {idx + 1}"),
             "kinetic_title": sc.get("kinetic_title", ""),
+            "character": sc.get("character", ""),
             "sfx": sc.get("sfx", "whoosh" if idx > 0 else "none"),
-            "start": round(cursor, 3),
-            "end": round(cursor + dur, 3),
+            "start": round(speech_start, 3),
+            "speech_end": round(speech_end, 3),
+            "end": round(scene_end, 3),
             "bg_index": bg_idx,
             "words": words,
         })
         compiled_scenes.append(compiled_scene)
         scene_wavs.append(wav_path)
-        cursor += dur
-        if (idx + 1) % 10 == 0:
+        cursor = scene_end
+        if (idx + 1) % 5 == 0 or idx + 1 == len(scenes_in):
             print(f"[build_video] Generated TTS for {idx + 1}/{len(scenes_in)} scenes ({cursor:.1f}s)")
 
-    total_duration = round(cursor + 0.4, 3)
+    total_duration = round(cursor + 0.5, 3)
+
+    pause_wav = None
+    if pause_sec > 0.01:
+        pause_wav = _write_silence_wav(os.path.join(work_dir, "pause_250ms.wav"), pause_sec, sr=24000)
 
     concat_list = os.path.join(work_dir, "wav_list.txt")
     with open(concat_list, "w", encoding="utf-8") as f:
-        for w in scene_wavs:
+        for i, w in enumerate(scene_wavs):
             f.write(f"file '{os.path.abspath(w)}'\n")
+            if pause_wav and i < len(scene_wavs) - 1:
+                f.write(f"file '{os.path.abspath(pause_wav)}'\n")
 
     voice_master = os.path.join(work_dir, "voice_master.wav")
     subprocess.run(
@@ -252,10 +358,13 @@ def main():
         check=True,
     )
 
+    tension_hit_wav = _synthesize_tension_hit_wav(os.path.join(work_dir, "tension_hit.wav"), sr=24000)
     sfx_wav = os.path.join(work_dir, "sfx_track.wav")
-    build_sfx_track(compiled_scenes, total_duration, sfx_wav, sr=24000)
+    build_sfx_track(compiled_scenes, total_duration, sfx_wav, tension_hit_path=tension_hit_wav, sr=24000)
 
-    bgm_path = resolve_bgm(job.get("bgm_mood", "warm_story"), work_dir)
+    bgm_mood = job.get("bgm_mood", "warm_story")
+    bgm_path = resolve_bgm(bgm_mood, work_dir)
+    bgm_vol = float(job.get("bgm_volume", 0.16 if bgm_mood == "dark_drone_bgm" else 0.17))
     final_audio = os.path.join(work_dir, "final_audio.m4a")
     if bgm_path:
         subprocess.run(
@@ -265,9 +374,9 @@ def main():
                 "-stream_loop", "-1", "-i", bgm_path,
                 "-i", sfx_wav,
                 "-filter_complex",
-                "[0:a]asplit=2[vo][sc];"
-                "[1:a]volume=0.17[bgm];"
-                "[bgm][sc]sidechaincompress=threshold=0.02:ratio=5:attack=40:release=350[ducked];"
+                "[0:a]volume=1.0,asplit=2[vo][sc];"
+                f"[1:a]volume={bgm_vol:.2f}[bgm];"
+                "[bgm][sc]sidechaincompress=threshold=0.03:ratio=3:attack=40:release=350[ducked];"
                 "[vo][ducked][2:a]amix=inputs=3:duration=first:dropout_transition=2:normalize=0,"
                 "loudnorm=I=-15:TP=-1.5:LRA=11[aout]",
                 "-map", "[aout]",
@@ -283,7 +392,7 @@ def main():
                 "-i", voice_master,
                 "-i", sfx_wav,
                 "-filter_complex",
-                "[0:a][1:a]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
+                "[0:a]volume=1.0[vo];[vo][1:a]amix=inputs=2:duration=first:dropout_transition=2:normalize=0,"
                 "loudnorm=I=-15:TP=-1.5:LRA=11[aout]",
                 "-map", "[aout]",
                 "-c:a", "aac", "-b:a", "192k",
@@ -329,6 +438,8 @@ def main():
         "-shortest",
         output_mp4,
     ]
+
+    from playwright.sync_api import sync_playwright
 
     with sync_playwright() as p:
         browser = p.chromium.launch(args=["--no-sandbox", "--disable-dev-shm-usage"])

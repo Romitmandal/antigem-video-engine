@@ -1,13 +1,17 @@
 import asyncio
+import json
 import os
 import random
 import re
 import subprocess
 import tempfile
 import time
+import urllib.error
+import urllib.request
 import wave
 
 DEFAULT_VOICE = "hi-IN-MadhurNeural"
+DEFAULT_VOICEBOX_ENDPOINT = "https://puyqu-34-125-241-92.run.pinggy-free.link/v1/audio/speech"
 
 VOICE_ALIASES = {
     "Puck": "hi-IN-MadhurNeural",
@@ -18,6 +22,28 @@ VOICE_ALIASES = {
     "madhur": "hi-IN-MadhurNeural",
     "swara": "hi-IN-SwaraNeural",
 }
+
+HYBRID_EDGE_PROFILES = {
+    "male_young": ("hi-IN-MadhurNeural", "+2%", "+4Hz"),
+    "male_old": ("hi-IN-MadhurNeural", "-6%", "-6Hz"),
+    "female_young": ("hi-IN-SwaraNeural", "+0%", "+2Hz"),
+    "narrator_deep": ("hi-IN-MadhurNeural", "-4%", "-4Hz"),
+    "villain_scary": ("hi-IN-MadhurNeural", "-3%", "-4Hz"),
+}
+
+VOICEBOX_PROFILE_SET = {
+    "narrator_deep",
+    "villain_scary",
+    "male_young",
+    "male_old",
+    "female_young",
+    "female_old",
+    "Storyteller_Hindi_VD",
+    "Narrator_Hindi",
+}
+
+_KOKORO_SERVER_FAILED = False
+_VOICEBOX_DOWN_COUNT = 0
 
 _HINDI_0_99 = [
     "शून्य", "एक", "दो", "तीन", "चार", "पाँच", "छह", "सात", "आठ", "नौ",
@@ -38,7 +64,6 @@ def _int_to_hindi(n: int) -> str:
         return "माइनस " + _int_to_hindi(-n)
     if n < 100:
         return _HINDI_0_99[n]
-    # Natural Indian year reading for 1900–2099 (e.g., 1959 -> उन्नीस सौ उनसठ)
     if 1900 <= n <= 1999:
         rem = n % 100
         return "उन्नीस सौ" + (f" {_HINDI_0_99[rem]}" if rem else "")
@@ -81,11 +106,16 @@ def normalize_hindi_for_tts(text: str) -> str:
     return cleaned
 
 
-def resolve_edge_voice(voice_name: str) -> str:
+def resolve_edge_voice(voice_name: str) -> tuple[str, str, str]:
     v = (voice_name or "").strip()
+    if v in HYBRID_EDGE_PROFILES:
+        return HYBRID_EDGE_PROFILES[v]
     if v.startswith("hi-IN-"):
-        return v
-    return VOICE_ALIASES.get(v, DEFAULT_VOICE)
+        pitch = "-2Hz" if "Madhur" in v else "+0Hz"
+        return v, "-2%", pitch
+    mapped = VOICE_ALIASES.get(v, DEFAULT_VOICE)
+    pitch = "-2Hz" if "Madhur" in mapped else "+0Hz"
+    return mapped, "-2%", pitch
 
 
 def _convert_to_pcm_wav(src_path: str, out_wav: str, tempo: float = 1.0) -> None:
@@ -97,6 +127,33 @@ def _convert_to_pcm_wav(src_path: str, out_wav: str, tempo: float = 1.0) -> None
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 
+def _apply_dark_echo_filter(src_wav: str, out_wav: str) -> None:
+    """Apply dark psychological manipulator pitch & echo effect onto a 24kHz mono WAV."""
+    os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        norm_wav = tmp.name
+    try:
+        subprocess.run(
+            ["ffmpeg", "-y", "-i", src_wav, "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", norm_wav],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-i", norm_wav,
+                "-af", "asetrate=24000*0.82,aresample=24000,aecho=0.8:0.88:60:0.4",
+                "-ar", "24000", "-ac", "1", "-c:a", "pcm_s16le", out_wav,
+            ],
+            check=True,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+    finally:
+        if os.path.exists(norm_wav):
+            os.remove(norm_wav)
+
+
 def _write_raw_pcm_wav(pcm_bytes: bytes, out_wav: str, sample_rate: int = 24000) -> None:
     os.makedirs(os.path.dirname(out_wav) or ".", exist_ok=True)
     with wave.open(out_wav, "wb") as wf:
@@ -106,28 +163,92 @@ def _write_raw_pcm_wav(pcm_bytes: bytes, out_wav: str, sample_rate: int = 24000)
         wf.writeframes(pcm_bytes)
 
 
+def _resolve_voicebox_url(voicebox_endpoint: str | None) -> str:
+    env_url = (os.environ.get("VOICEBOX_URL") or "").strip()
+    raw = env_url or (voicebox_endpoint or "").strip() or DEFAULT_VOICEBOX_ENDPOINT
+    if raw and not raw.endswith("/v1/audio/speech"):
+        raw = raw.rstrip("/") + "/v1/audio/speech"
+    return raw
+
+
+def _try_voicebox(text: str, out_wav: str, voice: str, model: str, endpoint: str) -> bool:
+    global _KOKORO_SERVER_FAILED, _VOICEBOX_DOWN_COUNT
+
+    if not endpoint or _VOICEBOX_DOWN_COUNT >= 3:
+        return False
+    if model == "kokoro" and _KOKORO_SERVER_FAILED:
+        return False
+
+    payload = json.dumps({
+        "model": model or "tts-1",
+        "input": text,
+        "voice": voice,
+        "response_format": "wav",
+    }).encode("utf-8")
+
+    for attempt in range(3):
+        with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+            tmp_wav = tmp.name
+        try:
+            req = urllib.request.Request(
+                endpoint,
+                data=payload,
+                headers={"Content-Type": "application/json"},
+                method="POST",
+            )
+            with urllib.request.urlopen(req, timeout=120) as resp:
+                data = resp.read()
+            if len(data) > 1000:
+                with open(tmp_wav, "wb") as f:
+                    f.write(data)
+                _convert_to_pcm_wav(tmp_wav, out_wav)
+                if os.path.exists(out_wav) and os.path.getsize(out_wav) > 1000:
+                    _VOICEBOX_DOWN_COUNT = 0
+                    time.sleep(1.0)
+                    return True
+        except urllib.error.HTTPError as exc:
+            err_body = exc.read().decode("utf-8", errors="replace")[:260]
+            print(f"[tts_engine] Voicebox HTTP {exc.code} ({voice}/{model}): {err_body}")
+            if model == "kokoro" and exc.code == 500 and "_is_offline_mode" in err_body:
+                _KOKORO_SERVER_FAILED = True
+                return False
+            if exc.code == 400:
+                return False
+            time.sleep(1.5 * (attempt + 1))
+        except Exception as exc:
+            print(f"[tts_engine] Voicebox request failed ({voice}/{model}, try {attempt + 1}): {str(exc)[:160]}")
+            if "NameResolutionError" in str(exc) or "nodename nor servname" in str(exc) or "Temporary failure in name resolution" in str(exc):
+                _VOICEBOX_DOWN_COUNT += 1
+                return False
+            time.sleep(1.5 * (attempt + 1))
+        finally:
+            if os.path.exists(tmp_wav):
+                os.remove(tmp_wav)
+
+    _VOICEBOX_DOWN_COUNT += 1
+    return False
+
+
 async def _edge_save(text: str, voice: str, mp3_path: str, rate: str = "-2%", pitch: str = "-2Hz") -> None:
     import edge_tts
     communicate = edge_tts.Communicate(text, voice, rate=rate, pitch=pitch)
     await communicate.save(mp3_path)
 
 
-def _try_edge_tts(text: str, out_wav: str, primary_voice: str) -> bool:
-    # Keep a single consistent voice across all scenes; only switch voice on final fallback attempt
+def _try_edge_tts(text: str, out_wav: str, primary_voice: str, rate: str = "-2%", pitch: str = "-2Hz") -> bool:
     alt_voice = "hi-IN-SwaraNeural" if primary_voice == "hi-IN-MadhurNeural" else "hi-IN-MadhurNeural"
     attempts = [
-        (primary_voice, 0.35),
-        (primary_voice, 1.20),
-        (primary_voice, 2.50),
-        (alt_voice, 1.50),
+        (primary_voice, rate, pitch, 0.25),
+        (primary_voice, rate, pitch, 1.10),
+        (primary_voice, rate, pitch, 2.20),
+        (alt_voice, "-2%", "+0Hz", 1.20),
     ]
-    for idx, (voice, base_delay) in enumerate(attempts):
+    for idx, (voice, r, p, base_delay) in enumerate(attempts):
         with tempfile.NamedTemporaryFile(suffix=".mp3", delete=False) as tmp:
             tmp_mp3 = tmp.name
         try:
-            time.sleep(base_delay + random.uniform(0.05, 0.25))
-            pitch = "-2Hz" if "Madhur" in voice else "+0Hz"
-            asyncio.run(_edge_save(text, voice, tmp_mp3, rate="-2%", pitch=pitch))
+            time.sleep(base_delay + random.uniform(0.05, 0.20))
+            asyncio.run(_edge_save(text, voice, tmp_mp3, rate=r, pitch=p))
             if os.path.exists(tmp_mp3) and os.path.getsize(tmp_mp3) > 500:
                 _convert_to_pcm_wav(tmp_mp3, out_wav)
                 if os.path.exists(out_wav) and os.path.getsize(out_wav) > 1000:
@@ -164,6 +285,10 @@ def generate_voiceover(
     out_wav: str,
     voice_name: str = DEFAULT_VOICE,
     style_instruction: str = "",
+    model_name: str = "",
+    audio_filter: str = "none",
+    voicebox_endpoint: str | None = None,
+    require_voicebox: bool = False,
 ) -> str:
     clean_text = (text or "").strip()
     if not clean_text:
@@ -171,13 +296,43 @@ def generate_voiceover(
         return out_wav
 
     spoken_text = normalize_hindi_for_tts(clean_text)
-    primary_voice = resolve_edge_voice(voice_name)
+    wants_dark_echo = (audio_filter or "").strip().lower() == "dark_echo" or voice_name == "villain_scary"
 
-    if _try_edge_tts(spoken_text, out_wav, primary_voice):
-        return out_wav
+    with tempfile.NamedTemporaryFile(suffix=".wav", delete=False) as tmp:
+        raw_wav = tmp.name
 
-    if _try_gtts(spoken_text, out_wav):
-        return out_wav
+    try:
+        ok = False
+        is_voicebox = voice_name in VOICEBOX_PROFILE_SET or bool(model_name)
+        if is_voicebox:
+            vb_model = (model_name or "tts-1").strip()
+            vb_url = _resolve_voicebox_url(voicebox_endpoint)
+            ok = _try_voicebox(spoken_text, raw_wav, voice_name, vb_model, vb_url)
+            if ok:
+                print(f"[tts_engine] Voicebox OK: voice={voice_name}, model={vb_model}")
+
+        if not ok:
+            if require_voicebox and is_voicebox:
+                raise RuntimeError(
+                    f"Voicebox TTS failed for voice={voice_name}, model={model_name} and edge-tts fallback is disabled (require_voicebox=True)."
+                )
+            edge_voice, rate, pitch = resolve_edge_voice(voice_name)
+            ok = _try_edge_tts(spoken_text, raw_wav, edge_voice, rate=rate, pitch=pitch)
+            if ok:
+                print(f"[tts_engine] Edge-TTS hybrid fallback OK: profile={voice_name} -> {edge_voice}")
+
+        if not ok:
+            ok = _try_gtts(spoken_text, raw_wav)
+
+        if ok:
+            if wants_dark_echo:
+                _apply_dark_echo_filter(raw_wav, out_wav)
+            else:
+                _convert_to_pcm_wav(raw_wav, out_wav)
+            return out_wav
+    finally:
+        if os.path.exists(raw_wav):
+            os.remove(raw_wav)
 
     words = max(1, len(clean_text.split()))
     est_samples = int(words * 0.42 * 24000)

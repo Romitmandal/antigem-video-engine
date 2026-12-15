@@ -9,7 +9,7 @@
     width: 720px;
     height: 1280px;
     overflow: hidden;
-    background: #05070c;
+    background: #04060c;
     font-family: 'Noto Sans Devanagari', 'Noto Sans', sans-serif;
     color: #ffffff;
     position: relative;
@@ -26,41 +26,96 @@
   #vignette {
     position: absolute;
     inset: 0;
-    background: radial-gradient(circle at 50% 42%, rgba(0,0,0,0) 38%, rgba(0,0,0,0.86) 100%);
+    background: radial-gradient(circle at 50% 44%, rgba(0,0,0,0) 34%, rgba(2,4,9,0.88) 100%);
     z-index: 4;
     pointer-events: none;
   }
 
-  #scene-badge {
+  #twist-flash {
     position: absolute;
-    top: 56px;
-    left: 50%;
-    transform: translateX(-50%);
-    background: rgba(8, 10, 16, 0.78);
-    border: 1.5px solid rgba(255, 209, 102, 0.38);
+    inset: 0;
+    border: 6px solid rgba(225, 29, 72, 0.0);
+    background: radial-gradient(circle at 50% 50%, rgba(225,29,72,0) 50%, rgba(225,29,72,0.32) 100%);
+    opacity: 0;
+    z-index: 5;
+    pointer-events: none;
+  }
+
+  #top-hud {
+    position: absolute;
+    top: 44px;
+    left: 36px;
+    right: 36px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    z-index: 10;
+    pointer-events: none;
+  }
+
+  #chapter-pill {
+    background: rgba(8, 11, 20, 0.72);
+    border: 1px solid rgba(148, 163, 184, 0.28);
+    padding: 4px 16px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 700;
+    color: #cbd5e1;
+    letter-spacing: 0.4px;
+  }
+
+  #scene-badge {
+    background: rgba(7, 9, 16, 0.84);
+    border: 1.5px solid rgba(225, 29, 72, 0.55);
     padding: 8px 24px;
     border-radius: 999px;
     font-size: 24px;
     font-weight: 800;
     color: #ffd166;
-    letter-spacing: 0.4px;
-    z-index: 10;
+    letter-spacing: 0.3px;
     white-space: nowrap;
-    box-shadow: 0 8px 24px rgba(0,0,0,0.62);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.7);
+  }
+
+  #speaker-row {
+    position: absolute;
+    bottom: 222px;
+    left: 48px;
+    z-index: 13;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  #speaker-badge {
+    background: rgba(10, 14, 24, 0.88);
+    border: 1.5px solid #38bdf8;
+    border-radius: 12px;
+    padding: 5px 16px;
+    font-size: 20px;
+    font-weight: 800;
+    color: #38bdf8;
+    letter-spacing: 0.3px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.75);
   }
 
   #subtitle-pill {
     position: absolute;
-    bottom: 86px;
-    left: 48px;
-    right: 48px;
-    background: rgba(10, 9, 9, 0.78);
-    border: 1.5px solid rgba(255, 209, 102, 0.24);
+    bottom: 72px;
+    left: 42px;
+    right: 42px;
+    min-height: 134px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: rgba(6, 8, 14, 0.84);
+    border: 1.5px solid rgba(255, 255, 255, 0.16);
     border-radius: 22px;
-    padding: 18px 24px;
+    padding: 18px 22px;
     text-align: center;
     z-index: 12;
-    box-shadow: 0 14px 36px rgba(0, 0, 0, 0.82);
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.85);
   }
 
   #caption-words {
@@ -68,32 +123,32 @@
     flex-wrap: wrap;
     justify-content: center;
     align-items: center;
-    gap: 8px 13px;
-    line-height: 1.36;
+    gap: 7px 12px;
+    line-height: 1.38;
   }
 
   .word-chip {
-    font-size: 38px;
+    font-size: 36px;
     font-weight: 800;
-    color: rgba(255, 255, 255, 0.68);
+    color: rgba(226, 232, 240, 0.56);
     display: inline-block;
   }
 
   .word-chip.spoken {
-    color: #ffffff;
+    color: #f8fafc;
   }
 
   .word-chip.active {
     color: #ffd166;
-    text-shadow: 0 0 18px rgba(255, 209, 102, 0.78);
-    transform: scale(1.06);
+    text-shadow: 0 0 18px rgba(255, 209, 102, 0.82);
+    transform: scale(1.07);
   }
 
   #progress-bar {
     position: absolute;
-    bottom: 28px;
-    left: 48px;
-    right: 48px;
+    bottom: 24px;
+    left: 42px;
+    right: 42px;
     height: 5px;
     background: rgba(255, 255, 255, 0.14);
     border-radius: 999px;
@@ -111,1281 +166,114 @@
 <body>
   <svg id="stage-svg" viewBox="0 0 720 1280" xmlns="http://www.w3.org/2000/svg">
     <defs>
-      <!-- Atmospheric Chapter Sky & Interior Gradients -->
-      <linearGradient id="bgCampusDusk" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#070b14"/>
-        <stop offset="40%" stop-color="#141e33"/>
-        <stop offset="76%" stop-color="#2c3e58"/>
-        <stop offset="100%" stop-color="#090d16"/>
-      </linearGradient>
-      <linearGradient id="bgClassroomCold" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#090c12"/>
-        <stop offset="50%" stop-color="#171f2b"/>
-        <stop offset="100%" stop-color="#07090e"/>
-      </linearGradient>
-      <linearGradient id="bgDiscipline" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0b1118"/>
-        <stop offset="48%" stop-color="#1e293b"/>
-        <stop offset="100%" stop-color="#0a0f16"/>
-      </linearGradient>
-      <linearGradient id="bgWaveBlue" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#050b1a"/>
-        <stop offset="45%" stop-color="#0e2148"/>
-        <stop offset="82%" stop-color="#18366e"/>
-        <stop offset="100%" stop-color="#060c1b"/>
-      </linearGradient>
-      <linearGradient id="bgHallway" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#080e1a"/>
-        <stop offset="50%" stop-color="#172438"/>
-        <stop offset="100%" stop-color="#090f1a"/>
-      </linearGradient>
-      <linearGradient id="bgParanoia" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#0c070b"/>
-        <stop offset="46%" stop-color="#25101a"/>
-        <stop offset="82%" stop-color="#3a121f"/>
-        <stop offset="100%" stop-color="#090508"/>
-      </linearGradient>
-      <linearGradient id="bgCultFever" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#09050a"/>
-        <stop offset="45%" stop-color="#2a0a16"/>
-        <stop offset="80%" stop-color="#480a1d"/>
-        <stop offset="100%" stop-color="#080407"/>
-      </linearGradient>
+      <!-- Atmospheric Dark Anime Sky & Interior Gradients -->
       <linearGradient id="bgMidnight" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#03050c"/>
-        <stop offset="52%" stop-color="#0c1528"/>
-        <stop offset="100%" stop-color="#040710"/>
+        <stop offset="0%" stop-color="#03050b"/>
+        <stop offset="50%" stop-color="#0d172a"/>
+        <stop offset="100%" stop-color="#05070e"/>
       </linearGradient>
-      <linearGradient id="bgAuditorium" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#040508"/>
-        <stop offset="48%" stop-color="#101521"/>
-        <stop offset="100%" stop-color="#05060a"/>
+      <linearGradient id="bgCrimsonDark" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#080307"/>
+        <stop offset="48%" stop-color="#210913"/>
+        <stop offset="85%" stop-color="#350b18"/>
+        <stop offset="100%" stop-color="#060306"/>
       </linearGradient>
-      <linearGradient id="bgSilence" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#08090c"/>
-        <stop offset="55%" stop-color="#181b22"/>
-        <stop offset="100%" stop-color="#07080a"/>
+      <linearGradient id="bgStormBlue" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#040914"/>
+        <stop offset="45%" stop-color="#11223d"/>
+        <stop offset="100%" stop-color="#050811"/>
       </linearGradient>
-      <linearGradient id="bgDigital" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#040713"/>
-        <stop offset="50%" stop-color="#131936"/>
-        <stop offset="100%" stop-color="#04060f"/>
+      <linearGradient id="bgLibraryWarm" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#060811"/>
+        <stop offset="50%" stop-color="#141a29"/>
+        <stop offset="100%" stop-color="#08070a"/>
       </linearGradient>
-      <linearGradient id="bgAwakening" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#090c14"/>
-        <stop offset="45%" stop-color="#1c2233"/>
-        <stop offset="82%" stop-color="#36281c"/>
-        <stop offset="100%" stop-color="#090a0e"/>
+      <linearGradient id="bgVioletNeon" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#060512"/>
+        <stop offset="48%" stop-color="#1a1236"/>
+        <stop offset="100%" stop-color="#05040d"/>
+      </linearGradient>
+      <linearGradient id="bgVoid" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#020306"/>
+        <stop offset="50%" stop-color="#0a0c14"/>
+        <stop offset="100%" stop-color="#020204"/>
       </linearGradient>
 
-      <!-- Surface & Prop Gradients -->
-      <linearGradient id="chalkboardGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#132c22"/>
-        <stop offset="55%" stop-color="#0d2119"/>
-        <stop offset="100%" stop-color="#081510"/>
+      <!-- Radial Lighting & Rim Orbs -->
+      <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.85"/>
+        <stop offset="42%" stop-color="#0284c7" stop-opacity="0.34"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orbCrimson" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fda4af" stop-opacity="0.88"/>
+        <stop offset="40%" stop-color="#e11d48" stop-opacity="0.42"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orbAmber" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fef3c7" stop-opacity="0.90"/>
+        <stop offset="42%" stop-color="#f59e0b" stop-opacity="0.36"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+      <radialGradient id="orbViolet" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#e9d5ff" stop-opacity="0.82"/>
+        <stop offset="42%" stop-color="#7c3aed" stop-opacity="0.36"/>
+        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
+      </radialGradient>
+
+      <!-- Anime Skin & Eye Gradients -->
+      <linearGradient id="skinCool" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#e2d5cc"/>
+        <stop offset="65%" stop-color="#b8a398"/>
+        <stop offset="100%" stop-color="#6b5853"/>
       </linearGradient>
-      <linearGradient id="woodDeskGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#6e4228"/>
-        <stop offset="55%" stop-color="#452717"/>
-        <stop offset="100%" stop-color="#1e1009"/>
+      <linearGradient id="skinShadow" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#2a242c"/>
+        <stop offset="60%" stop-color="#b59f95"/>
+        <stop offset="100%" stop-color="#d8c7bd"/>
       </linearGradient>
-      <linearGradient id="steelDoorGrad" x1="0" y1="0" x2="1" y2="0">
-        <stop offset="0%" stop-color="#1e293b"/>
-        <stop offset="50%" stop-color="#334155"/>
-        <stop offset="100%" stop-color="#0f172a"/>
+      <linearGradient id="irisCrimson" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#7f1d1d"/>
+        <stop offset="55%" stop-color="#e11d48"/>
+        <stop offset="100%" stop-color="#fda4af"/>
       </linearGradient>
-      <linearGradient id="cardBlueGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#1d4ed8"/>
-        <stop offset="55%" stop-color="#1e3a8a"/>
-        <stop offset="100%" stop-color="#0f172a"/>
+      <linearGradient id="irisCyan" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#0c4a6e"/>
+        <stop offset="55%" stop-color="#0ea5e9"/>
+        <stop offset="100%" stop-color="#bae6fd"/>
       </linearGradient>
-      <linearGradient id="paperNoteGrad" x1="0" y1="0" x2="1" y2="1">
-        <stop offset="0%" stop-color="#fef3c7"/>
-        <stop offset="100%" stop-color="#d9b97e"/>
+      <linearGradient id="irisAmber" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#78350f"/>
+        <stop offset="55%" stop-color="#d97706"/>
+        <stop offset="100%" stop-color="#fde68a"/>
       </linearGradient>
-      <linearGradient id="lightShaftGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fde68a" stop-opacity="0.28"/>
-        <stop offset="100%" stop-color="#fde68a" stop-opacity="0"/>
-      </linearGradient>
-      <linearGradient id="beamColdGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.30"/>
+      <linearGradient id="lightShaft" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#bae6fd" stop-opacity="0.24"/>
         <stop offset="100%" stop-color="#bae6fd" stop-opacity="0"/>
       </linearGradient>
-      <linearGradient id="beamRedGrad" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#fb7185" stop-opacity="0.30"/>
-        <stop offset="100%" stop-color="#fb7185" stop-opacity="0"/>
-      </linearGradient>
 
-      <!-- Radial Lighting Orbs (Fast 60fps Atmospheric Lighting) -->
-      <radialGradient id="glowGold" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fff8d6" stop-opacity="0.92"/>
-        <stop offset="40%" stop-color="#ffd166" stop-opacity="0.46"/>
-        <stop offset="78%" stop-color="#f59e0b" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowWave" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#e0f2fe" stop-opacity="0.88"/>
-        <stop offset="42%" stop-color="#38bdf8" stop-opacity="0.40"/>
-        <stop offset="78%" stop-color="#0284c7" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowCrimson" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#fecdd3" stop-opacity="0.86"/>
-        <stop offset="42%" stop-color="#e11d48" stop-opacity="0.44"/>
-        <stop offset="78%" stop-color="#881337" stop-opacity="0.12"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-      <radialGradient id="glowColdTV" cx="50%" cy="50%" r="50%">
-        <stop offset="0%" stop-color="#ffffff" stop-opacity="0.90"/>
-        <stop offset="42%" stop-color="#93c5fd" stop-opacity="0.38"/>
-        <stop offset="80%" stop-color="#1e40af" stop-opacity="0.10"/>
-        <stop offset="100%" stop-color="#000000" stop-opacity="0"/>
-      </radialGradient>
-
-      <!-- Clip Paths -->
       <clipPath id="leftHalf"><rect x="0" y="0" width="356" height="1280"/></clipPath>
       <clipPath id="rightHalf"><rect x="364" y="0" width="356" height="1280"/></clipPath>
-      <clipPath id="screenClip"><rect x="112" y="250" width="496" height="310" rx="14"/></clipPath>
-      <clipPath id="mirrorClip"><rect x="170" y="240" width="380" height="520" rx="18"/></clipPath>
+      <clipPath id="tvClip"><rect x="108" y="260" width="504" height="330" rx="14"/></clipPath>
     </defs>
 
-    <!-- Base Backdrop -->
-    <rect width="720" height="1280" fill="#05070c"/>
-
-    <!-- All 46 Bespoke Micro-Scenes -->
-    <g id="scenes-root">
-
-      <!-- SCENE 0 (Hook - Wide Establishing): Cubberley High School, Palo Alto, April 1967 -->
-      <g id="scene-0" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCampusDusk)"/>
-          <circle cx="520" cy="270" r="240" fill="url(#glowGold)" opacity="0.42"/>
-          <g id="s0-cloud" opacity="0.22" fill="#94a3b8">
-            <ellipse cx="220" cy="260" rx="140" ry="26"/>
-            <ellipse cx="470" cy="220" rx="110" ry="20"/>
-          </g>
-          <!-- High School Building Silhouette -->
-          <rect x="65" y="545" width="590" height="270" fill="#101828"/>
-          <rect x="260" y="455" width="200" height="360" fill="#141e33"/>
-          <polygon points="245,455 360,395 475,455" fill="#1e293b"/>
-          <!-- Lit Classroom Windows -->
-          <g fill="#fbbf24" opacity="0.72">
-            <rect x="105" y="590" width="38" height="48" rx="3"/><rect x="170" y="590" width="38" height="48" rx="3"/>
-            <rect x="512" y="590" width="38" height="48" rx="3"/><rect x="576" y="590" width="38" height="48" rx="3"/>
-          </g>
-          <rect x="295" y="520" width="130" height="72" rx="4" fill="#fde68a" opacity="0.82"/>
-          <circle cx="360" cy="555" r="140" fill="url(#glowGold)" opacity="0.35"/>
-          <!-- Flagpole & Animated Pennant -->
-          <line x1="190" y1="360" x2="190" y2="545" stroke="#64748b" stroke-width="5"/>
-          <polygon id="s0-flag" points="192,366 258,382 192,398" fill="#e11d48"/>
-          <!-- Ground & Campus Steps -->
-          <rect x="-60" y="810" width="840" height="530" fill="#070a11"/>
-          <polygon points="275,810 445,810 495,910 225,910" fill="#182235"/>
-          <text x="360" y="255" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166" opacity="0.9">APRIL 1967</text>
-          <text x="360" y="295" text-anchor="middle" font-size="22" font-weight="700" fill="#cbd5e1" opacity="0.75">Cubberley High School, California</text>
-        </g>
-      </g>
-
-      <!-- SCENE 1 (Hook - Close-Up Prop): Open History Book & Pulsing Chalk Question -->
-      <g id="scene-1" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <!-- Chalkboard Backdrop -->
-          <rect x="65" y="185" width="590" height="360" rx="8" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="12"/>
-          <circle id="s1-qglow" cx="360" cy="360" r="165" fill="url(#glowGold)" opacity="0.52"/>
-          <text id="s1-qmark" x="360" y="425" text-anchor="middle" font-size="185" font-weight="900" fill="#ffd166" opacity="0.92">?</text>
-          <!-- Wooden Desk & Open WWII History Textbook -->
-          <polygon points="-40,760 760,760 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
-          <g transform="translate(150,590)">
-            <path d="M20,175 L210,145 L210,20 L20,48 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="3"/>
-            <path d="M210,145 L400,175 L400,48 L210,20 Z" fill="#f8fafc" stroke="#94a3b8" stroke-width="3"/>
-            <line x1="48" y1="74" x2="175" y2="56" stroke="#64748b" stroke-width="5"/>
-            <line x1="48" y1="98" x2="180" y2="79" stroke="#64748b" stroke-width="5"/>
-            <line x1="48" y1="122" x2="165" y2="105" stroke="#64748b" stroke-width="5"/>
-            <rect x="242" y="54" width="122" height="82" rx="4" fill="#1e293b"/>
-            <circle cx="303" cy="84" r="16" fill="#94a3b8"/>
-            <path d="M276,128 Q303,102 330,128 Z" fill="#94a3b8"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 2 (Hook - OTS / Silhouette): Ron Jones Standing by Window Light Shafts -->
-      <g id="scene-2" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <!-- Tall 1967 Classroom Windows on Left -->
-          <rect x="45" y="190" width="210" height="440" fill="#1e293b" stroke="#0f172a" stroke-width="10"/>
-          <rect x="65" y="210" width="75" height="190" fill="#bae6fd" opacity="0.34"/>
-          <rect x="160" y="210" width="75" height="190" fill="#bae6fd" opacity="0.34"/>
-          <rect x="65" y="420" width="75" height="190" fill="#bae6fd" opacity="0.24"/>
-          <rect x="160" y="420" width="75" height="190" fill="#bae6fd" opacity="0.24"/>
-          <polygon id="s2-shaft" points="65,210 235,210 660,860 320,860" fill="url(#lightShaftGrad)"/>
-          <!-- Desk Lamp on Right -->
-          <circle id="s2-lamp" cx="565" cy="560" r="175" fill="url(#glowGold)" opacity="0.65"/>
-          <rect x="450" y="690" width="230" height="280" fill="url(#woodDeskGrad)"/>
-          <path d="M540,690 L540,580 L585,545" stroke="#475569" stroke-width="8" fill="none"/>
-          <polygon points="555,540 605,540 618,572 542,572" fill="#94a3b8"/>
-          <!-- Ron Jones Grounded Silhouette -->
-          <g class="breath" transform="translate(275,455)">
-            <ellipse cx="58" cy="410" rx="75" ry="14" fill="rgba(0,0,0,0.65)"/>
-            <path d="M22,135 Q58,120 96,135 L108,395 L12,395 Z" fill="#0d111a"/>
-            <circle cx="58" cy="82" r="32" fill="#0d111a"/>
-            <path d="M26,76 Q58,52 90,76" stroke="#ffd166" stroke-width="2.5" fill="none" opacity="0.55"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 3 (Hook - Split-Screen Reveal): 5-Day Countdown Clock vs Mind Labyrinth -->
-      <g id="scene-3" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="url(#bgDiscipline)"/>
-            <circle cx="180" cy="430" r="190" fill="url(#glowGold)" opacity="0.32"/>
-            <circle cx="180" cy="430" r="115" fill="#0f172a" stroke="#ffd166" stroke-width="6"/>
-            <text x="180" y="405" text-anchor="middle" font-size="68" font-weight="900" fill="#ffd166">5</text>
-            <text x="180" y="458" text-anchor="middle" font-size="30" font-weight="800" fill="#e2e8f0">दिन</text>
-            <!-- Swinging Pendulum -->
-            <g id="s3-pendulum" transform="translate(180,545)">
-              <line x1="0" y1="0" x2="0" y2="210" stroke="#cbd5e1" stroke-width="6"/>
-              <circle cx="0" cy="220" r="28" fill="#ffd166" stroke="#78350f" stroke-width="4"/>
-            </g>
-          </g>
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="url(#bgCultFever)"/>
-            <circle cx="540" cy="520" r="210" fill="url(#glowCrimson)" opacity="0.45"/>
-            <path d="M470,680 L470,580 C445,540 445,440 495,400 C540,365 615,385 628,455 C640,515 610,565 585,595 L585,680 Z" fill="#18080e" stroke="#fb7185" stroke-width="3"/>
-            <g id="s3-mind" transform="translate(540,485)">
-              <circle cx="0" cy="0" r="56" fill="none" stroke="#e11d48" stroke-width="4" stroke-dasharray="22 12"/>
-              <circle cx="0" cy="0" r="34" fill="none" stroke="#ffd166" stroke-width="3" stroke-dasharray="14 8"/>
-              <circle cx="0" cy="0" r="12" fill="#fb7185"/>
-            </g>
-          </g>
-          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
-        </g>
-      </g>
-
-      <!-- SCENE 4 (Day 1 - Wide Establishing): Cleared Classroom & Discipline Banner -->
-      <g id="scene-4" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
-          <circle cx="360" cy="310" r="290" fill="url(#glowWave)" opacity="0.32"/>
-          <!-- Blackboard -->
-          <rect x="90" y="200" width="540" height="270" rx="8" fill="url(#chalkboardGrad)" stroke="#475569" stroke-width="8"/>
-          <g id="s4-banner" transform="translate(360,335)">
-            <rect x="-210" y="-44" width="420" height="88" rx="14" fill="rgba(15,23,42,0.88)" stroke="#38bdf8" stroke-width="3"/>
-            <text x="0" y="14" text-anchor="middle" font-size="38" font-weight="900" fill="#bae6fd">अनुशासन से शक्ति</text>
-          </g>
-          <!-- Floor & Ordered Desks -->
-          <polygon points="-40,740 760,740 820,1320 -100,1320" fill="#0d131d"/>
-          <g fill="#1e293b" stroke="#334155" stroke-width="2">
-            <rect x="95" y="750" width="115" height="65" rx="6"/><rect x="302" y="750" width="115" height="65" rx="6"/><rect x="510" y="750" width="115" height="65" rx="6"/>
-            <rect x="70" y="855" width="130" height="72" rx="6"/><rect x="295" y="855" width="130" height="72" rx="6"/><rect x="520" y="855" width="130" height="72" rx="6"/>
-          </g>
-          <!-- Ron Jones Commanding at Podium -->
-          <g class="breath" transform="translate(310,490)">
-            <rect x="18" y="130" width="64" height="135" fill="#1e293b"/>
-            <path d="M22,60 L78,60 L82,135 L18,135 Z" fill="#0f172a"/>
-            <circle cx="50" cy="34" r="22" fill="#0f172a"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 5 (Day 1 - Close-Up Prop): Rigid Upright Spine & Flat Feet Posture -->
-      <g id="scene-5" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
-          <circle cx="360" cy="520" r="300" fill="url(#glowWave)" opacity="0.26"/>
-          <!-- Chair & Desk Side Profile -->
-          <rect x="210" y="620" width="145" height="22" rx="4" fill="#334155"/>
-          <rect x="210" y="430" width="22" height="200" rx="4" fill="#334155"/>
-          <line x1="220" y1="642" x2="220" y2="835" stroke="#475569" stroke-width="12"/>
-          <line x1="342" y1="642" x2="342" y2="835" stroke="#475569" stroke-width="12"/>
-          <rect x="405" y="545" width="155" height="20" rx="4" fill="#475569"/>
-          <line x1="530" y1="565" x2="530" y2="835" stroke="#334155" stroke-width="12"/>
-          <!-- Upright Seated Student Silhouette -->
-          <g class="breath" transform="translate(235,280)">
-            <circle cx="62" cy="46" r="34" fill="#0f172a" stroke="#64748b" stroke-width="2"/>
-            <path d="M32,95 L92,95 L98,340 L26,340 Z" fill="#0f172a"/>
-            <path d="M96,305 L195,305 L205,540 L170,540 L165,345 L42,345 Z" fill="#182235"/>
-          </g>
-          <!-- Animated Vertical Spine Alignment Line -->
-          <line id="s5-spine" x1="297" y1="265" x2="297" y2="625" stroke="#38bdf8" stroke-width="5" stroke-dasharray="360" stroke-dashoffset="360"/>
-          <!-- Floor Alignment Markers -->
-          <g id="s5-floor">
-            <line x1="120" y1="838" x2="600" y2="838" stroke="#ffd166" stroke-width="4" opacity="0.85"/>
-            <rect x="390" y="815" width="66" height="22" rx="6" fill="#38bdf8" opacity="0.8"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 6 (Day 1 - OTS / Silhouette): 3-Second Seating Drill Stopwatch -->
-      <g id="scene-6" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <circle cx="360" cy="400" r="250" fill="url(#glowGold)" opacity="0.34"/>
-          <!-- Stopwatch Dial -->
-          <circle cx="360" cy="400" r="175" fill="#0b111c" stroke="#475569" stroke-width="14"/>
-          <circle cx="360" cy="400" r="145" fill="none" stroke="rgba(255,255,255,0.14)" stroke-width="8"/>
-          <circle id="s6-arc" cx="360" cy="400" r="145" fill="none" stroke="#ffd166" stroke-width="10" stroke-dasharray="911" stroke-dashoffset="911" transform="rotate(-90 360 400)"/>
-          <g id="s6-hand" transform="translate(360,400)">
-            <line x1="0" y1="15" x2="0" y2="-122" stroke="#e11d48" stroke-width="6" stroke-linecap="round"/>
-            <circle cx="0" cy="0" r="12" fill="#ffd166"/>
-          </g>
-          <text x="360" y="485" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166">3 SEC</text>
-          <!-- Row of Student Head/Shoulder Silhouettes Below -->
-          <g class="breath" fill="#070a11">
-            <rect x="85" y="710" width="120" height="220" rx="18"/><circle cx="145" cy="665" r="36"/>
-            <rect x="300" y="710" width="120" height="220" rx="18"/><circle cx="360" cy="665" r="36"/>
-            <rect x="515" y="710" width="120" height="220" rx="18"/><circle cx="575" cy="665" r="36"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 7 (Day 1 - Wide Establishing): Synchronized Machine Classroom -->
-      <g id="scene-7" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgDiscipline)"/>
-          <polygon points="360,120 80,860 640,860" fill="url(#beamColdGrad)" opacity="0.55"/>
-          <!-- Precision Laser Grid & Synchronized Seated Students -->
-          <g id="s7-rows">
-            <g stroke="#38bdf8" stroke-width="1.8" opacity="0.45">
-              <line x1="120" y1="320" x2="600" y2="320"/><line x1="100" y1="500" x2="620" y2="500"/><line x1="80" y1="680" x2="640" y2="680"/>
-              <line x1="200" y1="240" x2="155" y2="820"/><line x1="360" y1="240" x2="360" y2="820"/><line x1="520" y1="240" x2="565" y2="820"/>
-            </g>
-            <g fill="#0b111a" stroke="#38bdf8" stroke-width="1.5">
-              <circle cx="200" cy="300" r="22"/><rect x="174" y="326" width="52" height="70" rx="8"/>
-              <circle cx="360" cy="300" r="22"/><rect x="334" y="326" width="52" height="70" rx="8"/>
-              <circle cx="520" cy="300" r="22"/><rect x="494" y="326" width="52" height="70" rx="8"/>
-              <circle cx="180" cy="475" r="26"/><rect x="148" y="505" width="64" height="84" rx="8"/>
-              <circle cx="360" cy="475" r="26"/><rect x="328" y="505" width="64" height="84" rx="8"/>
-              <circle cx="540" cy="475" r="26"/><rect x="508" y="505" width="64" height="84" rx="8"/>
-              <circle cx="160" cy="655" r="30"/><rect x="122" y="690" width="76" height="100" rx="10"/>
-              <circle cx="360" cy="655" r="30"/><rect x="322" y="690" width="76" height="100" rx="10"/>
-              <circle cx="560" cy="655" r="30"/><rect x="522" y="690" width="76" height="100" rx="10"/>
-            </g>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 8 (Day 1 - Close-Up Prop): "Mr. Jones" Three-Word Speech Rule -->
-      <g id="scene-8" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <circle cx="360" cy="480" r="280" fill="url(#glowWave)" opacity="0.35"/>
-          <rect x="95" y="250" width="530" height="170" rx="20" fill="#0d1726" stroke="#38bdf8" stroke-width="3"/>
-          <text x="360" y="322" text-anchor="middle" font-size="38" font-weight="900" fill="#ffd166">"MR. JONES..."</text>
-          <text x="360" y="378" text-anchor="middle" font-size="30" font-weight="800" fill="#bae6fd">सिर्फ़ 3 शब्द</text>
-          <!-- Animated Acoustic Meter Bars -->
-          <g transform="translate(215,520)" fill="#38bdf8">
-            <rect id="s8-bar1" x="0" y="40" width="36" height="120" rx="8"/>
-            <rect id="s8-bar2" x="64" y="10" width="36" height="150" rx="8" fill="#ffd166"/>
-            <rect id="s8-bar3" x="128" y="0" width="36" height="160" rx="8"/>
-            <rect id="s8-bar4" x="192" y="20" width="36" height="140" rx="8" fill="#ffd166"/>
-            <rect id="s8-bar5" x="256" y="45" width="36" height="115" rx="8"/>
-          </g>
-          <!-- Three Discrete Word Blocks -->
-          <g transform="translate(115,740)">
-            <rect x="0" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
-            <rect x="172" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
-            <rect x="344" y="0" width="145" height="62" rx="12" fill="#1e293b" stroke="#ffd166" stroke-width="2"/>
-            <text x="72" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">1</text>
-            <text x="244" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">2</text>
-            <text x="416" y="41" text-anchor="middle" font-size="26" font-weight="800" fill="#f8fafc">3</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 9 (Day 1 - OTS / Silhouette): Hesitant Student Conforming Under Peer Gaze -->
-      <g id="scene-9" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <circle id="s9-spot" cx="360" cy="490" r="240" fill="url(#glowGold)" opacity="0.45"/>
-          <!-- Dark Conforming Foreground Silhouettes Left & Right -->
-          <g fill="#06080d">
-            <circle cx="115" cy="495" r="46"/><rect x="45" y="555" width="140" height="390" rx="22"/>
-            <circle cx="605" cy="495" r="46"/><rect x="535" y="555" width="140" height="390" rx="22"/>
-          </g>
-          <!-- Hesitant Student Center Grounded -->
-          <g class="breath" transform="translate(290,410)">
-            <circle cx="70" cy="70" r="38" fill="#1e293b" stroke="#94a3b8" stroke-width="2"/>
-            <path d="M18,124 Q70,112 122,124 L132,390 L8,390 Z" fill="#1e293b"/>
-            <path d="M36,62 Q70,38 104,62" stroke="#ffd166" stroke-width="2" fill="none" opacity="0.45"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 10 (Day 1 - Split-Screen Reveal): Expected Revolt vs Craving Stricter Rules -->
-      <g id="scene-10" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="#12141c"/>
-            <text x="180" y="255" text-anchor="middle" font-size="28" font-weight="800" fill="#94a3b8">उम्मीद: विरोध</text>
-            <!-- Crossed-out Protest Fist -->
-            <rect x="145" y="470" width="70" height="170" rx="14" fill="#334155"/>
-            <rect x="130" y="405" width="100" height="80" rx="16" fill="#475569"/>
-            <line x1="90" y1="360" x2="270" y2="670" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
-            <line x1="270" y1="360" x2="90" y2="670" stroke="#e11d48" stroke-width="12" stroke-linecap="round"/>
-          </g>
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
-            <circle cx="540" cy="520" r="210" fill="url(#glowWave)" opacity="0.45"/>
-            <text x="540" y="255" text-anchor="middle" font-size="28" font-weight="800" fill="#bae6fd">हक़ीक़त: और नियम</text>
-            <!-- Gauge Meter -->
-            <path d="M425,585 A115,115 0 0,1 655,585" fill="none" stroke="#1e293b" stroke-width="26" stroke-linecap="round"/>
-            <path d="M425,585 A115,115 0 0,1 655,585" fill="none" stroke="#38bdf8" stroke-width="16" stroke-linecap="round"/>
-            <g id="s10-needle" transform="translate(540,585)">
-              <polygon points="-7,0 0,-106 7,0" fill="#ffd166"/>
-              <circle cx="0" cy="0" r="14" fill="#ffd166"/>
-            </g>
-          </g>
-          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
-        </g>
-      </g>
-
-      <!-- SCENE 11 (Day 2 - Wide Establishing): Tuesday Morning Eerie Silence -->
-      <g id="scene-11" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
-          <circle cx="360" cy="240" r="240" fill="url(#glowWave)" opacity="0.3"/>
-          <!-- School Wall Bell -->
-          <circle cx="360" cy="220" r="56" fill="#334155" stroke="#94a3b8" stroke-width="4"/>
-          <g id="s11-bell" transform="translate(360,220)">
-            <line x1="0" y1="0" x2="0" y2="85" stroke="#cbd5e1" stroke-width="5"/>
-            <circle cx="0" cy="85" r="10" fill="#ffd166"/>
-          </g>
-          <!-- Empty Podium Left & Rigidly Seated Class -->
-          <rect x="85" y="470" width="110" height="210" fill="#0f172a" stroke="#1e293b" stroke-width="3"/>
-          <g class="breath" fill="#080e1d" stroke="#38bdf8" stroke-width="1.5">
-            <circle cx="290" cy="510" r="26"/><rect x="256" y="542" width="68" height="140" rx="10"/>
-            <circle cx="415" cy="510" r="26"/><rect x="381" y="542" width="68" height="140" rx="10"/>
-            <circle cx="540" cy="510" r="26"/><rect x="506" y="542" width="68" height="140" rx="10"/>
-            <circle cx="355" cy="650" r="30"/><rect x="315" y="688" width="80" height="160" rx="12"/>
-            <circle cx="490" cy="650" r="30"/><rect x="450" y="688" width="80" height="160" rx="12"/>
-          </g>
-          <text x="360" y="160" text-anchor="middle" font-size="26" font-weight="800" fill="#bae6fd">मंगलवार • बिना कहे सन्नाटा</text>
-        </g>
-      </g>
-
-      <!-- SCENE 12 (Day 2 - Close-Up Prop): Chalkboard Drawing 3 White Waves -->
-      <g id="scene-12" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
-          <!-- Huge Classroom Chalkboard -->
-          <rect x="48" y="210" width="624" height="580" rx="10" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="16"/>
-          <circle cx="360" cy="430" r="260" fill="url(#glowWave)" opacity="0.22"/>
-          <!-- Three Sweeping White Chalk Waves (Animated via stroke-dashoffset) -->
-          <g fill="none" stroke="#f8fafc" stroke-width="14" stroke-linecap="round">
-            <path id="s12-w1" d="M125,400 Q240,285 360,390 T595,355" stroke-dasharray="560" stroke-dashoffset="560"/>
-            <path id="s12-w2" d="M125,470 Q240,355 360,460 T595,425" stroke-dasharray="560" stroke-dashoffset="560" stroke="#bae6fd"/>
-            <path id="s12-w3" d="M125,540 Q240,425 360,530 T595,495" stroke-dasharray="560" stroke-dashoffset="560" stroke="#7dd3fc"/>
-          </g>
-          <!-- Moving Chalk Tip Highlight -->
-          <circle id="s12-chalk" cx="125" cy="400" r="10" fill="#ffffff"/>
-          <text x="360" y="650" text-anchor="middle" font-size="30" font-weight="900" fill="#ffd166">अनुशासन से शक्ति • एकता से शक्ति</text>
-          <rect x="190" y="772" width="110" height="14" rx="4" fill="#f8fafc"/>
-        </g>
-      </g>
-
-      <!-- SCENE 13 (Day 2 - OTS / Silhouette): Inventing the Curved-Hand Wave Salute -->
-      <g id="scene-13" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
-          <circle cx="420" cy="450" r="290" fill="url(#glowWave)" opacity="0.45"/>
-          <!-- Ron Jones Upper Silhouette -->
-          <g class="breath" transform="translate(170,350)">
-            <circle cx="110" cy="85" r="44" fill="#070c18" stroke="#38bdf8" stroke-width="2"/>
-            <path d="M40,150 Q110,132 185,150 L205,530 L20,530 Z" fill="#070c18"/>
-            <!-- Curved Wave Salute Arm -->
-            <g id="s13-arm" transform="translate(175,215)">
-              <path d="M0,0 L72,-45 Q138,-105 178,-55 Q195,-28 165,-10 L82,22 Z" fill="#0d172a" stroke="#7dd3fc" stroke-width="3"/>
-            </g>
-          </g>
-          <!-- Glowing Wave Salute Arc -->
-          <path id="s13-arc" d="M295,620 Q395,520 515,435" fill="none" stroke="#38bdf8" stroke-width="6" stroke-linecap="round" stroke-dasharray="320" stroke-dashoffset="320"/>
-        </g>
-      </g>
-
-      <!-- SCENE 14 (Day 2 - Wide Establishing): Whole Class Saluting in Unison -->
-      <g id="scene-14" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgWaveBlue)"/>
-          <!-- Concentric Pulsing Wave Rings -->
-          <g fill="none" stroke="#38bdf8">
-            <circle id="s14-ring1" cx="360" cy="460" r="140" stroke-width="4" opacity="0.5"/>
-            <circle id="s14-ring2" cx="360" cy="460" r="240" stroke-width="3" opacity="0.32"/>
-            <circle id="s14-ring3" cx="360" cy="460" r="340" stroke-width="2" opacity="0.18"/>
-          </g>
-          <!-- 5 Grounded Students Performing Uniform Curved Salute -->
-          <g class="breath" fill="#060b16" stroke="#7dd3fc" stroke-width="1.5">
-            <g transform="translate(75,540)">
-              <circle cx="40" cy="40" r="24"/><rect x="15" y="70" width="50" height="190" rx="8"/>
-              <path d="M60,85 L95,45 Q115,28 122,45" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(205,520)">
-              <circle cx="40" cy="40" r="26"/><rect x="12" y="72" width="56" height="210" rx="8"/>
-              <path d="M62,88 L98,46 Q118,28 125,46" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(330,505)">
-              <circle cx="42" cy="42" r="28"/><rect x="10" y="76" width="64" height="225" rx="10"/>
-              <path d="M68,94 L106,48 Q128,28 136,48" stroke="#ffd166" stroke-width="12" fill="none" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(465,520)">
-              <circle cx="40" cy="40" r="26"/><rect x="12" y="72" width="56" height="210" rx="8"/>
-              <path d="M62,88 L98,46 Q118,28 125,46" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
-            </g>
-            <g transform="translate(585,540)">
-              <circle cx="40" cy="40" r="24"/><rect x="15" y="70" width="50" height="190" rx="8"/>
-              <path d="M60,85 L95,45 Q115,28 122,45" stroke="#38bdf8" stroke-width="10" fill="none" stroke-linecap="round"/>
-            </g>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 15 (Day 2 - Close-Up Prop): School Hallway Lockers & Salute Shadows -->
-      <g id="scene-15" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
-          <circle cx="360" cy="240" r="260" fill="url(#glowWave)" opacity="0.28"/>
-          <!-- Row of Steel Lockers -->
-          <g fill="#162235" stroke="#334155" stroke-width="4">
-            <rect x="45" y="250" width="145" height="580" rx="4"/>
-            <rect x="200" y="250" width="145" height="580" rx="4"/>
-            <rect x="355" y="250" width="145" height="580" rx="4"/>
-            <rect x="510" y="250" width="145" height="580" rx="4"/>
-          </g>
-          <!-- Locker Vents & Combination Dials -->
-          <g stroke="#475569" stroke-width="3">
-            <line x1="75" y1="295" x2="160" y2="295"/><line x1="75" y1="312" x2="160" y2="312"/>
-            <line x1="230" y1="295" x2="315" y2="295"/><line x1="230" y1="312" x2="315" y2="312"/>
-            <line x1="385" y1="295" x2="470" y2="295"/><line x1="385" y1="312" x2="470" y2="312"/>
-            <line x1="540" y1="295" x2="625" y2="295"/><line x1="540" y1="312" x2="625" y2="312"/>
-          </g>
-          <!-- Passing Student Shadows Gliding Past Lockers -->
-          <g id="s15-pass" opacity="0.68" fill="#040812">
-            <circle cx="140" cy="540" r="34"/><rect x="104" y="580" width="72" height="240" rx="12"/>
-            <path d="M165,615 L210,565 Q232,548 242,566" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
-            <circle cx="340" cy="555" r="34"/><rect x="304" y="595" width="72" height="225" rx="12"/>
-            <path d="M365,625 L410,575 Q432,558 442,576" stroke="#38bdf8" stroke-width="11" fill="none" stroke-linecap="round"/>
-          </g>
-          <rect x="-60" y="830" width="840" height="500" fill="#070b14"/>
-        </g>
-      </g>
-
-      <!-- SCENE 16 (Day 2 - OTS / Silhouette): Two Friends Saluting in Corridor -->
-      <g id="scene-16" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
-          <!-- Perspective Hallway Ceiling Lights -->
-          <polygon points="240,180 480,180 680,920 40,920" fill="#0d1729"/>
-          <polygon points="320,180 400,180 540,920 180,920" fill="url(#beamColdGrad)" opacity="0.5"/>
-          <circle id="s16-link" cx="360" cy="480" r="150" fill="url(#glowWave)" opacity="0.65"/>
-          <!-- Left Student Grounded -->
-          <g class="breath" transform="translate(135,430)">
-            <circle cx="55" cy="52" r="34" fill="#070c17"/>
-            <path d="M12,102 Q55,88 98,102 L106,390 L6,390 Z" fill="#070c17"/>
-            <path d="M92,138 L145,92 Q168,74 176,94" stroke="#38bdf8" stroke-width="14" fill="none" stroke-linecap="round"/>
-          </g>
-          <!-- Right Student Mirror Salute -->
-          <g class="breath" transform="translate(475,430)">
-            <circle cx="55" cy="52" r="34" fill="#070c17"/>
-            <path d="M12,102 Q55,88 98,102 L106,390 L6,390 Z" fill="#070c17"/>
-            <path d="M18,138 L-35,92 Q-58,74 -66,94" stroke="#38bdf8" stroke-width="14" fill="none" stroke-linecap="round"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 17 (Day 2 - Split-Screen Reveal): Loneliness vs Intoxicating Belonging -->
-      <g id="scene-17" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="#0b0e16"/>
-            <circle cx="180" cy="520" r="150" fill="url(#glowColdTV)" opacity="0.14"/>
-            <g class="breath" transform="translate(125,440)">
-              <circle cx="55" cy="55" r="32" fill="#1e293b"/>
-              <path d="M15,105 L95,105 L102,340 L8,340 Z" fill="#1e293b"/>
-            </g>
-            <text x="180" y="260" text-anchor="middle" font-size="26" font-weight="800" fill="#64748b">अकेलापन</text>
-          </g>
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
-            <circle cx="540" cy="520" r="220" fill="url(#glowWave)" opacity="0.5"/>
-            <g id="s17-rings" transform="translate(540,520)" fill="none" stroke="#38bdf8">
-              <circle cx="0" cy="0" r="95" stroke-width="4" stroke-dasharray="28 14"/>
-              <circle cx="0" cy="0" r="145" stroke-width="3" stroke-dasharray="18 12" stroke="#ffd166"/>
-            </g>
-            <g class="breath" transform="translate(485,435)">
-              <circle cx="55" cy="55" r="34" fill="#071024" stroke="#7dd3fc" stroke-width="2"/>
-              <path d="M12,105 L98,105 L106,340 L4,340 Z" fill="#071024"/>
-            </g>
-            <text x="540" y="260" text-anchor="middle" font-size="26" font-weight="800" fill="#bae6fd">एकता का नशा</text>
-          </g>
-          <rect x="356" y="140" width="8" height="840" rx="4" fill="#38bdf8"/>
-        </g>
-      </g>
-
-      <!-- SCENE 18 (Day 3 - Wide Establishing): Strength Through Action Podium -->
-      <g id="scene-18" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <circle cx="360" cy="390" r="280" fill="url(#glowCrimson)" opacity="0.38"/>
-          <!-- Geometric Action Crest Assembling -->
-          <g id="s18-crest" transform="translate(360,365)">
-            <polygon points="0,-135 150,95 -150,95" fill="rgba(15,23,42,0.85)" stroke="#fb7185" stroke-width="5"/>
-            <path d="M-85,40 Q0,-20 85,40" fill="none" stroke="#ffd166" stroke-width="7" stroke-linecap="round"/>
-            <text x="0" y="145" text-anchor="middle" font-size="36" font-weight="900" fill="#fecdd3">कर्म से ही शक्ति</text>
-          </g>
-          <!-- Lectern & Classroom Silhouettes -->
-          <rect x="295" y="610" width="130" height="230" fill="#14090e" stroke="#881337" stroke-width="3"/>
-          <g class="breath" fill="#0b0508">
-            <circle cx="135" cy="645" r="30"/><rect x="95" y="685" width="80" height="195" rx="10"/>
-            <circle cx="585" cy="645" r="30"/><rect x="545" y="685" width="80" height="195" rx="10"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 19 (Day 3 - Close-Up Prop): Blue Third Wave Membership Cards Fanning Out -->
-      <g id="scene-19" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgClassroomCold)"/>
-          <polygon points="-40,680 760,680 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
-          <circle cx="360" cy="480" r="290" fill="url(#glowWave)" opacity="0.38"/>
-          <!-- 5 Membership Cards Fanning Smoothly -->
-          <g transform="translate(360,550)">
-            <g id="s19-c1"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #01</text></g>
-            <g id="s19-c2"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #09</text></g>
-            <g id="s19-c3"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/><path d="M-70,-45 Q0,-95 70,-45" fill="none" stroke="#ffd166" stroke-width="8" stroke-linecap="round"/><path d="M-70,-15 Q0,-65 70,-15" fill="none" stroke="#ffffff" stroke-width="6" stroke-linecap="round"/><text x="0" y="55" text-anchor="middle" font-size="24" font-weight="900" fill="#ffd166">THIRD WAVE</text><text x="0" y="95" text-anchor="middle" font-size="20" font-weight="700" fill="#dbeafe">MEMBER #14</text></g>
-            <g id="s19-c4"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #21</text></g>
-            <g id="s19-c5"><rect x="-110" y="-160" width="220" height="310" rx="16" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M-65,-40 Q0,-85 65,-40" fill="none" stroke="#ffffff" stroke-width="7" stroke-linecap="round"/><text x="0" y="45" text-anchor="middle" font-size="22" font-weight="800" fill="#bfdbfe">MEMBER #28</text></g>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 20 (Day 3 - OTS / Silhouette): Secret Red "X" Informant Card Reveal -->
-      <g id="scene-20" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <circle cx="360" cy="490" r="290" fill="url(#glowCrimson)" opacity="0.58"/>
-          <!-- Dark Silhouette Hand Holding Card -->
-          <path d="M235,980 L285,635 L350,625 L355,980 Z" fill="#090407"/>
-          <!-- Flipping Membership Card Revealing Crimson "X" -->
-          <g id="s20-card" transform="translate(360,470)">
-            <rect x="-135" y="-190" width="270" height="380" rx="18" fill="#f8fafc" stroke="#e11d48" stroke-width="6"/>
-            <text x="0" y="-125" text-anchor="middle" font-size="22" font-weight="900" fill="#0f172a">SECRET ORDER</text>
-            <g id="s20-x">
-              <line x1="-75" y1="-65" x2="75" y2="85" stroke="#dc2626" stroke-width="28" stroke-linecap="round"/>
-              <line x1="75" y1="-65" x2="-75" y2="85" stroke="#dc2626" stroke-width="28" stroke-linecap="round"/>
-            </g>
-            <text x="0" y="145" text-anchor="middle" font-size="24" font-weight="900" fill="#be123c">गुप्त जासूस</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 21 (Day 3 - Wide Establishing): Covert Spy Links Across Classroom -->
-      <g id="scene-21" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <!-- Classroom Desk Nodes -->
-          <g fill="#160a10" stroke="#475569" stroke-width="2">
-            <rect x="105" y="290" width="90" height="68" rx="8"/><rect x="315" y="290" width="90" height="68" rx="8"/><rect x="525" y="290" width="90" height="68" rx="8"/>
-            <rect x="105" y="470" width="90" height="68" rx="8"/><rect x="315" y="470" width="90" height="68" rx="8"/><rect x="525" y="470" width="90" height="68" rx="8"/>
-            <rect x="105" y="650" width="90" height="68" rx="8"/><rect x="315" y="650" width="90" height="68" rx="8"/><rect x="525" y="650" width="90" height="68" rx="8"/>
-          </g>
-          <!-- Animated Dotted Crimson Surveillance Links -->
-          <g id="s21-links" stroke="#fb7185" stroke-width="4" stroke-dasharray="10 10" fill="none">
-            <path d="M150,324 L360,504 L570,324"/>
-            <path d="M570,684 L360,504 L150,684"/>
-            <path d="M150,324 L150,684 M570,324 L570,684"/>
-          </g>
-          <!-- 3 Marked Red X Informant Desks -->
-          <g fill="#e11d48" font-size="38" font-weight="900" text-anchor="middle">
-            <circle cx="150" cy="324" r="32" fill="#881337"/><text x="150" y="337" fill="#fff1f2">X</text>
-            <circle cx="570" cy="504" r="32" fill="#881337"/><text x="570" y="517" fill="#fff1f2">X</text>
-            <circle cx="150" cy="684" r="32" fill="#881337"/><text x="150" y="697" fill="#fff1f2">X</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 22 (Day 3 - Close-Up Prop): Informant Notes Piling on Ron Jones's Desk -->
-      <g id="scene-22" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <circle cx="510" cy="320" r="240" fill="url(#glowGold)" opacity="0.45"/>
-          <polygon points="-40,610 760,610 800,1320 -80,1320" fill="url(#woodDeskGrad)"/>
-          <!-- Folded Informant Slips Sliding Onto Growing Pile -->
-          <g id="s22-s1" transform="translate(210,590) rotate(-6)">
-            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
-            <line x1="28" y1="38" x2="255" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="210" y2="70" stroke="#78350f" stroke-width="4"/>
-            <text x="255" y="102" text-anchor="end" font-size="22" font-weight="900" fill="#dc2626">REPORT</text>
-          </g>
-          <g id="s22-s2" transform="translate(230,545) rotate(5)">
-            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
-            <line x1="28" y1="38" x2="245" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="220" y2="70" stroke="#78350f" stroke-width="4"/>
-          </g>
-          <g id="s22-s3" transform="translate(195,495) rotate(-3)">
-            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#92400e" stroke-width="2"/>
-            <line x1="28" y1="38" x2="250" y2="38" stroke="#78350f" stroke-width="4"/><line x1="28" y1="70" x2="195" y2="70" stroke="#78350f" stroke-width="4"/>
-          </g>
-          <g id="s22-s4" transform="translate(225,445) rotate(3)">
-            <rect x="0" y="0" width="290" height="125" rx="6" fill="url(#paperNoteGrad)" stroke="#b91c1c" stroke-width="3"/>
-            <line x1="28" y1="38" x2="250" y2="38" stroke="#78350f" stroke-width="4"/>
-            <text x="145" y="92" text-anchor="middle" font-size="26" font-weight="900" fill="#dc2626">गुप्त शिकायत</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 23 (Day 3 - OTS / Silhouette): 20+ Voluntary Student Informants -->
-      <g id="scene-23" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <circle cx="360" cy="360" r="280" fill="url(#glowCrimson)" opacity="0.48"/>
-          <!-- Tally Counter Badge -->
-          <rect x="195" y="195" width="330" height="96" rx="18" fill="rgba(24,6,12,0.88)" stroke="#fb7185" stroke-width="3"/>
-          <text x="360" y="256" text-anchor="middle" font-size="40" font-weight="900" fill="#fda4af">3  →  20+ जासूस</text>
-          <!-- Multiplying Spy Silhouettes with Red X Badges -->
-          <g id="s23-spies" fill="#0c0408" stroke="#fb7185" stroke-width="2">
-            <g transform="translate(80,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
-            <g transform="translate(200,360)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
-            <g transform="translate(320,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
-            <g transform="translate(440,360)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
-            <g transform="translate(555,380)"><circle cx="45" cy="40" r="24"/><rect x="18" y="70" width="54" height="130" rx="8"/><text x="45" y="135" text-anchor="middle" font-size="30" font-weight="900" fill="#e11d48">X</text></g>
-          </g>
-          <!-- Foreground Ron Jones Silhouette Looking on in Shock -->
-          <g class="breath" transform="translate(260,600)">
-            <circle cx="100" cy="60" r="42" fill="#070305"/>
-            <path d="M20,120 Q100,104 180,120 L195,350 L5,350 Z" fill="#070305"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 24 (Day 3 - Wide Establishing): Courtyard Paranoia & Sweeping Surveillance -->
-      <g id="scene-24" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <!-- Sweeping Red Surveillance Searchlight Cone -->
-          <g id="s24-beam" transform="translate(360,120)">
-            <polygon points="0,0 -210,820 210,820" fill="url(#beamRedGrad)"/>
-          </g>
-          <!-- Isolated Nervous Student Pairs in Courtyard -->
-          <rect x="-60" y="810" width="840" height="520" fill="#070306"/>
-          <g class="breath" fill="#0c060a" stroke="#64748b" stroke-width="1.5">
-            <circle cx="120" cy="640" r="24"/><rect x="92" y="670" width="56" height="145" rx="8"/>
-            <circle cx="215" cy="648" r="24"/><rect x="187" y="678" width="56" height="137" rx="8"/>
-            <circle cx="505" cy="645" r="24"/><rect x="477" y="675" width="56" height="140" rx="8"/>
-            <circle cx="605" cy="655" r="24"/><rect x="577" y="685" width="56" height="130" rx="8"/>
-          </g>
-          <!-- Giant Watching Eye Emblem Above -->
-          <g transform="translate(360,260)" opacity="0.78">
-            <path d="M-110,0 Q0,-75 110,0 Q0,75 -110,0 Z" fill="#18080f" stroke="#fb7185" stroke-width="4"/>
-            <circle cx="0" cy="0" r="34" fill="#e11d48"/>
-            <circle cx="0" cy="0" r="14" fill="#090306"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 25 (Day 3 - Close-Up Prop): Broken Friendship & Crimson Stamp -->
-      <g id="scene-25" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgParanoia)"/>
-          <circle cx="360" cy="490" r="280" fill="url(#glowCrimson)" opacity="0.36"/>
-          <!-- Vintage Friendship Polaroid -->
-          <rect x="165" y="255" width="390" height="460" rx="10" fill="#f1f5f9" stroke="#cbd5e1" stroke-width="4"/>
-          <rect x="195" y="285" width="330" height="315" fill="#1e293b"/>
-          <circle cx="290" cy="405" r="42" fill="#94a3b8"/><path d="M235,540 Q290,455 345,540 Z" fill="#94a3b8"/>
-          <circle cx="430" cy="405" r="42" fill="#64748b"/><path d="M375,540 Q430,455 485,540 Z" fill="#64748b"/>
-          <!-- Jagged Crack Spreading Down Photo -->
-          <path id="s25-crack" d="M360,255 L345,355 L378,430 L342,535 L368,640 L352,715" fill="none" stroke="#090306" stroke-width="9" stroke-linecap="round" stroke-dasharray="520" stroke-dashoffset="520"/>
-          <!-- Crimson Stamp -->
-          <g id="s25-stamp" transform="translate(430,625) rotate(-14)">
-            <rect x="-95" y="-32" width="190" height="64" rx="8" fill="none" stroke="#dc2626" stroke-width="6"/>
-            <text x="0" y="10" text-anchor="middle" font-size="28" font-weight="900" fill="#dc2626">TRAITOR</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 26 (Day 3 - Split-Screen / Psychological Reveal): Power Crushing Empathy Scale -->
-      <g id="scene-26" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
-          <circle cx="360" cy="490" r="290" fill="url(#glowCrimson)" opacity="0.4"/>
-          <!-- Scale Pillar -->
-          <rect x="348" y="340" width="24" height="440" rx="6" fill="#475569"/>
-          <rect x="230" y="770" width="260" height="28" rx="8" fill="#334155"/>
-          <!-- Tilting Balance Beam -->
-          <g id="s26-beam" transform="translate(360,360)">
-            <line x1="-220" y1="0" x2="220" y2="0" stroke="#cbd5e1" stroke-width="10" stroke-linecap="round"/>
-            <!-- Left Pan: Golden Empathy Heart -->
-            <line x1="-200" y1="0" x2="-200" y2="120" stroke="#94a3b8" stroke-width="4"/>
-            <path d="M-255,120 L-145,120 L-165,155 L-235,155 Z" fill="#64748b"/>
-            <circle cx="-200" cy="95" r="30" fill="#ffd166"/>
-            <text x="-200" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#fde68a">संवेदना</text>
-            <!-- Right Pan: Heavy Crimson Power Badge -->
-            <line x1="200" y1="0" x2="200" y2="120" stroke="#94a3b8" stroke-width="4"/>
-            <path d="M145,120 L255,120 L235,155 L165,155 Z" fill="#64748b"/>
-            <rect x="155" y="55" width="90" height="65" rx="10" fill="#e11d48" stroke="#fecdd3" stroke-width="3"/>
-            <text x="200" y="99" text-anchor="middle" font-size="34" font-weight="900" fill="#ffffff">X</text>
-            <text x="200" y="210" text-anchor="middle" font-size="24" font-weight="800" fill="#fda4af">सत्ता</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 27 (Day 4 - Wide Establishing): Crowd Swelling from 30 to 200+ -->
-      <g id="scene-27" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
-          <circle cx="360" cy="460" r="310" fill="url(#glowCrimson)" opacity="0.45"/>
-          <!-- Crowd Counter Progress Bar -->
-          <rect x="130" y="195" width="460" height="72" rx="36" fill="rgba(12,5,8,0.85)" stroke="#fb7185" stroke-width="3"/>
-          <rect id="s27-bar" x="142" y="207" width="80" height="48" rx="24" fill="#e11d48"/>
-          <text x="360" y="241" text-anchor="middle" font-size="28" font-weight="900" fill="#fff1f2">30  →  200+ छात्र</text>
-          <!-- Multiplying Crowd Silhouettes -->
-          <g id="s27-crowd" class="breath" fill="#090306" stroke="#fb7185" stroke-width="1.5">
-            <circle cx="110" cy="480" r="24"/><rect x="82" y="510" width="56" height="170" rx="8"/>
-            <circle cx="210" cy="465" r="26"/><rect x="180" y="495" width="60" height="185" rx="8"/>
-            <circle cx="310" cy="455" r="26"/><rect x="280" y="485" width="60" height="195" rx="8"/>
-            <circle cx="410" cy="455" r="26"/><rect x="380" y="485" width="60" height="195" rx="8"/>
-            <circle cx="510" cy="465" r="26"/><rect x="480" y="495" width="60" height="185" rx="8"/>
-            <circle cx="610" cy="480" r="24"/><rect x="582" y="510" width="56" height="170" rx="8"/>
-            <circle cx="155" cy="590" r="30"/><rect x="118" y="625" width="74" height="220" rx="10"/>
-            <circle cx="290" cy="585" r="30"/><rect x="253" y="620" width="74" height="225" rx="10"/>
-            <circle cx="430" cy="585" r="30"/><rect x="393" y="620" width="74" height="225" rx="10"/>
-            <circle cx="565" cy="590" r="30"/><rect x="528" y="625" width="74" height="220" rx="10"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 28 (Day 4 - Close-Up Prop): Blue Third Wave Posters Slapped on Walls -->
-      <g id="scene-28" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgHallway)"/>
-          <!-- Brick Wall Grid -->
-          <g stroke="#1e293b" stroke-width="3">
-            <line x1="0" y1="260" x2="720" y2="260"/><line x1="0" y1="420" x2="720" y2="420"/>
-            <line x1="0" y1="580" x2="720" y2="580"/><line x1="0" y1="740" x2="720" y2="740"/>
-          </g>
-          <!-- Sequential Posters -->
-          <g id="s28-p1" transform="translate(85,245) rotate(-5)">
-            <rect x="0" y="0" width="215" height="285" rx="8" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/>
-            <path d="M35,120 Q108,65 180,120" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-            <path d="M35,155 Q108,100 180,155" fill="none" stroke="#bae6fd" stroke-width="8" stroke-linecap="round"/>
-            <text x="108" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#ffd166">JOIN THE WAVE</text>
-          </g>
-          <g id="s28-p2" transform="translate(385,220) rotate(6)">
-            <rect x="0" y="0" width="215" height="285" rx="8" fill="url(#cardBlueGrad)" stroke="#93c5fd" stroke-width="4"/>
-            <path d="M35,120 Q108,65 180,120" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-            <path d="M35,155 Q108,100 180,155" fill="none" stroke="#bae6fd" stroke-width="8" stroke-linecap="round"/>
-            <text x="108" y="235" text-anchor="middle" font-size="24" font-weight="900" fill="#ffffff">THIRD WAVE</text>
-          </g>
-          <g id="s28-p3" transform="translate(230,490) rotate(-2)">
-            <rect x="0" y="0" width="250" height="310" rx="10" fill="url(#cardBlueGrad)" stroke="#ffd166" stroke-width="5"/>
-            <path d="M40,125 Q125,60 210,125" fill="none" stroke="#ffd166" stroke-width="12" stroke-linecap="round"/>
-            <path d="M40,165 Q125,100 210,165" fill="none" stroke="#ffffff" stroke-width="10" stroke-linecap="round"/>
-            <text x="125" y="255" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd166">एकता से शक्ति</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 29 (Day 4 - OTS / Silhouette): Outsiders Threatened & Cornered -->
-      <g id="scene-29" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
-          <circle cx="360" cy="480" r="240" fill="url(#glowCrimson)" opacity="0.48"/>
-          <!-- Lone Outsider Student in Center Backed Against Lockers -->
-          <rect x="250" y="260" width="220" height="560" fill="#161224" stroke="#334155" stroke-width="4"/>
-          <g class="breath" transform="translate(295,435)">
-            <circle cx="65" cy="52" r="32" fill="#334155"/>
-            <path d="M22,98 L108,98 L116,350 L14,350 Z" fill="#1e293b"/>
-          </g>
-          <!-- Encroaching Menacing Foreground Shadows Closing In -->
-          <g id="s29-left" fill="#070205">
-            <circle cx="115" cy="460" r="56"/><path d="M-20,535 Q110,505 215,545 L235,960 L-40,960 Z"/>
-          </g>
-          <g id="s29-right" fill="#070205">
-            <circle cx="605" cy="460" r="56"/><path d="M505,545 Q610,505 740,535 L760,960 L485,960 Z"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 30 (Day 4 - Wide Establishing): Student Bodyguards Flanking Ron Jones -->
-      <g id="scene-30" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
-          <circle id="s30-halo" cx="360" cy="480" r="270" fill="url(#glowCrimson)" opacity="0.52"/>
-          <!-- Classroom Doorway Frame -->
-          <rect x="140" y="210" width="440" height="650" fill="#14070d" stroke="#475569" stroke-width="10"/>
-          <!-- Ron Jones Center -->
-          <g class="breath" transform="translate(305,400)">
-            <circle cx="55" cy="50" r="32" fill="#1f1218" stroke="#ffd166" stroke-width="2"/>
-            <path d="M12,96 L98,96 L108,430 L2,430 Z" fill="#180c12"/>
-          </g>
-          <!-- Flanking Broad-Shouldered Student Bodyguards -->
-          <g class="breath" fill="#080306" stroke="#e11d48" stroke-width="2.5">
-            <g transform="translate(135,380)">
-              <circle cx="62" cy="52" r="36"/><path d="M8,106 Q62,88 116,106 L128,450 L-4,450 Z"/>
-              <rect x="86" y="160" width="28" height="24" rx="3" fill="#e11d48"/>
-            </g>
-            <g transform="translate(460,380)">
-              <circle cx="62" cy="52" r="36"/><path d="M8,106 Q62,88 116,106 L128,450 L-4,450 Z"/>
-              <rect x="10" y="160" width="28" height="24" rx="3" fill="#e11d48"/>
-            </g>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 31 (Day 4 - Close-Up Prop): Cracked Mirror Realization -->
-      <g id="scene-31" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgMidnight)"/>
-          <!-- Ornate / Steel Mirror Frame -->
-          <rect x="155" y="225" width="410" height="550" rx="22" fill="#0f172a" stroke="#64748b" stroke-width="12"/>
-          <g clip-path="url(#mirrorClip)">
-            <rect x="170" y="240" width="380" height="520" fill="#162135"/>
-            <circle cx="360" cy="440" r="200" fill="url(#glowCrimson)" opacity="0.38"/>
-            <g class="breath" transform="translate(275,355)">
-              <circle cx="85" cy="70" r="46" fill="#090d16"/>
-              <path d="M12,135 Q85,112 158,135 L175,410 L-5,410 Z" fill="#090d16"/>
-            </g>
-            <!-- Cracks Spreading Across Mirror -->
-            <g id="s31-crack" stroke="#e2e8f0" stroke-width="4" fill="none" stroke-linecap="round">
-              <path d="M360,420 L250,310 L175,270" stroke-dasharray="280" stroke-dashoffset="280"/>
-              <path d="M360,420 L485,305 L548,255" stroke-dasharray="280" stroke-dashoffset="280"/>
-              <path d="M360,420 L285,595 L220,745" stroke-dasharray="360" stroke-dashoffset="360"/>
-              <path d="M360,420 L465,570 L535,735" stroke-dasharray="360" stroke-dashoffset="360"/>
-            </g>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 32 (Day 4 - OTS / Silhouette): Towering Dictator Shadow Behind Ron Jones -->
-      <g id="scene-32" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgCultFever)"/>
-          <circle cx="360" cy="490" r="300" fill="url(#glowCrimson)" opacity="0.58"/>
-          <!-- Enormous Growing Authoritarian Shadow Behind Teacher -->
-          <g id="s32-shadow" transform="translate(360,790)" opacity="0.72">
-            <circle cx="0" cy="-420" r="76" fill="#050204"/>
-            <path d="M-145,-335 Q0,-365 145,-335 L180,0 L-180,0 Z" fill="#050204"/>
-            <path d="M120,-310 L210,-430 L235,-410 L145,-265 Z" fill="#050204"/>
-          </g>
-          <!-- Real Ron Jones Silhouette Standing at Front -->
-          <g class="breath" transform="translate(290,510)">
-            <circle cx="70" cy="60" r="34" fill="#14070c" stroke="#ffd166" stroke-width="2"/>
-            <path d="M22,110 L118,110 L128,330 L12,330 Z" fill="#14070c"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 33 (Day 4 - Wide Establishing): Midnight Classroom Decision -->
-      <g id="scene-33" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgMidnight)"/>
-          <circle id="s33-moon" cx="150" cy="280" r="220" fill="url(#glowColdTV)" opacity="0.28"/>
-          <!-- Window Moonlight Shafts -->
-          <rect x="65" y="210" width="130" height="310" fill="#93c5fd" opacity="0.16"/>
-          <polygon points="65,210 195,210 510,860 220,860" fill="url(#beamColdGrad)" opacity="0.32"/>
-          <!-- Midnight Pendulum Clock on Right Wall -->
-          <circle cx="555" cy="270" r="64" fill="#0b111e" stroke="#64748b" stroke-width="6"/>
-          <line x1="555" y1="270" x2="555" y2="225" stroke="#ffd166" stroke-width="4" stroke-linecap="round"/>
-          <line x1="555" y1="270" x2="588" y2="270" stroke="#e2e8f0" stroke-width="3" stroke-linecap="round"/>
-          <g id="s33-pendulum" transform="translate(555,334)">
-            <line x1="0" y1="0" x2="0" y2="120" stroke="#64748b" stroke-width="4"/>
-            <circle cx="0" cy="128" r="16" fill="#ffd166"/>
-          </g>
-          <!-- Empty Desks & Lone Seated Ron Jones -->
-          <rect x="-60" y="810" width="840" height="530" fill="#04060c"/>
-          <g class="breath" transform="translate(275,565)">
-            <rect x="20" y="135" width="145" height="115" fill="#1e293b"/>
-            <circle cx="92" cy="54" r="32" fill="#090e19"/>
-            <path d="M45,98 L138,98 L148,245 L35,245 Z" fill="#090e19"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 34 (Day 4 - Split-Screen Reveal): Friday Rally Announcement vs Hidden Plan -->
-      <g id="scene-34" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
-            <rect x="45" y="290" width="270" height="390" rx="14" fill="#0f172a" stroke="#ffd166" stroke-width="4"/>
-            <text x="180" y="360" text-anchor="middle" font-size="26" font-weight="900" fill="#ffd166">शुक्रवार 12:00 PM</text>
-            <path d="M85,465 Q180,400 275,465" fill="none" stroke="#38bdf8" stroke-width="10" stroke-linecap="round"/>
-            <text x="180" y="560" text-anchor="middle" font-size="28" font-weight="900" fill="#ffffff">राष्ट्रीय नेता</text>
-            <text x="180" y="610" text-anchor="middle" font-size="22" font-weight="700" fill="#bae6fd">लाइव प्रसारण</text>
-          </g>
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="#090c14"/>
-            <circle cx="540" cy="490" r="190" fill="url(#glowGold)" opacity="0.22"/>
-            <!-- Hidden Unplugged Broadcast Cable & Empty Screen Wire -->
-            <rect x="430" y="310" width="220" height="160" rx="12" fill="#111827" stroke="#64748b" stroke-width="4"/>
-            <line x1="470" y1="350" x2="610" y2="430" stroke="#475569" stroke-width="4"/>
-            <path id="s34-wire" d="M540,470 C540,560 470,585 495,665 C515,720 585,705 585,780" fill="none" stroke="#ffd166" stroke-width="6" stroke-dasharray="18 10"/>
-            <text x="540" y="255" text-anchor="middle" font-size="24" font-weight="800" fill="#94a3b8">गुप्त योजना</text>
-          </g>
-          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
-        </g>
-      </g>
-
-      <!-- SCENE 35 (Day 5 - Wide Establishing): Friday Noon Packed Auditorium -->
-      <g id="scene-35" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <!-- Twin Overhead Sweeping Spotlights -->
-          <g id="s35-s1" transform="translate(210,80)">
-            <polygon points="0,0 -140,860 140,860" fill="url(#beamColdGrad)" opacity="0.48"/>
-          </g>
-          <g id="s35-s2" transform="translate(510,80)">
-            <polygon points="0,0 -140,860 140,860" fill="url(#beamRedGrad)" opacity="0.34"/>
-          </g>
-          <!-- Giant Blank Stage Screen Ahead -->
-          <rect x="130" y="210" width="460" height="250" rx="10" fill="#090d16" stroke="#475569" stroke-width="8"/>
-          <!-- Tiered Packed Auditorium Silhouettes (200+ Crowd) -->
-          <g class="breath" fill="#05070c" stroke="#334155" stroke-width="1">
-            <circle cx="80" cy="560" r="20"/><circle cx="145" cy="555" r="20"/><circle cx="210" cy="560" r="20"/><circle cx="275" cy="555" r="20"/><circle cx="340" cy="560" r="20"/><circle cx="405" cy="555" r="20"/><circle cx="470" cy="560" r="20"/><circle cx="535" cy="555" r="20"/><circle cx="600" cy="560" r="20"/>
-            <rect x="40" y="585" width="640" height="120" rx="12"/>
-            <circle cx="95" cy="655" r="24"/><circle cx="170" cy="650" r="24"/><circle cx="245" cy="655" r="24"/><circle cx="320" cy="650" r="24"/><circle cx="395" cy="655" r="24"/><circle cx="470" cy="650" r="24"/><circle cx="545" cy="655" r="24"/><circle cx="620" cy="650" r="24"/>
-            <rect x="30" y="685" width="660" height="220" rx="14"/>
-          </g>
-          <text x="360" y="168" text-anchor="middle" font-size="28" font-weight="900" fill="#ffd166">शुक्रवार दोपहर • 200+ छात्र</text>
-        </g>
-      </g>
-
-      <!-- SCENE 36 (Day 5 - Close-Up Prop): Heavy Steel Auditorium Doors Locking -->
-      <g id="scene-36" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <circle cx="360" cy="490" r="260" fill="url(#glowCrimson)" opacity="0.28"/>
-          <!-- Outer Door Frame -->
-          <rect x="85" y="195" width="550" height="680" rx="8" fill="#090c14" stroke="#475569" stroke-width="14"/>
-          <!-- Left & Right Sliding Steel Doors -->
-          <g id="s36-dl">
-            <rect x="95" y="205" width="264" height="660" fill="url(#steelDoorGrad)" stroke="#64748b" stroke-width="4"/>
-            <rect x="135" y="255" width="180" height="220" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-            <rect x="310" y="510" width="18" height="90" rx="4" fill="#94a3b8"/>
-          </g>
-          <g id="s36-dr">
-            <rect x="361" y="205" width="264" height="660" fill="url(#steelDoorGrad)" stroke="#64748b" stroke-width="4"/>
-            <rect x="405" y="255" width="180" height="220" rx="6" fill="#0f172a" stroke="#475569" stroke-width="3"/>
-            <rect x="392" y="510" width="18" height="90" rx="4" fill="#94a3b8"/>
-          </g>
-          <!-- Heavy Iron Latch Dropping Shut -->
-          <g id="s36-latch" transform="translate(360,555)">
-            <rect x="-110" y="-18" width="220" height="36" rx="8" fill="#dc2626" stroke="#fecdd3" stroke-width="3"/>
-            <text x="0" y="9" text-anchor="middle" font-size="22" font-weight="900" fill="#ffffff">LOCKED</text>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 37 (Day 5 - OTS / Silhouette): Hundreds of Raised Wave Salutes -->
-      <g id="scene-37" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <circle cx="360" cy="340" r="300" fill="url(#glowWave)" opacity="0.38"/>
-          <!-- Illuminated Stage Screen Ahead -->
-          <rect x="155" y="210" width="410" height="220" rx="12" fill="#0f172a" stroke="#38bdf8" stroke-width="6"/>
-          <circle cx="360" cy="320" r="100" fill="url(#glowColdTV)" opacity="0.35"/>
-          <!-- Foreground & Midground Crowd Arms Rising in Salute -->
-          <g id="s37-arms" stroke="#38bdf8" stroke-width="14" stroke-linecap="round" fill="none">
-            <path d="M110,740 L145,620 Q168,588 184,615"/>
-            <path d="M225,725 L260,605 Q283,573 299,600"/>
-            <path d="M345,720 L380,600 Q403,568 419,595" stroke="#ffd166"/>
-            <path d="M465,725 L500,605 Q523,573 539,600"/>
-            <path d="M580,740 L615,620 Q638,588 654,615"/>
-          </g>
-          <g class="breath" fill="#05070d">
-            <circle cx="95" cy="705" r="36"/><rect x="45" y="745" width="100" height="210" rx="16"/>
-            <circle cx="215" cy="690" r="36"/><rect x="165" y="730" width="100" height="225" rx="16"/>
-            <circle cx="340" cy="685" r="38"/><rect x="288" y="728" width="104" height="227" rx="16"/>
-            <circle cx="465" cy="690" r="36"/><rect x="415" y="730" width="100" height="225" rx="16"/>
-            <circle cx="585" cy="705" r="36"/><rect x="535" y="745" width="100" height="210" rx="16"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 38 (Day 5 - Wide Establishing): 12:00 Sharp — Ron Jones Hits Switch -->
-      <g id="scene-38" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <!-- Stage Clock Reaching 12:00 -->
-          <circle cx="360" cy="240" r="78" fill="#090d16" stroke="#ffd166" stroke-width="6"/>
-          <line x1="360" y1="240" x2="360" y2="195" stroke="#ffd166" stroke-width="5" stroke-linecap="round"/>
-          <g id="s38-min" transform="translate(360,240)">
-            <line x1="0" y1="0" x2="0" y2="-62" stroke="#f8fafc" stroke-width="4" stroke-linecap="round"/>
-          </g>
-          <!-- Giant Stage CRT Console -->
-          <rect x="120" y="365" width="480" height="295" rx="18" fill="#1e293b" stroke="#475569" stroke-width="8"/>
-          <rect x="148" y="392" width="424" height="240" rx="10" fill="#05070c"/>
-          <circle id="s38-btn" cx="545" cy="646" r="12" fill="#e11d48"/>
-          <!-- Ron Jones Stepping to Stage Console -->
-          <g class="breath" transform="translate(260,550)">
-            <circle cx="80" cy="52" r="30" fill="#080c14"/>
-            <path d="M40,95 L120,95 L130,320 L30,320 Z" fill="#080c14"/>
-            <path d="M115,125 L195,98" stroke="#080c14" stroke-width="14" stroke-linecap="round"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 39 (Day 5 - Close-Up Prop): Giant Screen Pure Static Flicker -->
-      <g id="scene-39" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <circle cx="360" cy="405" r="340" fill="url(#glowColdTV)" opacity="0.58"/>
-          <!-- Heavy Vintage Television / Screen Frame -->
-          <rect x="85" y="220" width="550" height="370" rx="22" fill="#1e293b" stroke="#64748b" stroke-width="12"/>
-          <g clip-path="url(#screenClip)">
-            <rect x="112" y="250" width="496" height="310" fill="#090d16"/>
-            <!-- Animated CRT Static Bands & Noise Snow -->
-            <rect id="s39-b1" x="112" y="265" width="496" height="24" fill="#cbd5e1" opacity="0.35"/>
-            <rect id="s39-b2" x="112" y="325" width="496" height="42" fill="#93c5fd" opacity="0.28"/>
-            <rect id="s39-b3" x="112" y="405" width="496" height="18" fill="#ffffff" opacity="0.45"/>
-            <rect id="s39-b4" x="112" y="465" width="496" height="34" fill="#bae6fd" opacity="0.25"/>
-            <rect id="s39-b5" x="112" y="520" width="496" height="14" fill="#e2e8f0" opacity="0.38"/>
-            <rect id="s39-b6" x="112" y="295" width="496" height="8" fill="#ffffff" opacity="0.6"/>
-            <g id="s39-snow"></g>
-          </g>
-          <text x="360" y="655" text-anchor="middle" font-size="28" font-weight="800" fill="#93c5fd" opacity="0.85">NO SIGNAL • सिर्फ़ सन्नाटा</text>
-        </g>
-      </g>
-
-      <!-- SCENE 40 (Day 5 - Split-Screen / Psychological Reveal): Archival Authoritarian Rallies -->
-      <g id="scene-40" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAuditorium)"/>
-          <circle id="s40-glare" cx="360" cy="405" r="320" fill="url(#glowCrimson)" opacity="0.45"/>
-          <rect x="85" y="220" width="550" height="370" rx="22" fill="#181216" stroke="#fb7185" stroke-width="10"/>
-          <g clip-path="url(#screenClip)">
-            <rect x="112" y="250" width="496" height="310" fill="#180a10"/>
-            <!-- Stark Black & White Archival Marching Rally Silhouettes -->
-            <g id="s40-march">
-              <rect x="120" y="275" width="56" height="285" fill="#e11d48" opacity="0.65"/>
-              <rect x="544" y="275" width="56" height="285" fill="#e11d48" opacity="0.65"/>
-              <g fill="#f1f5f9" opacity="0.85">
-                <circle cx="190" cy="435" r="18"/><rect x="172" y="458" width="36" height="105"/>
-                <circle cx="255" cy="430" r="19"/><rect x="236" y="454" width="38" height="109"/>
-                <circle cx="325" cy="425" r="20"/><rect x="305" y="450" width="40" height="113"/>
-                <circle cx="395" cy="425" r="20"/><rect x="375" y="450" width="40" height="113"/>
-                <circle cx="465" cy="430" r="19"/><rect x="446" y="454" width="38" height="109"/>
-                <circle cx="530" cy="435" r="18"/><rect x="512" y="458" width="36" height="105"/>
-              </g>
-            </g>
-          </g>
-          <!-- Stunned Front-Row Silhouettes Reflected Below -->
-          <g class="breath" fill="#040509" stroke="#fb7185" stroke-width="1.5">
-            <circle cx="165" cy="705" r="32"/><rect x="122" y="742" width="86" height="190" rx="14"/>
-            <circle cx="360" cy="695" r="34"/><rect x="315" y="734" width="90" height="198" rx="14"/>
-            <circle cx="555" cy="705" r="32"/><rect x="512" y="742" width="86" height="190" rx="14"/>
-          </g>
-        </g>
-      </g>
-
-      <!-- SCENE 41 (Lesson - Wide Establishing): Dead Silence & Pale Shocked Faces -->
-      <g id="scene-41" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
-          <circle id="s41-haze" cx="360" cy="450" r="300" fill="url(#glowColdTV)" opacity="0.18"/>
-          <!-- Dark Switched-Off Screen -->
-          <rect x="145" y="210" width="430" height="220" rx="10" fill="#090a0d" stroke="#334155" stroke-width="6"/>
-          <!-- Still, Lowered Heads in Pale Silence -->
-          <g class="breath" fill="#12151c" stroke="#475569" stroke-width="1.5">
-            <circle cx="120" cy="595" r="28"/><rect x="82" y="628" width="76" height="175" rx="10"/>
-            <circle cx="240" cy="590" r="28"/><rect x="202" y="623" width="76" height="180" rx="10"/>
-            <circle cx="360" cy="585" r="28"/><rect x="322" y="618" width="76" height="185" rx="10"/>
-            <circle cx="480" cy="590" r="28"/><rect x="442" y="623" width="76" height="180" rx="10"/>
-            <circle cx="600" cy="595" r="28"/><rect x="562" y="628" width="76" height="175" rx="10"/>
-          </g>
-          <text x="360" y="330" text-anchor="middle" font-size="34" font-weight="900" fill="#94a3b8" opacity="0.65">मुर्दा सन्नाटा</text>
-        </g>
-      </g>
-
-      <!-- SCENE 42 (Lesson - OTS / Silhouette): Ron Jones Explaining the Psychological Mirror -->
-      <g id="scene-42" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
-          <circle id="s42-halo" cx="360" cy="470" r="260" fill="url(#glowGold)" opacity="0.34"/>
-          <!-- Honest Warm Stage Spotlight on Teacher -->
-          <polygon points="360,90 175,850 545,850" fill="url(#lightShaftGrad)" opacity="0.55"/>
-          <g class="breath" transform="translate(275,415)">
-            <circle cx="85" cy="65" r="36" fill="#0d1118" stroke="#ffd166" stroke-width="2"/>
-            <path d="M25,120 Q85,104 145,120 L158,415 L12,415 Z" fill="#0d1118"/>
-          </g>
-          <!-- Standing Microphone -->
-          <line x1="395" y1="560" x2="395" y2="830" stroke="#94a3b8" stroke-width="6"/>
-          <circle cx="395" cy="552" r="12" fill="#cbd5e1"/>
-        </g>
-      </g>
-
-      <!-- SCENE 43 (Lesson - Close-Up Prop): Membership Cards Dropping to Floor -->
-      <g id="scene-43" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgSilence)"/>
-          <polygon points="-40,720 760,720 820,1320 -100,1320" fill="#14161c"/>
-          <circle cx="360" cy="560" r="260" fill="url(#glowGold)" opacity="0.22"/>
-          <!-- Falling Membership Cards & Red-X Slips -->
-          <g id="s43-f1" transform="translate(150,240) rotate(-18)"><rect x="0" y="0" width="115" height="155" rx="10" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="3"/><path d="M22,72 Q58,42 92,72" fill="none" stroke="#ffffff" stroke-width="6"/></g>
-          <g id="s43-f2" transform="translate(450,210) rotate(22)"><rect x="0" y="0" width="115" height="155" rx="10" fill="#f8fafc" stroke="#dc2626" stroke-width="4"/><line x1="30" y1="45" x2="85" y2="110" stroke="#dc2626" stroke-width="12"/><line x1="85" y1="45" x2="30" y2="110" stroke="#dc2626" stroke-width="12"/></g>
-          <g id="s43-f3" transform="translate(300,320) rotate(8)"><rect x="0" y="0" width="120" height="160" rx="10" fill="url(#cardBlueGrad)" stroke="#ffd166" stroke-width="3"/><text x="60" y="90" text-anchor="middle" font-size="18" font-weight="900" fill="#ffd166">WAVE</text></g>
-          <g id="s43-f4" transform="translate(215,430) rotate(-28)"><rect x="0" y="0" width="110" height="145" rx="10" fill="url(#cardBlueGrad)" stroke="#60a5fa" stroke-width="2"/></g>
-          <g id="s43-f5" transform="translate(415,450) rotate(14)"><rect x="0" y="0" width="110" height="145" rx="10" fill="url(#paperNoteGrad)" stroke="#b91c1c" stroke-width="2"/></g>
-        </g>
-      </g>
-
-      <!-- SCENE 44 (Lesson - Split-Screen Reveal): 1967 Waves vs 2026 Digital Echo Chambers -->
-      <g id="scene-44" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <g clip-path="url(#leftHalf)">
-            <rect x="0" y="0" width="360" height="1280" fill="url(#bgWaveBlue)"/>
-            <rect x="40" y="290" width="280" height="220" rx="10" fill="url(#chalkboardGrad)" stroke="#5c3a21" stroke-width="8"/>
-            <path d="M80,385 Q180,325 280,385" fill="none" stroke="#ffffff" stroke-width="8" stroke-linecap="round"/>
-            <path d="M80,430 Q180,370 280,430" fill="none" stroke="#bae6fd" stroke-width="6" stroke-linecap="round"/>
-            <text x="180" y="250" text-anchor="middle" font-size="28" font-weight="900" fill="#bae6fd">1967</text>
-          </g>
-          <g clip-path="url(#rightHalf)">
-            <rect x="360" y="0" width="360" height="1280" fill="url(#bgDigital)"/>
-            <circle cx="540" cy="470" r="200" fill="url(#glowCrimson)" opacity="0.34"/>
-            <text x="540" y="250" text-anchor="middle" font-size="28" font-weight="900" fill="#fb7185">आज का एल्गोरिदम</text>
-            <!-- Pulsing Echo Chamber Rings -->
-            <circle id="s44-ring1" cx="540" cy="495" r="130" fill="none" stroke="#fb7185" stroke-width="4" stroke-dasharray="18 10"/>
-            <circle id="s44-ring2" cx="540" cy="495" r="175" fill="none" stroke="#38bdf8" stroke-width="3" stroke-dasharray="12 12"/>
-            <!-- Smartphone Frame -->
-            <rect x="470" y="375" width="140" height="240" rx="20" fill="#090d1a" stroke="#94a3b8" stroke-width="5"/>
-            <g id="s44-feed">
-              <rect x="488" y="405" width="104" height="36" rx="6" fill="#e11d48" opacity="0.82"/>
-              <rect x="488" y="455" width="104" height="36" rx="6" fill="#1d4ed8" opacity="0.82"/>
-              <rect x="488" y="505" width="104" height="36" rx="6" fill="#e11d48" opacity="0.82"/>
-              <rect x="488" y="555" width="104" height="36" rx="6" fill="#334155" opacity="0.82"/>
-            </g>
-          </g>
-          <rect x="356" y="140" width="8" height="840" rx="4" fill="#ffd166"/>
-        </g>
-      </g>
-
-      <!-- SCENE 45 (Lesson - Wide Establishing Finale): Fading Waves & Golden Beacon of Questioning -->
-      <g id="scene-45" class="scene-layer" opacity="0" display="none">
-        <g class="cam">
-          <rect x="-60" y="-60" width="840" height="1400" fill="url(#bgAwakening)"/>
-          <circle id="s45-beacon" cx="360" cy="400" r="280" fill="url(#glowGold)" opacity="0.62"/>
-          <!-- Fading Third Wave Chalk Marks -->
-          <g id="s45-wave" fill="none" stroke="#94a3b8" stroke-width="8" stroke-linecap="round" opacity="0.5">
-            <path d="M120,560 Q240,480 360,550 T600,520"/>
-            <path d="M120,615 Q240,535 360,605 T600,575"/>
-          </g>
-          <!-- Steady Golden Beacon Question Mark -->
-          <text x="360" y="470" text-anchor="middle" font-size="210" font-weight="900" fill="#ffd166">?</text>
-          <!-- Grounded Free-Thinking Individual Silhouette -->
-          <g class="breath" transform="translate(305,610)">
-            <circle cx="55" cy="44" r="28" fill="#090a0e" stroke="#ffd166" stroke-width="2.5"/>
-            <path d="M18,86 L92,86 L100,260 L10,260 Z" fill="#090a0e"/>
-          </g>
-          <text x="360" y="215" text-anchor="middle" font-size="30" font-weight="900" fill="#fff3b0" opacity="0.92">सवाल पूछना ही आज़ादी है</text>
-        </g>
-      </g>
-
-    </g>
-
-    <!-- Ambient Floating Dust & Embers Layer -->
+    <rect width="720" height="1280" fill="#04060c"/>
+    <g id="scenes-root"></g>
+    <g id="rain-layer" opacity="0"></g>
     <g id="motes-layer"></g>
   </svg>
 
   <div id="vignette"></div>
-  <div id="scene-badge">1967 का अनोखा प्रयोग</div>
+  <div id="twist-flash"></div>
+
+  <div id="top-hud">
+    <div id="chapter-pill">अध्याय एक</div>
+    <div id="scene-badge">सात सेकंड का मौन</div>
+  </div>
+
+  <div id="speaker-row">
+    <div id="speaker-badge">सूत्रधार</div>
+  </div>
 
   <div id="subtitle-pill">
     <div id="caption-words"></div>
@@ -1397,89 +285,510 @@
 
 <script>
 const JOB = __JOB_DATA__;
+const NS = "http://www.w3.org/2000/svg";
 
-function clamp01(v) {
-  return Math.max(0, Math.min(1, v));
+function el(tag, attrs, parent) {
+  const node = document.createElementNS(NS, tag);
+  if (attrs) {
+    for (const [k, v] of Object.entries(attrs)) {
+      node.setAttribute(k, String(v));
+    }
+  }
+  if (parent) parent.appendChild(node);
+  return node;
 }
 
-function smoothstep(edge0, edge1, x) {
-  const t = clamp01((x - edge0) / (edge1 - edge0));
+function clamp01(x) { return Math.max(0, Math.min(1, x)); }
+function smoothstep(a, b, x) {
+  const t = clamp01((x - a) / Math.max(0.0001, b - a));
   return t * t * (3 - 2 * t);
 }
 
-// Create ambient floating dust motes (30 subtle atmospheric particles)
+// Reusable 2D Dark Anime Vector Primitives
+function drawAnimeEye(parent, cx, cy, scale, irisGrad, pupilR, lookX, glare, idPrefix) {
+  const g = el("g", { transform: `translate(${cx},${cy}) scale(${scale})` }, parent);
+  // Sclera & deep lid shadow
+  el("path", { d: "M-95,0 Q-20,-48 90,-10 Q35,34 -95,0 Z", fill: "#e2e8f0" }, g);
+  el("path", { d: "M-95,0 Q-20,-48 90,-10 Q10,-18 -95,0 Z", fill: "rgba(15,23,42,0.45)" }, g);
+  // Iris & dynamic pupil
+  const iris = el("g", { ...(idPrefix ? { id: `${idPrefix}-iris` } : {}), transform: `translate(${lookX || 0}, 0)` }, g);
+  el("circle", { cx: 0, cy: -6, r: 30, fill: `url(#${irisGrad})` }, iris);
+  el("circle", { cx: 0, cy: -6, r: 29, fill: "none", stroke: "#020617", "stroke-width": 3 }, iris);
+  el("circle", { ...(idPrefix ? { id: `${idPrefix}-pupil` } : {}), cx: 0, cy: -6, r: pupilR || 12, fill: "#020617" }, iris);
+  el("circle", { cx: -11, cy: -16, r: 7.5, fill: "#ffffff", opacity: 0.95 }, iris);
+  el("circle", { cx: 12, cy: 4, r: 4, fill: "#ffffff", opacity: 0.78 }, iris);
+  // Sharp anime lashes & brow
+  el("path", { d: "M-104,4 Q-20,-56 96,-12 L88,-4 Q-18,-42 -96,4 Z", fill: "#020617" }, g);
+  el("path", { d: "M-82,8 Q-12,30 76,6", fill: "none", stroke: "#020617", "stroke-width": 4.5, "stroke-linecap": "round" }, g);
+  el("path", { d: "M-98,-46 Q-10,-72 95,-36", fill: "none", stroke: "#0f172a", "stroke-width": 8, "stroke-linecap": "round" }, g);
+  if (glare) {
+    el("polygon", { points: "-115,-55 110,-55 85,45 -115,45", fill: "rgba(255,255,255,0.16)", stroke: "#94a3b8", "stroke-width": 3 }, g);
+    el("polygon", { points: "-85,-48 -35,-48 -70,38 -108,38", fill: "rgba(255,255,255,0.78)" }, g);
+  }
+  return g;
+}
+
+function drawAnimeBust(parent, opts) {
+  const {
+    cx = 360, cy = 620, scale = 1.0,
+    rim = "#38bdf8", coat = "#0b1120", hair = "#05070e",
+    iris = "irisCyan", expr = "calm", glasses = false,
+    shadowHalf = false, female = false, old = false, id = ""
+  } = opts;
+
+  const g = el("g", { id, transform: `translate(${cx},${cy}) scale(${scale})` }, parent);
+  // Shoulders & high collar anime coat
+  el("path", { d: "M-185,310 L-135,120 L-58,82 L58,82 L135,120 L185,310 Z", fill: coat }, g);
+  el("path", { d: "M-185,310 L-135,120 L-58,82", fill: "none", stroke: rim, "stroke-width": 3.5, opacity: 0.85 }, g);
+  el("path", { d: "M185,310 L135,120 L58,82", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.65 }, g);
+  // High upturned anime collar & shirt tie
+  el("polygon", { points: "-72,145 -48,68 -16,105", fill: "#1e293b", stroke: rim, "stroke-width": 1.8 }, g);
+  el("polygon", { points: "72,145 48,68 16,105", fill: "#1e293b", stroke: rim, "stroke-width": 1.8 }, g);
+  el("polygon", { points: "-28,96 28,96 0,210", fill: "#e2e8f0", opacity: 0.9 }, g);
+  el("polygon", { points: "-9,96 9,96 6,215 0,235 -6,215", fill: old ? "#7f1d1d" : "#e11d48" }, g);
+
+  // Neck
+  el("rect", { x: -24, y: 35, width: 48, height: 68, fill: "#a1887f" }, g);
+  el("polygon", { points: "-24,35 24,35 0,68", fill: "rgba(10,10,18,0.55)" }, g);
+
+  // Sharp anime jawline face
+  const jawPath = female
+    ? "M-58,-75 L58,-75 L52,5 L0,52 L-52,5 Z"
+    : "M-64,-78 L64,-78 L58,10 L0,58 L-58,10 Z";
+  el("path", { d: jawPath, fill: shadowHalf ? "url(#skinShadow)" : "url(#skinCool)" }, g);
+  if (shadowHalf) {
+    el("path", { d: "M-64,-78 L0,-78 L0,58 L-58,10 Z", fill: "rgba(4,6,14,0.68)" }, g);
+  }
+
+  // Eyes
+  const eyeY = -12;
+  const eyeTilt = expr === "intense" || expr === "smirk" ? 6 : (expr === "shock" ? -4 : 2);
+  [-28, 28].forEach((ex, idx) => {
+    const dir = idx === 0 ? 1 : -1;
+    const eg = el("g", { transform: `translate(${ex},${eyeY}) rotate(${dir * eyeTilt})` }, g);
+    const h = expr === "shock" ? 13 : 9;
+    el("ellipse", { cx: 0, cy: 0, rx: 16, ry: h, fill: "#f8fafc" }, eg);
+    el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 6.5 : 8, fill: `url(#${iris})` }, eg);
+    el("circle", { cx: 0, cy: 0, r: expr === "shock" ? 3 : 4, fill: "#020617" }, eg);
+    el("circle", { cx: -3, cy: -3, r: 2.2, fill: "#ffffff" }, eg);
+    el("path", { d: `M-18,${-h + 2} Q0,${-h - 5} 18,${-h + 2}`, fill: "none", stroke: "#020617", "stroke-width": 4 }, eg);
+    const browY = expr === "shock" ? -18 : -13;
+    el("path", { d: `M-18,${browY} L16,${browY + dir * (expr === "intense" ? 4 : 1)}`, fill: "none", stroke: "#020617", "stroke-width": 3.5 }, eg);
+  });
+
+  // Glasses glare for Professor Sen
+  if (glasses) {
+    el("rect", { x: -50, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.22)", stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
+    el("rect", { x: 8, y: -26, width: 42, height: 26, rx: 3, fill: "rgba(255,255,255,0.22)", stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
+    el("line", { x1: -8, y1: -14, x2: 8, y2: -14, stroke: "#cbd5e1", "stroke-width": 2.5 }, g);
+    if (expr === "glare") {
+      el("polygon", { points: "-46,-24 -22,-24 -36,-2 -48,-2", fill: "#ffffff", opacity: 0.88 }, g);
+      el("polygon", { points: "12,-24 36,-24 22,-2 10,-2", fill: "#ffffff", opacity: 0.88 }, g);
+    }
+  }
+
+  // Nose & Mouth
+  el("path", { d: "M0,2 L-3,16 L3,18", fill: "none", stroke: "#5c4a45", "stroke-width": 2 }, g);
+  if (expr === "smirk") {
+    el("path", { d: "M-16,32 Q2,36 22,26", fill: "none", stroke: "#1e1b18", "stroke-width": 2.8, "stroke-linecap": "round" }, g);
+  } else if (expr === "shock") {
+    el("ellipse", { cx: 0, cy: 35, rx: 8, ry: 6, fill: "#1e1b18" }, g);
+  } else {
+    el("line", { x1: -14, y1: 33, x2: 14, y2: 32, stroke: "#1e1b18", "stroke-width": 2.6, "stroke-linecap": "round" }, g);
+  }
+
+  // Hair silhouette
+  if (female) {
+    el("path", { d: "M-76,48 Q-84,-80 0,-125 Q84,-80 76,48 L56,12 L48,-62 L18,-28 L0,-65 L-22,-24 L-52,-62 L-56,12 Z", fill: hair }, g);
+    el("path", { d: "M-72,-45 Q0,-125 72,-45", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.7 }, g);
+  } else if (old) {
+    el("path", { d: "M-68,-12 Q-74,-108 0,-120 Q74,-108 68,-12 L58,-52 L28,-74 L0,-56 L-28,-74 L-58,-52 Z", fill: "#334155" }, g);
+    el("path", { d: "M-48,-82 Q0,-112 48,-82", fill: "none", stroke: "#cbd5e1", "stroke-width": 4, opacity: 0.65 }, g);
+  } else {
+    el("path", { d: "M-74,-8 L-86,-52 L-58,-96 L-22,-130 L8,-105 L44,-132 L78,-84 L84,-34 L66,-8 L48,-58 L22,-18 L2,-66 L-18,-14 L-44,-58 Z", fill: hair }, g);
+    el("path", { d: "M-58,-96 L-22,-130 L8,-105 L44,-132 L78,-84", fill: "none", stroke: rim, "stroke-width": 2.5, opacity: 0.8 }, g);
+  }
+  return g;
+}
+
+function drawChessPiece(parent, type, x, y, sc, fill, rim) {
+  const g = el("g", { transform: `translate(${x},${y}) scale(${sc})` }, parent);
+  if (type === "king") {
+    el("path", { d: "M-32,75 L32,75 L24,52 L16,-25 L26,-42 L-26,-42 L-16,-25 L-24,52 Z", fill, stroke: rim, "stroke-width": 2.5 }, g);
+    el("rect", { x: -5, y: -76, width: 10, height: 34, fill, stroke: rim, "stroke-width": 2 }, g);
+    el("rect", { x: -16, y: -65, width: 32, height: 9, fill, stroke: rim, "stroke-width": 2 }, g);
+  } else if (type === "knight") {
+    el("path", { d: "M-30,75 L32,75 L26,48 L18,-10 L30,-48 L8,-72 L-24,-45 L-32,-18 L-10,-14 L-22,48 Z", fill, stroke: rim, "stroke-width": 2.5 }, g);
+  } else {
+    el("path", { d: "M-24,65 L24,65 L14,-15 L-14,-15 Z", fill, stroke: rim, "stroke-width": 2 }, g);
+    el("circle", { cx: 0, cy: -30, r: 18, fill, stroke: rim, "stroke-width": 2 }, g);
+  }
+  return g;
+}
+
+function drawSkyline(parent, yBase, color) {
+  const heights = [190, 280, 160, 340, 230, 300, 175, 260, 210];
+  let x = -30;
+  heights.forEach((h, i) => {
+    const w = 88;
+    el("rect", { x, y: yBase - h, width: w - 6, height: h + 40, fill: color }, parent);
+    for (let r = 0; r < 5; r++) {
+      if ((i + r) % 3 === 0) {
+        el("rect", { x: x + 16, y: yBase - h + 28 + r * 36, width: 16, height: 14, fill: "#fbbf24", opacity: 0.45 }, parent);
+      }
+    }
+    x += w;
+  });
+}
+
+// Build all 34 bespoke dark anime scenes
+const root = document.getElementById("scenes-root");
+const P = {}; // animated element cache
+const sceneNodes = [];
+const sceneMeta = [];
+
+function addScene(idx, bgId, orbId, orbX, orbY, builderFn) {
+  const sg = el("g", { id: `scene-${idx}`, opacity: 0, display: "none" }, root);
+  const cam = el("g", { id: `cam-${idx}` }, sg);
+  el("rect", { x: -90, y: -90, width: 900, height: 1460, fill: `url(#${bgId})` }, cam);
+  if (orbId) {
+    el("circle", { id: `orb-${idx}`, cx: orbX, cy: orbY, r: 340, fill: `url(#${orbId})`, opacity: 0.72 }, cam);
+  }
+  const content = el("g", { id: `cnt-${idx}` }, cam);
+  builderFn(content, idx);
+  sceneNodes.push(sg);
+  P[`cam-${idx}`] = cam;
+  P[`orb-${idx}`] = document.getElementById(`orb-${idx}`);
+}
+
+function buildAllScenes() {
+  // 0: 7-Second Silence Hook — Close-up dark anime eye reflecting 07s ring
+  addScene(0, "bgCrimsonDark", "orbCrimson", 360, 460, (c) => {
+    drawAnimeEye(c, 360, 440, 2.1, "irisCrimson", 15, 0, false, "s0");
+    el("circle", { cx: 360, cy: 760, r: 120, fill: "rgba(5,7,14,0.8)", stroke: "#e11d48", "stroke-width": 4 }, c);
+    P["s0-arc"] = el("circle", { cx: 360, cy: 760, r: 102, fill: "none", stroke: "#ffd166", "stroke-width": 8, "stroke-dasharray": "640", "stroke-dashoffset": "640", transform: "rotate(-90 360 760)" }, c);
+    el("text", { x: 360, y: 782, "text-anchor": "middle", "font-size": 64, "font-weight": 900, fill: "#ffffff" }, c).textContent = "07";
+    P["s0-pupil"] = document.getElementById("s0-pupil");
+  });
+
+  // 1: Night Library & Aarav
+  addScene(1, "bgLibraryWarm", "orbCyan", 510, 420, (c) => {
+    el("rect", { x: 420, y: 160, width: 230, height: 420, fill: "#0b192c", stroke: "#1e293b", "stroke-width": 10 }, c);
+    el("polygon", { points: "420,160 650,160 400,860 120,860", fill: "url(#lightShaft)" }, c);
+    for (let i = 0; i < 4; i++) el("rect", { x: 40, y: 210 + i * 110, width: 220, height: 18, fill: "#1e293b" }, c);
+    drawAnimeBust(c, { cx: 310, cy: 565, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "smirk" });
+    P["s1-pen"] = el("rect", { x: 480, y: 740, width: 120, height: 10, rx: 4, fill: "#38bdf8", transform: "rotate(-22 540 745)" }, c);
+  });
+
+  // 2: Micro-Expressions HUD
+  addScene(2, "bgMidnight", "orbCyan", 360, 480, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 510, scale: 1.5, rim: "#38bdf8", iris: "irisCyan", expr: "intense", shadowHalf: true });
+    el("rect", { x: 80, y: 210, width: 560, height: 590, rx: 16, fill: "none", stroke: "rgba(56,189,248,0.4)", "stroke-width": 2, "stroke-dasharray": "14 10" }, c);
+    P["s2-scan"] = el("line", { x1: 85, y1: 280, x2: 635, y2: 280, stroke: "#38bdf8", "stroke-width": 4, opacity: 0.78 }, c);
+    el("polyline", { points: "110,740 190,740 220,695 250,775 280,740 380,740 410,670 445,785 480,740 610,740", fill: "none", stroke: "#e11d48", "stroke-width": 4.5 }, c);
+  });
+
+  // 3: Professor Sen Warning by Chessboard
+  addScene(3, "bgLibraryWarm", "orbAmber", 360, 420, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 495, scale: 1.55, rim: "#f59e0b", coat: "#171717", iris: "irisAmber", expr: "glare", glasses: true, old: true });
+    el("polygon", { points: "60,760 660,760 740,1040 -20,1040", fill: "#111827", stroke: "#f59e0b", "stroke-width": 2.5 }, c);
+    P["s3-piece"] = drawChessPiece(c, "king", 360, 810, 0.95, "#05070e", "#ffd166");
+  });
+
+  // 4: Dark Inner Ego Voice
+  addScene(4, "bgCrimsonDark", "orbCrimson", 360, 470, (c) => {
+    P["s4-aura"] = el("circle", { cx: 360, cy: 480, r: 240, fill: "none", stroke: "#e11d48", "stroke-width": 6, opacity: 0.55 }, c);
+    el("path", { d: "M120,960 L185,430 Q360,210 535,430 L600,960 Z", fill: "#040205", stroke: "#e11d48", "stroke-width": 3 }, c);
+    el("ellipse", { cx: 290, cy: 440, rx: 32, ry: 12, fill: "#e11d48", transform: "rotate(14 290 440)" }, c);
+    el("ellipse", { cx: 430, cy: 440, rx: 32, ry: 12, fill: "#e11d48", transform: "rotate(-14 430 440)" }, c);
+    drawAnimeBust(c, { cx: 360, cy: 670, scale: 1.2, rim: "#e11d48", iris: "irisCrimson", expr: "smirk" });
+  });
+
+  // 5: Dopamine Loop Rule
+  addScene(5, "bgVioletNeon", "orbViolet", 360, 480, (c) => {
+    const pts = [[180,310],[520,290],[360,470],[160,640],[540,660],[360,800]];
+    const links = [[0,2],[1,2],[2,3],[2,4],[3,5],[4,5],[0,1]];
+    links.forEach(([a,b]) => el("line", { x1: pts[a][0], y1: pts[a][1], x2: pts[b][0], y2: pts[b][1], stroke: "#a855f7", "stroke-width": 4, opacity: 0.65 }, c));
+    P["s5-pulse"] = el("circle", { cx: 360, cy: 470, r: 58, fill: "#ffd166", opacity: 0.85 }, c);
+    pts.forEach(([x,y]) => el("circle", { cx: x, cy: y, r: 18, fill: "#e11d48", stroke: "#fde68a", "stroke-width": 3 }, c));
+  });
+
+  // 6: Ananya in Rain + Falling Chess Note
+  addScene(6, "bgStormBlue", "orbViolet", 360, 420, (c) => {
+    drawSkyline(c, 830, "#09101f");
+    // Umbrella & Ananya silhouette
+    el("path", { d: "M170,400 Q360,250 550,400 Z", fill: "#1e1b4b", stroke: "#a855f7", "stroke-width": 3 }, c);
+    el("line", { x1: 360, y1: 330, x2: 360, y2: 590, stroke: "#94a3b8", "stroke-width": 5 }, c);
+    drawAnimeBust(c, { cx: 360, cy: 590, scale: 1.25, rim: "#c084fc", iris: "irisAmber", female: true, expr: "calm" });
+    P["s6-note"] = el("g", { transform: "translate(500,560) rotate(16)" }, c);
+    el("rect", { x: -34, y: -44, width: 68, height: 88, fill: "#fef3c7", stroke: "#475569", "stroke-width": 2 }, P["s6-note"]);
+    el("text", { x: 0, y: 12, "text-anchor": "middle", "font-size": 28, "font-weight": 900, fill: "#0f172a" }, P["s6-note"]).textContent = "E4";
+  });
+
+  // 7: Aarav Analyzing Ananya
+  addScene(7, "bgMidnight", "orbCyan", 360, 470, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 530, scale: 1.6, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
+    P["s7-ring"] = el("circle", { cx: 405, cy: 510, r: 62, fill: "none", stroke: "#38bdf8", "stroke-width": 3, "stroke-dasharray": "12 8" }, c);
+  });
+
+  // 8: Mirroring Cafe Split-Screen
+  addScene(8, "bgVioletNeon", "orbAmber", 360, 490, (c) => {
+    const l = el("g", { "clip-path": "url(#leftHalf)" }, c);
+    drawAnimeBust(l, { cx: 190, cy: 560, scale: 1.22, rim: "#38bdf8", iris: "irisCyan", expr: "calm" });
+    el("rect", { x: 145, y: 760, width: 52, height: 54, rx: 6, fill: "#e2e8f0", stroke: "#38bdf8", "stroke-width": 2.5 }, l);
+    const r = el("g", { "clip-path": "url(#rightHalf)" }, c);
+    drawAnimeBust(r, { cx: 530, cy: 560, scale: 1.22, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
+    el("rect", { x: 523, y: 760, width: 52, height: 54, rx: 6, fill: "#e2e8f0", stroke: "#c084fc", "stroke-width": 2.5 }, r);
+    P["s8-line"] = el("line", { x1: 360, y1: 160, x2: 360, y2: 960, stroke: "#ffd166", "stroke-width": 5 }, c);
+  });
+
+  // 9: Ananya's Psychological Bait
+  addScene(9, "bgVioletNeon", "orbCrimson", 360, 450, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 535, scale: 1.65, rim: "#e879f9", iris: "irisAmber", female: true, expr: "smirk", shadowHalf: true });
+  });
+
+  // 10: Dopamine Spike in Aarav's Brain
+  addScene(10, "bgCrimsonDark", "orbAmber", 360, 470, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 560, scale: 1.45, rim: "#ffd166", iris: "irisAmber", expr: "intense" });
+    P["s10-bolt"] = el("polyline", { points: "170,280 310,410 265,430 430,570", fill: "none", stroke: "#ffd166", "stroke-width": 9, "stroke-linecap": "round" }, c);
+    el("polyline", { points: "560,290 420,420 465,440 310,565", fill: "none", stroke: "#e11d48", "stroke-width": 7, "stroke-linecap": "round" }, c);
+  });
+
+  // 11: Seminar Hall 7-Second Stare
+  addScene(11, "bgMidnight", "orbCyan", 360, 450, (c) => {
+    for (let i = 0; i < 6; i++) el("circle", { cx: 110 + i * 100, cy: 840, r: 36, fill: "#0f172a" }, c);
+    drawAnimeBust(c, { cx: 360, cy: 510, scale: 1.45, rim: "#38bdf8", iris: "irisCyan", expr: "intense" });
+    P["s11-timer"] = el("circle", { cx: 360, cy: 250, r: 58, fill: "rgba(4,6,14,0.85)", stroke: "#ffd166", "stroke-width": 6 }, c);
+    el("text", { x: 360, y: 266, "text-anchor": "middle", "font-size": 42, "font-weight": 900, fill: "#ffd166" }, c).textContent = "7s";
+  });
+
+  // 12: Cold Half-Glance
+  addScene(12, "bgStormBlue", "orbViolet", 500, 460, (c) => {
+    drawAnimeBust(c, { cx: 245, cy: 585, scale: 1.35, rim: "#38bdf8", iris: "irisCyan", expr: "shock" });
+    P["s12-ananya"] = drawAnimeBust(c, { cx: 560, cy: 540, scale: 1.1, rim: "#a855f7", iris: "irisAmber", female: true, expr: "calm", shadowHalf: true });
+  });
+
+  // 13: Corridor Warning from Professor Sen
+  addScene(13, "bgLibraryWarm", "orbAmber", 360, 440, (c) => {
+    el("polygon", { points: "120,140 600,140 500,860 220,860", fill: "#0c1322", stroke: "#1e293b", "stroke-width": 4 }, c);
+    drawAnimeBust(c, { cx: 360, cy: 540, scale: 1.5, rim: "#f59e0b", coat: "#111827", iris: "irisAmber", glasses: true, old: true, expr: "calm" });
+  });
+
+  // 14: CCTV Twist Footage
+  addScene(14, "bgVoid", "orbCrimson", 360, 420, (c) => {
+    el("rect", { x: 90, y: 240, width: 540, height: 370, rx: 18, fill: "#071019", stroke: "#475569", "stroke-width": 14 }, c);
+    const screen = el("g", { "clip-path": "url(#tvClip)" }, c);
+    drawAnimeBust(screen, { cx: 360, cy: 480, scale: 0.9, rim: "#94a3b8", iris: "irisAmber", female: true, expr: "calm" });
+    P["s14-rec"] = el("circle", { cx: 145, cy: 295, r: 11, fill: "#e11d48" }, screen);
+    el("text", { x: 170, y: 304, "font-size": 24, "font-weight": 900, fill: "#e11d48" }, screen).textContent = "REC  00:20:14";
+    for (let y = 265; y < 590; y += 16) el("line", { x1: 110, y1: y, x2: 610, y2: y, stroke: "rgba(255,255,255,0.06)", "stroke-width": 2 }, screen);
+    el("text", { x: 360, y: 740, "text-anchor": "middle", "font-size": 30, "font-weight": 800, fill: "#fda4af" }, c).textContent = "बीस मिनट पहले...";
+  });
+
+  // 15: Puppet Strings Twist
+  addScene(15, "bgCrimsonDark", "orbCrimson", 360, 460, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 610, scale: 1.35, rim: "#e11d48", iris: "irisCrimson", expr: "shock", shadowHalf: true });
+    P["s15-strings"] = el("g", {}, c);
+    [210, 290, 360, 430, 510].forEach((x) => {
+      el("line", { x1: x, y1: 60, x2: 360 + (x - 360) * 0.45, y2: 660, stroke: "#fb7185", "stroke-width": 3, opacity: 0.85 }, P["s15-strings"]);
+    });
+  });
+
+  // 16: Fake Secret in Diary
+  addScene(16, "bgLibraryWarm", "orbAmber", 360, 520, (c) => {
+    el("polygon", { points: "110,360 610,360 650,860 70,860", fill: "#1e120a" }, c);
+    el("rect", { x: 155, y: 310, width: 410, height: 480, rx: 10, fill: "#f5ebd6", stroke: "#78350f", "stroke-width": 8 }, c);
+    el("line", { x1: 360, y1: 310, x2: 360, y2: 790, stroke: "#d6c5a3", "stroke-width": 4 }, c);
+    P["s16-ink"] = el("path", { d: "M195,430 L325,430 M195,485 L310,485 M395,430 L525,430 M395,485 L515,485", stroke: "#b91c1c", "stroke-width": 7, "stroke-linecap": "round", "stroke-dasharray": "600", "stroke-dashoffset": "600" }, c);
+  });
+
+  // 17: False Victory Chess Trap
+  addScene(17, "bgCrimsonDark", "orbCrimson", 360, 500, (c) => {
+    el("polygon", { points: "90,420 630,420 710,880 10,880", fill: "#0f172a", stroke: "#475569", "stroke-width": 3 }, c);
+    drawChessPiece(c, "pawn", 210, 680, 0.7, "#cbd5e1", "#38bdf8");
+    drawChessPiece(c, "pawn", 500, 690, 0.7, "#cbd5e1", "#38bdf8");
+    P["s17-king"] = drawChessPiece(c, "king", 360, 540, 1.55, "#050205", "#e11d48");
+  });
+
+  // 18: Stormy Rooftop Confrontation
+  addScene(18, "bgStormBlue", "orbViolet", 360, 380, (c) => {
+    drawSkyline(c, 850, "#050914");
+    P["s18-bolt"] = el("polyline", { points: "510,70 445,240 495,255 410,440", fill: "none", stroke: "#e0f2fe", "stroke-width": 8, opacity: 0.9 }, c);
+    drawAnimeBust(c, { cx: 360, cy: 575, scale: 1.4, rim: "#c084fc", iris: "irisAmber", female: true, expr: "smirk" });
+  });
+
+  // 19: Aarav Smirk Freezing
+  addScene(19, "bgStormBlue", "orbCyan", 360, 480, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 540, scale: 1.55, rim: "#38bdf8", iris: "irisCyan", expr: "shock", shadowHalf: true });
+  });
+
+  // 20: Vintage Tape Recorder Twist
+  addScene(20, "bgCrimsonDark", "orbCrimson", 360, 500, (c) => {
+    el("rect", { x: 110, y: 310, width: 500, height: 320, rx: 22, fill: "#1e293b", stroke: "#64748b", "stroke-width": 6 }, c);
+    el("rect", { x: 165, y: 360, width: 390, height: 145, rx: 10, fill: "#090d16", stroke: "#475569", "stroke-width": 3 }, c);
+    P["s20-r1"] = el("g", { transform: "translate(270,432)" }, c);
+    P["s20-r2"] = el("g", { transform: "translate(450,432)" }, c);
+    [P["s20-r1"], P["s20-r2"]].forEach((rg) => {
+      el("circle", { cx: 0, cy: 0, r: 36, fill: "none", stroke: "#e11d48", "stroke-width": 5 }, rg);
+      el("line", { x1: -28, y1: 0, x2: 28, y2: 0, stroke: "#ffd166", "stroke-width": 4 }, rg);
+      el("line", { x1: 0, y1: -28, x2: 0, y2: 28, stroke: "#ffd166", "stroke-width": 4 }, rg);
+    });
+    el("rect", { x: 245, y: 540, width: 64, height: 42, rx: 6, fill: "#e11d48" }, c);
+    el("polygon", { points: "268,550 290,561 268,572", fill: "#ffffff" }, c);
+  });
+
+  // 21: Subconscious Labyrinth
+  addScene(21, "bgVioletNeon", "orbViolet", 360, 480, (c) => {
+    P["s21-ring1"] = el("circle", { cx: 360, cy: 480, r: 220, fill: "none", stroke: "#a855f7", "stroke-width": 4, "stroke-dasharray": "42 18" }, c);
+    P["s21-ring2"] = el("circle", { cx: 360, cy: 480, r: 155, fill: "none", stroke: "#e11d48", "stroke-width": 5, "stroke-dasharray": "28 14" }, c);
+    el("circle", { cx: 360, cy: 480, r: 85, fill: "rgba(225,29,72,0.2)", stroke: "#ffd166", "stroke-width": 3 }, c);
+    drawAnimeBust(c, { cx: 360, cy: 520, scale: 1.0, rim: "#e879f9", iris: "irisCrimson", expr: "shock" });
+  });
+
+  // 22: Invisible Cage of Mind
+  addScene(22, "bgCrimsonDark", "orbCrimson", 360, 490, (c) => {
+    el("circle", { cx: 360, cy: 470, r: 115, fill: "rgba(251,191,36,0.18)", stroke: "#ffd166", "stroke-width": 4 }, c);
+    for (let x = 210; x <= 510; x += 60) {
+      el("line", { x1: x, y1: 230, x2: x, y2: 780, stroke: "#94a3b8", "stroke-width": 8 }, c);
+    }
+    el("rect", { x: 185, y: 230, width: 350, height: 550, rx: 14, fill: "none", stroke: "#e11d48", "stroke-width": 8 }, c);
+  });
+
+  // 23: Aarav Demanding Truth (Shock Speedlines)
+  addScene(23, "bgStormBlue", "orbCrimson", 360, 470, (c) => {
+    for (let a = 0; a < 18; a++) {
+      const ang = (a / 18) * Math.PI * 2;
+      el("line", { x1: 360 + Math.cos(ang) * 180, y1: 480 + Math.sin(ang) * 180, x2: 360 + Math.cos(ang) * 520, y2: 480 + Math.sin(ang) * 520, stroke: "rgba(255,255,255,0.22)", "stroke-width": 4 }, c);
+    }
+    drawAnimeBust(c, { cx: 360, cy: 550, scale: 1.6, rim: "#fb7185", iris: "irisCyan", expr: "shock" });
+  });
+
+  // 24: Crimson Tower Window
+  addScene(24, "bgMidnight", "orbCrimson", 360, 340, (c) => {
+    el("polygon", { points: "210,920 265,240 360,130 455,240 510,920", fill: "#090d16", stroke: "#1e293b", "stroke-width": 4 }, c);
+    P["s24-win"] = el("rect", { x: 328, y: 310, width: 64, height: 105, rx: 32, fill: "#e11d48" }, c);
+    el("line", { x1: 360, y1: 310, x2: 360, y2: 415, stroke: "#05070e", "stroke-width": 5 }, c);
+  });
+
+  // 25: Sprinting Up Spiral Stairs
+  addScene(25, "bgCrimsonDark", "orbCrimson", 360, 300, (c) => {
+    for (let i = 0; i < 8; i++) {
+      el("rect", { x: 140 + i * 24, y: 780 - i * 68, width: 440 - i * 48, height: 22, fill: "#1e293b", stroke: "#e11d48", "stroke-width": 2 }, c);
+    }
+    P["s25-door"] = el("polygon", { points: "310,180 410,180 430,340 290,340", fill: "#fb7185", opacity: 0.85 }, c);
+  });
+
+  // 26: 34 Polaroids Wall (Climax Reveal)
+  addScene(26, "bgCrimsonDark", "orbAmber", 360, 480, (c) => {
+    for (let r = 0; r < 3; r++) {
+      for (let col = 0; col < 4; col++) {
+        const px = 115 + col * 130;
+        const py = 240 + r * 145;
+        el("rect", { x: px, y: py, width: 104, height: 120, fill: "#f8fafc", stroke: "#0f172a", "stroke-width": 3 }, c);
+        el("rect", { x: px + 10, y: py + 10, width: 84, height: 80, fill: "#1e293b" }, c);
+        el("circle", { cx: px + 52, cy: py + 44, r: 16, fill: "#38bdf8", opacity: 0.7 }, c);
+      }
+    }
+    P["s26-lines"] = el("polyline", { points: "167,290 297,435 427,290 557,435 427,580 167,580", fill: "none", stroke: "#e11d48", "stroke-width": 4.5 }, c);
+  });
+
+  // 27: Professor Sen Glasses Glint
+  addScene(27, "bgCrimsonDark", "orbAmber", 360, 460, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 525, scale: 1.75, rim: "#ffd166", coat: "#09090b", iris: "irisAmber", glasses: true, old: true, expr: "glare", shadowHalf: true });
+  });
+
+  // 28: Mastermind Towering Shadow
+  addScene(28, "bgVoid", "orbCrimson", 360, 440, (c) => {
+    P["s28-shadow"] = el("path", { d: "M110,960 L190,340 Q360,180 530,340 L610,960 Z", fill: "#070408", stroke: "#e11d48", "stroke-width": 3.5 }, c);
+    drawChessPiece(c, "king", 250, 740, 0.9, "#111827", "#fb7185");
+    drawChessPiece(c, "knight", 470, 740, 0.9, "#111827", "#fb7185");
+    drawAnimeBust(c, { cx: 360, cy: 520, scale: 1.2, rim: "#fb7185", iris: "irisAmber", glasses: true, old: true, expr: "glare" });
+  });
+
+  // 29: Surrounded White King
+  addScene(29, "bgCrimsonDark", "orbCrimson", 360, 520, (c) => {
+    el("polygon", { points: "60,640 660,640 740,940 -20,940", fill: "#0b1120", stroke: "#475569", "stroke-width": 3 }, c);
+    drawChessPiece(c, "pawn", 170, 620, 0.95, "#05070e", "#e11d48");
+    drawChessPiece(c, "pawn", 550, 620, 0.95, "#05070e", "#e11d48");
+    drawChessPiece(c, "knight", 260, 730, 1.05, "#05070e", "#e11d48");
+    drawChessPiece(c, "king", 360, 600, 1.35, "#f8fafc", "#38bdf8");
+  });
+
+  // 30: Pocket Red Recording LED
+  addScene(30, "bgMidnight", "orbCyan", 360, 520, (c) => {
+    drawChessPiece(c, "knight", 260, 560, 1.35, "#f8fafc", "#38bdf8");
+    el("rect", { x: 400, y: 460, width: 170, height: 240, rx: 14, fill: "#0b1120", stroke: "#38bdf8", "stroke-width": 3 }, c);
+    P["s30-led"] = el("circle", { cx: 485, cy: 545, r: 16, fill: "#e11d48" }, c);
+    P["s30-ring"] = el("circle", { cx: 485, cy: 545, r: 34, fill: "none", stroke: "#fb7185", "stroke-width": 3 }, c);
+  });
+
+  // 31: Aarav Final Twist Smirk
+  addScene(31, "bgCrimsonDark", "orbCyan", 360, 470, (c) => {
+    drawAnimeBust(c, { cx: 360, cy: 530, scale: 1.75, rim: "#38bdf8", iris: "irisCyan", expr: "smirk", shadowHalf: true });
+  });
+
+  // 32: Professor Sen Dilating Shock Eye
+  addScene(32, "bgVoid", "orbCrimson", 360, 450, (c) => {
+    drawAnimeEye(c, 360, 460, 2.2, "irisAmber", 11, 0, true, "s32");
+    P["s32-pupil"] = document.getElementById("s32-pupil");
+  });
+
+  // 33: Outro Watchful Eye & Moon
+  addScene(33, "bgMidnight", "orbCrimson", 360, 380, (c) => {
+    el("circle", { cx: 360, cy: 360, r: 155, fill: "#9f1239", opacity: 0.78 }, c);
+    drawAnimeEye(c, 360, 470, 1.7, "irisCrimson", 14, 0, false, "s33");
+    P["s33-pupil"] = document.getElementById("s33-pupil");
+    el("text", { x: 360, y: 720, "text-anchor": "middle", "font-size": 46, "font-weight": 900, fill: "#ffd166" }, c).textContent = "०७ : ००";
+  });
+}
+
+buildAllScenes();
+
+// Global Rain Streaks & Ambient Motes
+const rainLayer = document.getElementById("rain-layer");
+const rainDrops = [];
+for (let i = 0; i < 40; i++) {
+  const rx = (i * 53) % 760;
+  const ry = (i * 89) % 1280;
+  const line = el("line", {
+    x1: rx, y1: ry, x2: rx - 14, y2: ry + 48,
+    stroke: "rgba(186,230,253,0.42)", "stroke-width": 2
+  }, rainLayer);
+  rainDrops.push({ el: line, x: rx, y: ry, spd: 520 + (i % 5) * 90 });
+}
+
 const motesLayer = document.getElementById("motes-layer");
 const motes = [];
-for (let i = 0; i < 30; i++) {
-  const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
-  const cx = 42 + ((i * 71) % 636);
-  const cy = 140 + ((i * 97) % 880);
-  const r = 1.5 + (i % 4) * 0.9;
-  c.setAttribute("cx", cx);
-  c.setAttribute("cy", cy);
-  c.setAttribute("r", r);
-  c.setAttribute("fill", i % 3 === 0 ? "#bae6fd" : "#ffd166");
-  c.setAttribute("opacity", (0.14 + (i % 5) * 0.07).toFixed(2));
-  motesLayer.appendChild(c);
-  motes.push({ el: c, cx, cy, idx: i });
+for (let i = 0; i < 24; i++) {
+  const cx = 60 + ((i * 67) % 600);
+  const cy = 150 + ((i * 97) % 900);
+  const dot = el("circle", { cx, cy, r: 2 + (i % 3) * 1.4, fill: i % 2 === 0 ? "#ffd166" : "#fb7185", opacity: 0.35 }, motesLayer);
+  motes.push({ el: dot, cx, cy, idx: i });
 }
 
-// Populate CRT static snow dots once for Scene 39
-const snowLayer = document.getElementById("s39-snow");
-const snowDots = [];
-if (snowLayer) {
-  for (let i = 0; i < 42; i++) {
-    const dot = document.createElementNS("http://www.w3.org/2000/svg", "rect");
-    const bx = 118 + ((i * 67) % 472);
-    const by = 258 + ((i * 43) % 292);
-    dot.setAttribute("x", bx);
-    dot.setAttribute("y", by);
-    dot.setAttribute("width", 10 + (i % 4) * 8);
-    dot.setAttribute("height", 3 + (i % 2) * 2);
-    dot.setAttribute("fill", i % 3 === 0 ? "#ffffff" : "#93c5fd");
-    snowLayer.appendChild(dot);
-    snowDots.push({ el: dot, bx, by, idx: i });
-  }
-}
+const SPEAKER_COLORS = {
+  "सूत्रधार": "#ffd166",
+  "आरव": "#38bdf8",
+  "अनन्या": "#e879f9",
+  "प्रोफ़ेसर सेन": "#f59e0b",
+  "अंतरमन": "#fb7185",
+};
 
-// Cache scene nodes, cameras, breathing rigs & HUD nodes for 60fps performance
-const sceneNodes = Array.from(document.querySelectorAll(".scene-layer"));
-const sceneCams = sceneNodes.map((n) => n.querySelector(".cam"));
-const sceneBreaths = sceneNodes.map((n) => {
-  const list = Array.from(n.querySelectorAll(".breath"));
-  return list.map((el) => ({ el, base: el.getAttribute("transform") || "" }));
-});
+const RAIN_SCENES = new Set([0, 1, 6, 18, 19, 23, 24, 25]);
 
+const progressEl = document.getElementById("progress-fill");
+const chapterEl = document.getElementById("chapter-pill");
 const badgeEl = document.getElementById("scene-badge");
-const progFillEl = document.getElementById("progress-fill");
+const speakerEl = document.getElementById("speaker-badge");
 const capBoxEl = document.getElementById("caption-words");
-
-const P = {};
-[
-  "s0-flag","s0-cloud","s1-qglow","s1-qmark","s2-lamp","s2-shaft","s3-pendulum","s3-mind",
-  "s4-banner","s5-spine","s5-floor","s6-hand","s6-arc","s7-rows",
-  "s8-bar1","s8-bar2","s8-bar3","s8-bar4","s8-bar5","s9-spot","s10-needle",
-  "s11-bell","s12-w1","s12-w2","s12-w3","s12-chalk","s13-arc","s13-arm",
-  "s14-ring1","s14-ring2","s14-ring3","s15-pass","s16-link","s17-rings","s18-crest",
-  "s19-c1","s19-c2","s19-c3","s19-c4","s19-c5","s20-card","s20-x","s21-links",
-  "s22-s1","s22-s2","s22-s3","s22-s4","s23-spies","s24-beam","s25-crack","s25-stamp",
-  "s26-beam","s27-bar","s27-crowd","s28-p1","s28-p2","s28-p3","s29-left","s29-right",
-  "s30-halo","s31-crack","s32-shadow","s33-pendulum","s33-moon","s34-wire",
-  "s35-s1","s35-s2","s36-dl","s36-dr","s36-latch","s37-arms","s38-min","s38-btn",
-  "s39-b1","s39-b2","s39-b3","s39-b4","s39-b5","s39-b6","s40-march","s40-glare",
-  "s41-haze","s42-halo","s43-f1","s43-f2","s43-f3","s43-f4","s43-f5",
-  "s44-ring1","s44-ring2","s44-feed","s45-wave","s45-beacon"
-].forEach((id) => { P[id] = document.getElementById(id); });
-
-const s31Cracks = P["s31-crack"] ? Array.from(P["s31-crack"].querySelectorAll("path")) : [];
-const s23Spies = P["s23-spies"] ? Array.from(P["s23-spies"].children) : [];
+const twistFlashEl = document.getElementById("twist-flash");
 
 let lastSceneIdx = -1;
 let lastCaptionKey = "";
 
 function renderAtTime(t) {
-  const totalDur = JOB.total_duration || 315;
-  progFillEl.style.width = (clamp01(t / totalDur) * 100).toFixed(2) + "%";
+  const totalDur = JOB.total_duration || 10;
+  progressEl.style.width = Math.max(0, Math.min(100, (t / totalDur) * 100)).toFixed(2) + "%";
 
   const scenes = JOB.scenes || [];
   let sIdx = 0;
@@ -1490,332 +799,159 @@ function renderAtTime(t) {
     }
     if (t >= scenes[i].end) sIdx = i;
   }
-
   const scene = scenes[sIdx];
   if (!scene) return;
+
+  if (sIdx !== lastSceneIdx) {
+    for (let i = 0; i < sceneNodes.length; i++) {
+      const node = sceneNodes[i];
+      if (i === sIdx) {
+        node.setAttribute("display", "inline");
+        node.setAttribute("opacity", "1");
+      } else {
+        node.setAttribute("display", "none");
+        node.setAttribute("opacity", "0");
+      }
+    }
+    chapterEl.textContent = scene.chapter || "";
+    badgeEl.textContent = scene.kinetic_title || scene.label || "";
+    const sp = scene.character || "सूत्रधार";
+    const spCol = SPEAKER_COLORS[sp] || "#ffd166";
+    speakerEl.textContent = sp;
+    speakerEl.style.color = spCol;
+    speakerEl.style.borderColor = spCol;
+    rainLayer.setAttribute("opacity", RAIN_SCENES.has(sIdx) ? "0.75" : "0.18");
+    lastSceneIdx = sIdx;
+  }
 
   const localT = Math.max(0, t - scene.start);
   const sceneDur = Math.max(0.5, scene.end - scene.start);
   const prog = clamp01(localT / sceneDur);
 
-  if (sIdx !== lastSceneIdx) {
-    badgeEl.textContent = scene.kinetic_title || scene.label || ("Scene " + (sIdx + 1));
-    lastSceneIdx = sIdx;
+  // Dynamic 2D Anime Camera Motion
+  const mode = scene.camera_motion || "slow_zoom_in";
+  let scale = 1.0 + 0.10 * prog;
+  let panX = 0;
+  let panY = 0;
+
+  if (mode === "dramatic_push") {
+    scale = 1.0 + 0.16 * smoothstep(0.0, 1.0, prog);
+  } else if (mode === "whip_pan_left") {
+    const wp = 1 - smoothstep(0.0, 0.38, localT);
+    panX = 95 * wp;
+    scale = 1.04 + 0.06 * prog;
+  } else if (mode === "whip_pan_right") {
+    const wp = 1 - smoothstep(0.0, 0.38, localT);
+    panX = -95 * wp;
+    scale = 1.04 + 0.06 * prog;
+  } else if (mode === "impact_shake") {
+    const damp = Math.exp(-localT * 6.5);
+    panX = Math.sin(localT * 48) * 14 * damp;
+    panY = Math.cos(localT * 42) * 10 * damp;
+    scale = 1.06 + 0.08 * prog;
   }
 
-  // Smooth cross-dissolve between scenes
-  for (let i = 0; i < sceneNodes.length; i++) {
-    const node = sceneNodes[i];
-    if (i === sIdx) {
-      const fadeIn = sIdx === 0 ? 1 : smoothstep(0, 0.24, localT);
-      node.setAttribute("display", "inline");
-      node.setAttribute("opacity", fadeIn.toFixed(3));
-    } else if (i === sIdx - 1 && localT < 0.24) {
-      node.setAttribute("display", "inline");
-      node.setAttribute("opacity", (1 - smoothstep(0, 0.24, localT)).toFixed(3));
-    } else {
-      node.setAttribute("display", "none");
-      node.setAttribute("opacity", "0");
-    }
-  }
-
-  // Ken Burns push-in & calm breathing (zero character body jitter)
-  const cam = sceneCams[sIdx];
+  const cam = P[`cam-${sIdx}`];
   if (cam) {
-    const scale = 1.0 + 0.052 * prog;
-    const panX = Math.sin(sIdx * 1.3 + prog * 1.1) * 7;
     const tx = 360 * (1 - scale) + panX;
-    const ty = 540 * (1 - scale);
+    const ty = 540 * (1 - scale) + panY;
     cam.setAttribute("transform", `translate(${tx.toFixed(2)}, ${ty.toFixed(2)}) scale(${scale.toFixed(4)})`);
   }
 
-  const breaths = sceneBreaths[sIdx] || [];
-  const breathY = Math.sin(t * 1.45) * 1.6;
-  for (let b = 0; b < breaths.length; b++) {
-    breaths[b].el.setAttribute("transform", `${breaths[b].base} translate(0, ${breathY.toFixed(2)})`);
+  if (P[`orb-${sIdx}`]) {
+    P[`orb-${sIdx}`].setAttribute("r", (325 + Math.sin(t * 2.4) * 26).toFixed(1));
   }
 
-  // Scene-specific deterministic prop animations via t & prog
+  // Twist crimson border pulse
+  if (scene.is_twist && localT < 1.1) {
+    const flash = Math.exp(-localT * 3.2) * 0.85;
+    twistFlashEl.style.opacity = flash.toFixed(2);
+    twistFlashEl.style.borderColor = `rgba(225, 29, 72, ${flash.toFixed(2)})`;
+  } else {
+    twistFlashEl.style.opacity = "0";
+  }
+
+  // Scene-specific animated props
   switch (sIdx) {
     case 0:
-      if (P["s0-cloud"]) P["s0-cloud"].setAttribute("transform", `translate(${(prog * 34).toFixed(1)}, 0)`);
-      if (P["s0-flag"]) P["s0-flag"].setAttribute("points", `192,366 ${(256 + Math.sin(t * 3.2) * 8).toFixed(1)},${(382 + Math.cos(t * 2.5) * 3).toFixed(1)} 192,398`);
-      break;
-    case 1:
-      if (P["s1-qglow"]) P["s1-qglow"].setAttribute("r", (155 + Math.sin(t * 2.2) * 18).toFixed(1));
-      if (P["s1-qmark"]) P["s1-qmark"].setAttribute("opacity", (0.78 + Math.sin(t * 2.2) * 0.18).toFixed(2));
+      if (P["s0-arc"]) P["s0-arc"].setAttribute("stroke-dashoffset", (640 * (1 - prog)).toFixed(1));
+      if (P["s0-pupil"]) P["s0-pupil"].setAttribute("r", (15 - 4 * smoothstep(0.1, 0.8, prog)).toFixed(1));
       break;
     case 2:
-      if (P["s2-lamp"]) P["s2-lamp"].setAttribute("r", (168 + Math.sin(t * 2.4) * 16).toFixed(1));
-      if (P["s2-shaft"]) P["s2-shaft"].setAttribute("opacity", (0.72 + Math.sin(t * 1.5) * 0.16).toFixed(2));
-      break;
-    case 3:
-      if (P["s3-pendulum"]) P["s3-pendulum"].setAttribute("transform", `translate(180,545) rotate(${(Math.sin(t * 2.6) * 18).toFixed(2)})`);
-      if (P["s3-mind"]) P["s3-mind"].setAttribute("transform", `translate(540,485) rotate(${(t * 18).toFixed(1)})`);
+      if (P["s2-scan"]) {
+        const sy = (250 + ((t * 140) % 520)).toFixed(1);
+        P["s2-scan"].setAttribute("y1", sy);
+        P["s2-scan"].setAttribute("y2", sy);
+      }
       break;
     case 4:
-      if (P["s4-banner"]) {
-        const up = (1 - smoothstep(0.05, 0.45, prog)) * 28;
-        P["s4-banner"].setAttribute("transform", `translate(360, ${(335 + up).toFixed(1)})`);
-        P["s4-banner"].setAttribute("opacity", smoothstep(0, 0.35, prog).toFixed(2));
-      }
+      if (P["s4-aura"]) P["s4-aura"].setAttribute("r", (225 + Math.sin(t * 4.2) * 22).toFixed(1));
       break;
     case 5:
-      if (P["s5-spine"]) P["s5-spine"].setAttribute("stroke-dashoffset", (360 * (1 - smoothstep(0.05, 0.72, prog))).toFixed(1));
-      if (P["s5-floor"]) P["s5-floor"].setAttribute("opacity", (0.55 + Math.sin(t * 2.4) * 0.25).toFixed(2));
+      if (P["s5-pulse"]) P["s5-pulse"].setAttribute("r", (44 + Math.abs(Math.sin(t * 3.5)) * 26).toFixed(1));
       break;
-    case 6: {
-      const cyc = (localT % 3.0) / 3.0;
-      if (P["s6-hand"]) P["s6-hand"].setAttribute("transform", `translate(360,400) rotate(${(cyc * 360).toFixed(1)})`);
-      if (P["s6-arc"]) P["s6-arc"].setAttribute("stroke-dashoffset", (911 * (1 - cyc)).toFixed(1));
+    case 6:
+      if (P["s6-note"]) P["s6-note"].setAttribute("transform", `translate(${(470 + Math.sin(t * 2.5) * 18).toFixed(1)}, ${(490 + prog * 175).toFixed(1)}) rotate(${(12 + Math.sin(t * 3) * 14).toFixed(1)})`);
       break;
-    }
     case 7:
-      if (P["s7-rows"]) {
-        const settle = 1 - smoothstep(0.05, 0.55, prog);
-        P["s7-rows"].setAttribute("transform", `translate(${(settle * 14).toFixed(1)}, ${(settle * 10).toFixed(1)})`);
-      }
-      break;
-    case 8: {
-      const ids = ["s8-bar1","s8-bar2","s8-bar3","s8-bar4","s8-bar5"];
-      ids.forEach((id, k) => {
-        const el = P[id];
-        if (!el) return;
-        const h = 75 + 75 * Math.abs(Math.sin(t * 3.1 + k * 0.85));
-        el.setAttribute("height", h.toFixed(1));
-        el.setAttribute("y", (160 - h).toFixed(1));
-      });
-      break;
-    }
-    case 9:
-      if (P["s9-spot"]) P["s9-spot"].setAttribute("r", (265 - smoothstep(0.1, 0.85, prog) * 75).toFixed(1));
+      if (P["s7-ring"]) P["s7-ring"].setAttribute("transform", `rotate(${(t * 38).toFixed(1)} 405 510)`);
       break;
     case 10:
-      if (P["s10-needle"]) {
-        const ang = -72 + smoothstep(0.1, 0.82, prog) * 142;
-        P["s10-needle"].setAttribute("transform", `translate(540,585) rotate(${ang.toFixed(1)})`);
-      }
-      break;
-    case 11:
-      if (P["s11-bell"]) P["s11-bell"].setAttribute("transform", `translate(360,220) rotate(${(Math.sin(t * 1.9) * 5).toFixed(2)})`);
-      break;
-    case 12: {
-      const p1 = smoothstep(0.05, 0.36, prog);
-      const p2 = smoothstep(0.32, 0.64, prog);
-      const p3 = smoothstep(0.60, 0.92, prog);
-      if (P["s12-w1"]) P["s12-w1"].setAttribute("stroke-dashoffset", (560 * (1 - p1)).toFixed(1));
-      if (P["s12-w2"]) P["s12-w2"].setAttribute("stroke-dashoffset", (560 * (1 - p2)).toFixed(1));
-      if (P["s12-w3"]) P["s12-w3"].setAttribute("stroke-dashoffset", (560 * (1 - p3)).toFixed(1));
-      if (P["s12-chalk"]) {
-        const activeP = p3 > 0 && p3 < 1 ? p3 : (p2 > 0 && p2 < 1 ? p2 : p1);
-        const activeY = p3 > 0 && p3 < 1 ? 520 : (p2 > 0 && p2 < 1 ? 450 : 380);
-        P["s12-chalk"].setAttribute("cx", (125 + activeP * 470).toFixed(1));
-        P["s12-chalk"].setAttribute("cy", (activeY - Math.sin(activeP * Math.PI * 2) * 52).toFixed(1));
-      }
-      break;
-    }
-    case 13:
-      if (P["s13-arc"]) P["s13-arc"].setAttribute("stroke-dashoffset", (320 * (1 - smoothstep(0.08, 0.85, prog))).toFixed(1));
-      if (P["s13-arm"]) P["s13-arm"].setAttribute("transform", `translate(175,215) rotate(${(-14 * smoothstep(0.1, 0.78, prog)).toFixed(1)})`);
+      if (P["s10-bolt"]) P["s10-bolt"].setAttribute("opacity", (0.55 + 0.45 * Math.abs(Math.sin(t * 9))).toFixed(2));
       break;
     case 14:
-      if (P["s14-ring1"]) P["s14-ring1"].setAttribute("r", (120 + ((t * 55) % 120)).toFixed(1));
-      if (P["s14-ring2"]) P["s14-ring2"].setAttribute("r", (220 + ((t * 55 + 40) % 120)).toFixed(1));
-      if (P["s14-ring3"]) P["s14-ring3"].setAttribute("r", (320 + ((t * 55 + 80) % 120)).toFixed(1));
-      break;
-    case 15:
-      if (P["s15-pass"]) P["s15-pass"].setAttribute("transform", `translate(${(-60 + prog * 185).toFixed(1)}, 0)`);
+      if (P["s14-rec"]) P["s14-rec"].setAttribute("opacity", Math.sin(t * 6) > 0 ? "1" : "0.2");
       break;
     case 16:
-      if (P["s16-link"]) P["s16-link"].setAttribute("r", (135 + Math.sin(t * 2.5) * 24).toFixed(1));
-      break;
-    case 17:
-      if (P["s17-rings"]) P["s17-rings"].setAttribute("transform", `translate(540,520) rotate(${(t * 22).toFixed(1)})`);
+      if (P["s16-ink"]) P["s16-ink"].setAttribute("stroke-dashoffset", (600 * (1 - smoothstep(0.05, 0.8, prog))).toFixed(1));
       break;
     case 18:
-      if (P["s18-crest"]) {
-        const sc = 0.82 + 0.18 * smoothstep(0.05, 0.65, prog);
-        P["s18-crest"].setAttribute("transform", `translate(360,365) scale(${sc.toFixed(3)})`);
-      }
+      if (P["s18-bolt"]) P["s18-bolt"].setAttribute("opacity", (Math.sin(t * 11) > 0.72 ? 1 : 0.12).toFixed(2));
       break;
-    case 19: {
-      const fan = smoothstep(0.08, 0.72, prog);
-      const angles = [-24, -12, 0, 12, 24];
-      const shifts = [-90, -45, 0, 45, 90];
-      ["s19-c1","s19-c2","s19-c3","s19-c4","s19-c5"].forEach((id, k) => {
-        if (P[id]) P[id].setAttribute("transform", `translate(${(shifts[k] * fan).toFixed(1)}, ${(Math.abs(shifts[k]) * 0.25 * fan).toFixed(1)}) rotate(${(angles[k] * fan).toFixed(1)})`);
-      });
+    case 20:
+      if (P["s20-r1"]) P["s20-r1"].setAttribute("transform", `translate(270,432) rotate(${(t * 110).toFixed(1)})`);
+      if (P["s20-r2"]) P["s20-r2"].setAttribute("transform", `translate(450,432) rotate(${(t * 110).toFixed(1)})`);
       break;
-    }
-    case 20: {
-      const flip = smoothstep(0.15, 0.68, prog);
-      const sx = Math.max(0.08, Math.abs(Math.cos(flip * Math.PI)));
-      if (P["s20-card"]) P["s20-card"].setAttribute("transform", `translate(360,470) scale(${sx.toFixed(3)}, 1)`);
-      if (P["s20-x"]) P["s20-x"].setAttribute("opacity", (flip >= 0.45 ? 1 : 0.12).toFixed(2));
-      break;
-    }
     case 21:
-      if (P["s21-links"]) P["s21-links"].setAttribute("stroke-dashoffset", (-t * 48).toFixed(1));
-      break;
-    case 22: {
-      const basePos = [
-        [210, 590, -6], [230, 545, 5], [195, 495, -3], [225, 445, 3]
-      ];
-      ["s22-s1","s22-s2","s22-s3","s22-s4"].forEach((id, k) => {
-        const el = P[id];
-        if (!el) return;
-        const p = smoothstep(k * 0.16, k * 0.16 + 0.35, prog);
-        const dx = (1 - p) * 260;
-        el.setAttribute("transform", `translate(${(basePos[k][0] + dx).toFixed(1)}, ${basePos[k][1]}) rotate(${basePos[k][2]})`);
-        el.setAttribute("opacity", p.toFixed(2));
-      });
-      break;
-    }
-    case 23:
-      s23Spies.forEach((el, k) => {
-        const p = smoothstep(k * 0.14, k * 0.14 + 0.25, prog);
-        el.setAttribute("opacity", p.toFixed(2));
-      });
-      break;
-    case 24:
-      if (P["s24-beam"]) P["s24-beam"].setAttribute("transform", `translate(360,120) rotate(${(Math.sin(t * 1.4) * 26).toFixed(1)})`);
-      break;
-    case 25:
-      if (P["s25-crack"]) P["s25-crack"].setAttribute("stroke-dashoffset", (520 * (1 - smoothstep(0.05, 0.65, prog))).toFixed(1));
-      if (P["s25-stamp"]) {
-        const p = smoothstep(0.42, 0.72, prog);
-        P["s25-stamp"].setAttribute("opacity", p.toFixed(2));
-        P["s25-stamp"].setAttribute("transform", `translate(430,625) rotate(-14) scale(${(1.4 - 0.4 * p).toFixed(2)})`);
-      }
+      if (P["s21-ring1"]) P["s21-ring1"].setAttribute("transform", `rotate(${(t * 28).toFixed(1)} 360 480)`);
+      if (P["s21-ring2"]) P["s21-ring2"].setAttribute("transform", `rotate(${(-t * 36).toFixed(1)} 360 480)`);
       break;
     case 26:
-      if (P["s26-beam"]) P["s26-beam"].setAttribute("transform", `translate(360,360) rotate(${(smoothstep(0.1, 0.75, prog) * 18).toFixed(1)})`);
+      if (P["s26-lines"]) P["s26-lines"].setAttribute("opacity", (0.55 + 0.45 * Math.sin(t * 3)).toFixed(2));
       break;
-    case 27:
-      if (P["s27-bar"]) P["s27-bar"].setAttribute("width", (80 + smoothstep(0.05, 0.85, prog) * 356).toFixed(1));
-      if (P["s27-crowd"]) P["s27-crowd"].setAttribute("opacity", (0.45 + 0.55 * smoothstep(0, 0.5, prog)).toFixed(2));
-      break;
-    case 28:
-      if (P["s28-p1"]) P["s28-p1"].setAttribute("opacity", smoothstep(0.04, 0.28, prog).toFixed(2));
-      if (P["s28-p2"]) P["s28-p2"].setAttribute("opacity", smoothstep(0.28, 0.54, prog).toFixed(2));
-      if (P["s28-p3"]) P["s28-p3"].setAttribute("opacity", smoothstep(0.52, 0.80, prog).toFixed(2));
-      break;
-    case 29: {
-      const closeIn = smoothstep(0.1, 0.85, prog) * 42;
-      if (P["s29-left"]) P["s29-left"].setAttribute("transform", `translate(${closeIn.toFixed(1)}, 0)`);
-      if (P["s29-right"]) P["s29-right"].setAttribute("transform", `translate(${(-closeIn).toFixed(1)}, 0)`);
-      break;
-    }
     case 30:
-      if (P["s30-halo"]) P["s30-halo"].setAttribute("r", (255 + Math.sin(t * 2.4) * 22).toFixed(1));
+      if (P["s30-led"]) P["s30-led"].setAttribute("opacity", Math.sin(t * 7.5) > 0 ? "1" : "0.25");
+      if (P["s30-ring"]) P["s30-ring"].setAttribute("r", (26 + ((t * 35) % 24)).toFixed(1));
       break;
-    case 31:
-      s31Cracks.forEach((pathEl, k) => {
-        const len = k < 2 ? 280 : 360;
-        const p = smoothstep(k * 0.14, k * 0.14 + 0.45, prog);
-        pathEl.setAttribute("stroke-dashoffset", (len * (1 - p)).toFixed(1));
-      });
+    case 32:
+      if (P["s32-pupil"]) P["s32-pupil"].setAttribute("r", (10 + 11 * smoothstep(0.15, 0.75, prog)).toFixed(1));
       break;
-    case 32: {
-      const sc = 1.0 + 0.44 * smoothstep(0.08, 0.88, prog);
-      if (P["s32-shadow"]) P["s32-shadow"].setAttribute("transform", `translate(360,790) scale(${sc.toFixed(3)})`);
-      break;
-    }
     case 33:
-      if (P["s33-pendulum"]) P["s33-pendulum"].setAttribute("transform", `translate(555,334) rotate(${(Math.sin(t * 2.1) * 16).toFixed(1)})`);
-      if (P["s33-moon"]) P["s33-moon"].setAttribute("r", (210 + Math.sin(t * 1.6) * 18).toFixed(1));
-      break;
-    case 34:
-      if (P["s34-wire"]) P["s34-wire"].setAttribute("stroke-dashoffset", (-t * 42).toFixed(1));
-      break;
-    case 35:
-      if (P["s35-s1"]) P["s35-s1"].setAttribute("transform", `translate(210,80) rotate(${(Math.sin(t * 1.2) * 16).toFixed(1)})`);
-      if (P["s35-s2"]) P["s35-s2"].setAttribute("transform", `translate(510,80) rotate(${(-Math.sin(t * 1.1) * 16).toFixed(1)})`);
-      break;
-    case 36: {
-      const open = (1 - smoothstep(0.05, 0.55, prog)) * 55;
-      if (P["s36-dl"]) P["s36-dl"].setAttribute("transform", `translate(${(-open).toFixed(1)}, 0)`);
-      if (P["s36-dr"]) P["s36-dr"].setAttribute("transform", `translate(${open.toFixed(1)}, 0)`);
-      if (P["s36-latch"]) {
-        const drop = (1 - smoothstep(0.45, 0.78, prog)) * -45;
-        P["s36-latch"].setAttribute("transform", `translate(360, ${(555 + drop).toFixed(1)})`);
-        P["s36-latch"].setAttribute("opacity", smoothstep(0.40, 0.65, prog).toFixed(2));
-      }
-      break;
-    }
-    case 37: {
-      const lift = (1 - smoothstep(0.05, 0.65, prog)) * 28;
-      if (P["s37-arms"]) P["s37-arms"].setAttribute("transform", `translate(0, ${lift.toFixed(1)})`);
-      break;
-    }
-    case 38:
-      if (P["s38-min"]) P["s38-min"].setAttribute("transform", `translate(360,240) rotate(${(-32 + smoothstep(0.05, 0.78, prog) * 32).toFixed(1)})`);
-      if (P["s38-btn"]) P["s38-btn"].setAttribute("r", (11 + Math.sin(t * 5.0) * 3).toFixed(1));
-      break;
-    case 39: {
-      const bars = ["s39-b1","s39-b2","s39-b3","s39-b4","s39-b5","s39-b6"];
-      bars.forEach((id, k) => {
-        const el = P[id];
-        if (!el) return;
-        const y = 255 + ((k * 48 + Math.floor(t * (140 + k * 25))) % 290);
-        el.setAttribute("y", y);
-        el.setAttribute("opacity", (0.22 + 0.36 * Math.abs(Math.sin(t * 7.5 + k * 1.7))).toFixed(2));
-      });
-      for (let i = 0; i < snowDots.length; i++) {
-        const d = snowDots[i];
-        d.el.setAttribute("x", 116 + ((d.bx + Math.floor(t * 240) + d.idx * 17) % 470));
-        d.el.setAttribute("opacity", (0.15 + 0.65 * Math.abs(Math.sin(t * 9.0 + d.idx))).toFixed(2));
-      }
-      break;
-    }
-    case 40:
-      if (P["s40-march"]) P["s40-march"].setAttribute("transform", `translate(${(-18 + prog * 36).toFixed(1)}, 0)`);
-      if (P["s40-glare"]) P["s40-glare"].setAttribute("opacity", (0.36 + 0.14 * Math.sin(t * 6.2)).toFixed(2));
-      break;
-    case 41:
-      if (P["s41-haze"]) P["s41-haze"].setAttribute("r", (275 + Math.sin(t * 1.3) * 18).toFixed(1));
-      break;
-    case 42:
-      if (P["s42-halo"]) P["s42-halo"].setAttribute("r", (245 + Math.sin(t * 1.8) * 14).toFixed(1));
-      break;
-    case 43: {
-      const cards = [
-        { id: "s43-f1", x: 150, y: 240, r: -18, dy: 290 },
-        { id: "s43-f2", x: 450, y: 210, r: 22, dy: 330 },
-        { id: "s43-f3", x: 300, y: 320, r: 8, dy: 250 },
-        { id: "s43-f4", x: 215, y: 430, r: -28, dy: 210 },
-        { id: "s43-f5", x: 415, y: 450, r: 14, dy: 195 },
-      ];
-      const drop = smoothstep(0.05, 0.88, prog);
-      cards.forEach((c, k) => {
-        const el = P[c.id];
-        if (!el) return;
-        const sway = Math.sin(t * 1.8 + k) * 18 * (1 - drop);
-        el.setAttribute("transform", `translate(${(c.x + sway).toFixed(1)}, ${(c.y + c.dy * drop).toFixed(1)}) rotate(${(c.r + drop * 18 * (k % 2 === 0 ? 1 : -1)).toFixed(1)})`);
-      });
-      break;
-    }
-    case 44:
-      if (P["s44-ring1"]) P["s44-ring1"].setAttribute("transform", `translate(540,495) rotate(${(t * 25).toFixed(1)}) translate(-540,-495)`);
-      if (P["s44-ring2"]) P["s44-ring2"].setAttribute("transform", `translate(540,495) rotate(${(-t * 18).toFixed(1)}) translate(-540,-495)`);
-      if (P["s44-feed"]) P["s44-feed"].setAttribute("transform", `translate(0, ${(-((t * 26) % 48)).toFixed(1)})`);
-      break;
-    case 45:
-      if (P["s45-wave"]) P["s45-wave"].setAttribute("opacity", (0.55 - 0.38 * prog).toFixed(2));
-      if (P["s45-beacon"]) P["s45-beacon"].setAttribute("r", (265 + Math.sin(t * 1.8) * 18).toFixed(1));
+      if (P["s33-pupil"]) P["s33-pupil"].setAttribute("r", (14 + Math.sin(t * 2.5) * 3).toFixed(1));
       break;
   }
 
-  // Ambient floating dust motes
+  // Rain streaks
+  for (let i = 0; i < rainDrops.length; i++) {
+    const d = rainDrops[i];
+    const ny = (d.y + t * d.spd) % 1280;
+    const nx = (d.x - t * 140 + 7600) % 760;
+    d.el.setAttribute("x1", nx.toFixed(1));
+    d.el.setAttribute("y1", ny.toFixed(1));
+    d.el.setAttribute("x2", (nx - 14).toFixed(1));
+    d.el.setAttribute("y2", (ny + 48).toFixed(1));
+  }
+
+  // Ambient dust / synaptic motes
   for (let i = 0; i < motes.length; i++) {
     const m = motes[i];
-    const dy = -((t * (12 + (m.idx % 4) * 4)) % 210) + Math.sin(t * 1.0 + m.idx) * 12;
-    const dx = Math.cos(t * 0.65 + m.idx) * 14;
+    const dy = -((t * (16 + (m.idx % 4) * 5)) % 240) + Math.sin(t * 1.1 + m.idx) * 14;
+    const dx = Math.cos(t * 0.75 + m.idx) * 14;
     m.el.setAttribute("cx", (m.cx + dx).toFixed(1));
-    m.el.setAttribute("cy", (((m.cy + dy + 1000) % 960) + 120).toFixed(1));
+    m.el.setAttribute("cy", (((m.cy + dy + 1000) % 920) + 120).toFixed(1));
   }
 
-  // Compact bottom Devanagari subtitle pill (4 words per chunk, cached DOM rebuild)
+  // Word-by-word animated Devanagari subtitles (4 words per chunk)
   const words = scene.words || [];
   const chunkSize = 4;
   let activeWordGlobal = -1;
